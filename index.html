@@ -152,6 +152,21 @@ details>summary{cursor:pointer;font-weight:700;font-size:14px;margin-top:14px}
 .pn{font-size:12.5px;color:var(--mute)}.pn b{color:var(--tealD);font-size:15px}.pn b.r{color:#c62828}
 .po{font-size:12.5px;padding:8px 10px;border-radius:10px;line-height:1.5}.po b{display:block;font-size:12px;margin-bottom:2px}
 .po.ok{background:#e9f5f1}.po.ok b{color:var(--tealD)}.po.ng{background:#fdecea}.po.ng b{color:#c62828}
+.evs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.ev{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:1.5;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 8px;text-decoration:none}
+.ev b{font-size:11.5px;font-weight:800;color:var(--tealD);white-space:nowrap}
+a.ev{text-decoration:underline;text-decoration-color:var(--gray);text-underline-offset:3px}a.ev:hover{border-color:var(--teal)}
+.ev.asm{border:1px dashed #b26b00}.ev.asm b{color:#9a5b00}.ev.calc b,.ev.own b{color:var(--slate)}
+.so{background:#e9f5f1;border-radius:12px;padding:12px 16px;margin:20px 0 0;font-size:15px;font-weight:500}.so b{color:var(--tealD);margin-right:10px}.so a{color:var(--tealD);font-weight:800}
+.no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-style:normal;font-size:16px;margin-right:10px;vertical-align:2px}.no.r{background:#e8a33a;color:var(--ink)}.no.b{background:var(--slate)}
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:8px}
+.cs{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--soft);border-top:4px solid var(--teal);border-radius:0 0 12px 12px;padding:12px 14px;color:var(--ink);text-decoration:none}
+.cs i{font-style:normal;font-weight:800;color:var(--tealD);font-size:14px}.cs>b{font-size:14.5px;line-height:1.5}.cs .cn{font-size:12.5px;color:var(--mute);margin-top:auto}.cs.g2{border-color:#e8a33a}.cs.g3{border-color:var(--slate)}.cs:hover{background:#e9f5f1}
+.stats3.two{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:860px){.stats3.two{grid-template-columns:minmax(0,1fr)}}
+.part+.part>.sec,.sec+.part>.sec,.part+.sec{border-top:1px solid var(--line)}
+.kpis.rev{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)}@media(max-width:720px){.kpis.rev{grid-template-columns:minmax(0,1fr)}#rChart{min-width:520px}}
+.rt.who td{vertical-align:top}.tile a{color:var(--tealD)}
+@media(max-width:640px){.road{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 8px}.road:before{display:none}}
 </style>
 </head>
 <body>
@@ -167,9 +182,10 @@ details>summary{cursor:pointer;font-weight:700;font-size:14px;margin-top:14px}
     <div class="date">2026.12 時点・推計</div>
   </div>
 
-<nav class="toc" role="tablist" aria-label="ページ"><button type="button" role="tab" data-t="focus">着眼点</button><button type="button" role="tab" data-t="study">研究のまとめ</button><button type="button" role="tab" data-t="flow">状況と選択肢</button><button type="button" role="tab" data-t="research">既存研究</button><button type="button" role="tab" data-t="experiment">実験計画</button><button type="button" role="tab" data-t="target">対象となる人・企業</button><button type="button" role="tab" data-t="money">対象となるお金</button><button type="button" role="tab" data-t="plan-tab">提案するプラン</button><button type="button" role="tab" data-t="data">必要なデータ・処理・価値</button><button type="button" role="tab" data-t="spread">普及プランと想定人数</button></nav>
+<nav class="toc" role="tablist" aria-label="ページ"><button type="button" role="tab" data-t="why">なぜ必要か</button><button type="button" role="tab" data-t="study">研究</button><button type="button" role="tab" data-t="biz">事業</button></nav>
 
-<section class="tab" id="focus">
+<section class="tab" id="why">
+<div class="part" id="focus">
   <section class="sec">
     <p class="lead">家の中から避難場所まで、<b>何分で・どこを通って</b>逃げるかを1軒ごとに測る</p>
     <div class="wrap"><svg viewBox="0 0 1000 210" class="dia" role="img" aria-label="家の中から出口、避難場所までを測る流れ">
@@ -186,17 +202,76 @@ details>summary{cursor:pointer;font-weight:700;font-size:14px;margin-top:14px}
   <text x="400" y="200">出口まで ◯分</text><text x="560" y="62" fill="#c62828">詰まる所</text>
   <text x="720" y="200">避難場所まで ◯分</text><text x="935" y="200">一時避難場所</text></g>
 </svg></div>
-    <div class="stats3">
-      <div class="st"><div class="lab">早く逃げれば津波の死者は半分以下</div>
-        <div class="hb"><span>20%が避難</span><i style="width:100%;background:#c62828"></i><b>21.5万人</b></div>
-        <div class="hb"><span>70%が避難</span><i style="width:43.7%;background:var(--teal)"></i><b>9.4万人</b></div>
-        <div class="cap">南海トラフの津波。すぐ避難する人の割合ごとの試算(国 2025年)</div></div>
-      <div class="st"><div class="lab">避難場所・経路を決めていない</div><div class="dn"><svg viewBox="0 0 140 140" width="120" height="120" aria-hidden="true"><circle cx="70" cy="70" r="54" fill="none" stroke="#e9f5f1" stroke-width="18"/><circle cx="70" cy="70" r="54" fill="none" stroke="#c62828" stroke-width="18" stroke-dasharray="213.8 339.3" transform="rotate(-90 70 70)"/><text x="70" y="78" text-anchor="middle" font-size="26" font-weight="800" fill="#111827">63%</text></svg></div><div class="cap">3,535万世帯(内閣府 R7から推計)</div></div>
-      <div class="st"><div class="lab">手助けが要る人の個別避難計画</div><div class="big">15.1<span class="u">%</span></div>
-        <div class="pg"><i style="width:15.1%"></i></div><div class="cap">作成済み 101万人 / 対象 670万人</div></div>
+    <h3 class="h3">この企画の話の流れ</h3>
+    <div class="chain"><a class="cs" href="#focus1"><i>1</i><b>早く逃げれば、助かる人が増える</b><span class="cn">津波の死者 21.5万人 → 9.4万人</span><span class="ev est"><b>国・県の試算</b></span></a><a class="cs" href="#target"><i>2</i><b>でも、多くの家が逃げ方を決めていない</b><span class="cn">決めている人は37.0%</span><span class="ev stat"><b>公的統計</b></span></a><a class="cs" href="#flow"><i>3</i><b>決めるには「自分の家の値」が要る</b><span class="cn">判断の流れ5種類を整理</span><span class="ev own"><b>自分の調査・計画</b></span></a><a class="cs g2" href="#research"><i>4</i><b>家の中の時間は、あまり測られていない</b><span class="cn">論文データベース6つを検索</span><span class="ev own"><b>自分の調査・計画</b></span></a><a class="cs g2" href="#experiment"><i>5</i><b>スマホで測れるか、実験で確かめる</b><span class="cn">40回歩く計画(未実施)</span><span class="ev own"><b>自分の調査・計画</b></span></a><a class="cs g3" href="#data"><i>6</i><b>測れたら、必要な人に届ける</b><span class="cn">個別避難計画の作成は15.1%</span><span class="ev stat"><b>公的統計</b></span></a><a class="cs g3" href="#money"><i>7</i><b>続けられる収入にする</b><span class="cn">年 約26億円の見込み</span><span class="ev asm"><b>仮定</b></span></a></div>
+    <div class="legend"><span><i style="background:var(--teal)"></i>なぜ必要か</span><span><i style="background:#e8a33a"></i>研究</span><span><i style="background:var(--slate)"></i>事業</span></div>
+    <p class="cap">どの主張にも、根拠の種類を付けた。「仮定」は裏付けがまだない数字で、研究と実証で確かめて置き換える。</p>
+  </section>
+  <section class="sec" id="focus1">
+    <h2><i class="no">1</i>早く逃げれば、助かる人が増える</h2>
+    <div class="stats3 two">
+      <div class="st"><div class="lab">全国：南海トラフの津波の死者</div><div class="hb"><span>20%が避難</span><i style="width:100%;background:#c62828"></i><b>21.5万人</b></div><div class="hb"><span>70%が避難</span><i style="width:43.7%;background:var(--teal)"></i><b>9.4万人</b></div>
+        <div class="evs"><a class="ev est" href="https://scienceportal.jst.go.jp/stories/20250401_e01/" target="_blank" rel="noopener"><b>国・県の試算</b>国の被害想定 2025年</a></div></div>
+      <div class="st"><div class="lab">宮崎県：南海トラフの死者</div><div class="hb"><span>20%が避難</span><i style="width:100%;background:#c62828"></i><b>約2.1万人</b></div><div class="hb"><span>70%が避難</span><i style="width:25.7%;background:var(--teal)"></i><b>約5,400人</b></div>
+        <div class="evs"><a class="ev est" href="https://www.pref.miyazaki.lg.jp/documents/106883/106883_20260330104518-1.pdf" target="_blank" rel="noopener"><b>国・県の試算</b>宮崎県の被害想定 2026年</a></div></div>
     </div>
-    <div class="chips"><span class="chip"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18L12 4zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg>防災庁 2026年度設置</span><span class="chip"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>デジタル庁 防災DX調達支援</span><span class="chip"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5M9 12h.01M15 12h.01"/></svg>個別避難計画は努力義務・交付税措置</span><span class="chip"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>記録は必ず屋内で開始・位置は端末の外に出さない</span></div>
+    <p class="cap">「すぐ避難する人」が20%の場合と70%の場合。20%や70%は計算のために置かれた値で、実際に測った割合ではない。</p>
+    <p class="so"><b>だから</b>すぐに逃げられる備えがあるかが、被害を左右する。では、備えはどこまで進んでいるか。</p>
+  </section>
+</div>
+<div class="part" id="target">
+  <section class="sec">
+    <h2><i class="no">2</i>でも、多くの家が逃げ方を決めていない</h2>
+    <div class="stats3 two">
+      <div class="st"><div class="lab">避難場所・経路を決めていない(地震)</div><div class="dn"><svg viewBox="0 0 140 140" width="120" height="120" aria-hidden="true"><circle cx="70" cy="70" r="54" fill="none" stroke="#e9f5f1" stroke-width="18"/><circle cx="70" cy="70" r="54" fill="none" stroke="#c62828" stroke-width="18" stroke-dasharray="213.8 339.3" transform="rotate(-90 70 70)"/><text x="70" y="78" text-anchor="middle" font-size="26" font-weight="800" fill="#111827">63%</text></svg></div><div class="evs"><a class="ev stat" href="https://survey.gov-online.go.jp/public_safety/202510/r07/r07-bousai/index.html" target="_blank" rel="noopener"><b>公的統計</b>内閣府 世論調査 R7(決めている 37.0%)</a></div></div>
+      <div class="st"><div class="lab">手助けが要る人の個別避難計画</div><div class="big">15.1<span class="u">%</span></div><div class="pg"><i style="width:15.1%"></i></div><div class="cap">作成済み 101万人 / 対象 670万人</div><div class="evs"><a class="ev stat" href="https://www.bousai.go.jp/taisaku/hisaisyagyousei/pdf/r8chosa1.pdf" target="_blank" rel="noopener"><b>公的統計</b>内閣府・消防庁 R8</a></div></div>
+    </div>
+    <h3 class="h3">対象になる人は、どこにどれだけいるか</h3>
+    <div class="evs"><span class="ev calc"><b>推計</b>世帯数(国の統計)× 決めていない割合(世論調査)× スマホ利用率</span></div>
+  <section class="filters" aria-label="条件">
+    <div class="f"><div class="lab">ユーザーの幅(端末)</div><div class="opt" id="fDev" role="group" aria-label="端末"></div></div>
+    <div class="f"><div class="lab">エリア</div><select id="fArea" aria-label="エリア"></select></div>
+    <div class="f"><div class="lab">絞り込み</div>
+      <div class="sub2" style="margin-top:0">住宅の種類</div><div class="opt" id="fType" role="group" aria-label="住宅の種類"></div>
+      <div class="sub2">条件</div><div class="opt" id="fCond" role="group" aria-label="条件"></div>
+    </div>
+  </section>
+
+  <section class="kpis" aria-live="polite">
+    <div class="kpi"><div class="lab">対象の世帯</div><div class="val" id="kH"></div><div class="note" id="kHs"></div></div>
+    <div class="kpi"><div class="lab">対象の人(世帯の人数)</div><div class="val" id="kP"></div><div class="note" id="kPs"></div></div>
+    <div class="kpi"><div class="lab">エリアの全世帯に対する割合</div><div class="val" id="kR"></div><div class="note" id="kRs"></div></div>
+  </section>
+
+  <div class="wrap"><svg id="sankey" viewBox="0 0 1000 440" role="img" aria-label="全世帯から対象ユーザーまでの絞り込み"></svg></div>
+    <details>
+    <summary>推計の仮定(調整できます)</summary>
+    <div id="sliders"></div>
+  </details>
+    <details>
+    <summary>推計の方法と出典</summary>
+    <div class="src" id="method"></div>
+  </details>
+    <p class="so"><b>だから</b>全国の多くの世帯が対象になる。次に、この人たちが逃げ方を決めるとき、何が分かればよいかを災害ごとに見る。</p>
+  </section>
+</div>
+<div class="part" id="flow">
+  <section class="sec">
+    <h2><i class="no">3</i>決めるには「自分の家の値」が要る</h2>
+    <div class="evs"><a class="ev pol" href="https://www.bousai.go.jp/oukyu/hinanjouhou/r3_hinanjouhou_guideline/pdf/hinan_guideline_r8_1.pdf" target="_blank" rel="noopener"><b>制度</b>避難行動判定フロー・警戒レベル(内閣府)</a><span class="ev own"><b>自分の調査・計画</b>左の資料をもとに簡略化・追加。専門家の確認はまだ</span></div>
+    <div class="opt" id="flowSel" style="margin:6px 0 10px"></div>
+    <div class="wrap"><svg id="flowSvg" viewBox="0 0 1000 560" class="dia" role="img" aria-label="災害の状況ごとの避難の選択肢"></svg></div>
+    <div class="legend"><span><i style="background:#374151"></i>きっかけ</span><span><i style="background:#fff;border:2px solid #2fa58c"></i>判断</span><span><i style="background:#e9f5f1"></i>行動</span><span><i style="background:#2fa58c"></i>避難先</span><span><i style="background:#14594a"></i>在宅避難</span><span><b class="bd">1</b>価値を出せる所</span><span><i style="background:linear-gradient(90deg,#2fa58c 40%,#f5c9c4 40%)"></i>備えている割合</span><span><i style="background:#9ca3af"></i>計算上の仮定</span></div>
+    <h3 class="h3">備えていた場合・いなかった場合</h3>
+    <p class="cap">割合の根拠は各カードの下。</p>
+    <div class="pcs" id="prepCards"></div>
+    <h3 class="h3">価値を出せる所と、必要なデータ</h3>
+    <div class="vals" id="flowVals"></div>
+    <p class="so"><b>だから</b>番号の付いた所は、一般的な防災情報だけでは答えが出ない。特に、家の中から避難場所までの時間(1・3・4・6)は家ごとに違う。そこで、これまでの研究で測られてきたかを調べた。<a href="#study">研究へ進む</a></p>
+  </section>
+  <section class="sec">
     <details><summary>更新履歴</summary><ul class="log">
+      <li><b>2026-12-25</b> 10個のタブを3つ(なぜ必要か・研究・事業)にまとめ、主張ごとに根拠を付けた。原文と照合し、マンションの戸数、命の価値、防災庁の発足などを直した。原文を確認できなかった数字は外した</li>
       <li><b>2026-12-25</b> 「研究のまとめ」タブを追加し、別の資料にあった研究課題・現在の状況・相談したいことをこのサイトにまとめた</li>
       <li><b>2026-12-25</b> 「実験計画」タブを追加(区間ごとの時間を正しく測れるかを確かめる最初の実験)</li>
       <li><b>2026-12-25</b> 論文データベースで先行研究を調べ直し、「集合住宅の実測が見つからない」という誤りを修正(カナダの実測例あり)</li>
@@ -214,104 +289,28 @@ details>summary{cursor:pointer;font-weight:700;font-size:14px;margin-top:14px}
       <li><b>2026-12-23</b> 都道府県別の端末の推計人数と防災指標のサイトを作成</li>
     </ul></details>
   </section>
+</div>
 </section>
 <section class="tab" id="study">
   <section class="sec">
     <h2>研究のまとめ</h2>
     <p class="lead">家の中から避難場所までの<b>避難経路をスマホで一続きに測り</b>、どの区間で時間がかかるかを本人に示せるか</p>
-    <p class="cap" style="font-size:14px">このページだけで研究の全体が分かるようにまとめた。詳しい内容は、図の箱を押すと開く。</p>
+    <p class="cap" style="font-size:14px">このページだけで研究の全体が分かるようにまとめた。図の箱を押すと、その話の根拠へ移る。</p>
     <h3 class="h3">なぜこの研究か</h3>
-    <div class="wrap"><svg viewBox="0 0 1000 128" class="dia" role="img" aria-label="着眼点、状況と選択肢、既存研究、実験計画の順に話がつながる">
+    <div class="wrap"><svg viewBox="0 0 1000 128" class="dia" role="img" aria-label="被害、判断、既存研究、実験の順に話がつながる">
 <defs><marker id="sta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#4b5563"/></marker></defs>
-<a href="#focus"><rect x="10" y="8" width="210" height="112" rx="14" fill="#e9f5f1"/><text x="115" y="40" text-anchor="middle" font-size="17" font-weight="800" fill="#1b6e5c">着眼点</text><text x="115" y="70" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">早く逃げられるかで</text><text x="115" y="94" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">被害が変わる</text></a>
+<a href="#focus1"><rect x="10" y="8" width="210" height="112" rx="14" fill="#e9f5f1"/><text x="115" y="40" text-anchor="middle" font-size="17" font-weight="800" fill="#1b6e5c">1 被害</text><text x="115" y="70" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">早く逃げられるかで</text><text x="115" y="94" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">被害が変わる</text></a>
 <path d="M224 64h28" stroke="#4b5563" stroke-width="2.5" marker-end="url(#sta)"/>
-<a href="#flow"><rect x="260" y="8" width="210" height="112" rx="14" fill="#e9f5f1"/><text x="365" y="40" text-anchor="middle" font-size="17" font-weight="800" fill="#1b6e5c">状況と選択肢</text><text x="365" y="70" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">判断には「自分の</text><text x="365" y="94" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">家の値」が要る</text></a>
+<a href="#flow"><rect x="260" y="8" width="210" height="112" rx="14" fill="#e9f5f1"/><text x="365" y="40" text-anchor="middle" font-size="17" font-weight="800" fill="#1b6e5c">3 判断</text><text x="365" y="70" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">判断には「自分の</text><text x="365" y="94" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">家の値」が要る</text></a>
 <path d="M474 64h28" stroke="#4b5563" stroke-width="2.5" marker-end="url(#sta)"/>
-<a href="#research"><rect x="510" y="8" width="210" height="112" rx="14" fill="#e9f5f1"/><text x="615" y="40" text-anchor="middle" font-size="17" font-weight="800" fill="#1b6e5c">既存研究</text><text x="615" y="70" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">建物を出るまでの</text><text x="615" y="94" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">実測が少ない</text></a>
+<a href="#research"><rect x="510" y="8" width="210" height="112" rx="14" fill="#e9f5f1"/><text x="615" y="40" text-anchor="middle" font-size="17" font-weight="800" fill="#1b6e5c">4 既存研究</text><text x="615" y="70" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">建物を出るまでの</text><text x="615" y="94" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">実測が少ない</text></a>
 <path d="M724 64h28" stroke="#4b5563" stroke-width="2.5" marker-end="url(#sta)"/>
-<a href="#experiment"><rect x="760" y="8" width="210" height="112" rx="14" fill="#1b6e5c"/><text x="865" y="40" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">実験計画</text><text x="865" y="70" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">スマホで正しく</text><text x="865" y="94" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">測れるか確かめる</text></a>
+<a href="#experiment"><rect x="760" y="8" width="210" height="112" rx="14" fill="#1b6e5c"/><text x="865" y="40" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">5 実験</text><text x="865" y="70" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">スマホで正しく</text><text x="865" y="94" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">測れるか確かめる</text></a>
 </svg></div>
-    <h3 class="h3">4つの研究課題</h3>
-    <div class="wrap"><svg viewBox="0 0 1000 436" class="dia" role="img" aria-label="4つの研究課題。計測、判断、行動、集計のそれぞれの問い、データ、確かめ方、見る指標">
-<text x="4" y="117" text-anchor="start" font-size="14" font-weight="800" fill="#4b5563">問い</text>
-<text x="4" y="207" text-anchor="start" font-size="14" font-weight="800" fill="#4b5563">データ</text>
-<text x="4" y="297" text-anchor="start" font-size="14" font-weight="800" fill="#4b5563">確かめ方</text>
-<text x="4" y="387" text-anchor="start" font-size="14" font-weight="800" fill="#4b5563">見る指標</text>
-<rect x="78" y="2" width="226" height="430" rx="16" fill="#fff8ec" stroke="#e8a33a" stroke-width="2.5" stroke-dasharray="8 6"/>
-<rect x="84" y="10" width="214" height="44" rx="10" fill="#1b6e5c"/><text x="191" y="38" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">1 計測（中心）</text>
-<rect x="84" y="70" width="214" height="80" rx="12" fill="#e9f5f1"/><text x="191" y="105" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2933">区間ごとの時間を</text><text x="191" y="129" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2933">正確に測れるか</text>
-<rect x="84" y="160" width="214" height="80" rx="12" fill="#f5f8f8"/><text x="191" y="195" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">気圧・歩数・加速度・</text><text x="191" y="219" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">カメラによる位置</text>
-<rect x="84" y="250" width="214" height="80" rx="12" fill="#f5f8f8"/><text x="191" y="285" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">動画や間取り図を</text><text x="191" y="309" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">正解にして比べる</text>
-<rect x="84" y="340" width="214" height="80" rx="12" fill="#f5f8f8"/><text x="191" y="375" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">時間の誤差、階の</text><text x="191" y="399" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">正答率、道のりの誤差</text>
-<rect x="313" y="10" width="214" height="44" rx="10" fill="#2fa58c"/><text x="420" y="38" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">2 判断</text>
-<rect x="313" y="70" width="214" height="80" rx="12" fill="#e9f5f1"/><text x="420" y="105" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2933">状況に合う選択肢を</text><text x="420" y="129" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2933">示せるか</text>
-<rect x="313" y="160" width="214" height="80" rx="12" fill="#f5f8f8"/><text x="420" y="195" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">課題1の値、浸水の深さ、</text><text x="420" y="219" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">津波の到達時間、備蓄</text>
-<rect x="313" y="250" width="214" height="80" rx="12" fill="#f5f8f8"/><text x="420" y="285" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">同じ条件での専門家の</text><text x="420" y="309" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">判断と比べる</text>
-<rect x="313" y="340" width="214" height="80" rx="12" fill="#f5f8f8"/><text x="420" y="375" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">判断の一致率、</text><text x="420" y="399" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">危険な誤りの数</text>
-<rect x="542" y="10" width="214" height="44" rx="10" fill="#1b6e5c"/><text x="649" y="38" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">3 行動</text>
-<rect x="542" y="70" width="214" height="80" rx="12" fill="#e9f5f1"/><text x="649" y="105" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2933">自分の家の結果を見ると</text><text x="649" y="129" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2933">備えが変わるか</text>
-<rect x="542" y="160" width="214" height="80" rx="12" fill="#f5f8f8"/><text x="649" y="195" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">前後のアンケート、</text><text x="649" y="219" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">避難訓練の記録</text>
-<rect x="542" y="250" width="214" height="80" rx="12" fill="#f5f8f8"/><text x="649" y="285" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">一般的な防災情報を</text><text x="649" y="309" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">見る人たちと比べる</text>
-<rect x="542" y="340" width="214" height="80" rx="12" fill="#f5f8f8"/><text x="649" y="375" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">決めている人の割合の差、</text><text x="649" y="399" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">訓練での避難時間</text>
-<rect x="771" y="10" width="214" height="44" rx="10" fill="#2fa58c"/><text x="878" y="38" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">4 集計</text>
-<rect x="771" y="70" width="214" height="80" rx="12" fill="#e9f5f1"/><text x="878" y="105" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2933">個人が分からない粗さで</text><text x="878" y="129" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2933">計画や想定に使えるか</text>
-<rect x="771" y="160" width="214" height="80" rx="12" fill="#f5f8f8"/><text x="878" y="195" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">本人が同意した</text><text x="878" y="219" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">結果だけ</text>
-<rect x="771" y="250" width="214" height="80" rx="12" fill="#f5f8f8"/><text x="878" y="285" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">メッシュの粗さを</text><text x="878" y="309" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">変えて集計する</text>
-<rect x="771" y="340" width="214" height="80" rx="12" fill="#f5f8f8"/><text x="878" y="375" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">特定される危険と、</text><text x="878" y="399" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">地域差の見えやすさ</text>
-</svg></div>
-    <p class="cap">課題3で、測った結果に意味があるかを確かめる。課題4には注意が要る。避難にかかる時間を測っても、実際にすぐ逃げるかどうかは分からない。</p>
-    <h3 class="h3">進め方</h3>
-    <div class="wrap"><svg viewBox="0 0 1000 150" class="dia" role="img" aria-label="計測の検証、小規模な実験、地域での実証、普及の4段階。いまは計測の検証の準備中">
-<path d="M125 40H875" stroke="#c9d0d4" stroke-width="5"/>
-<circle cx="125" cy="40" r="22" fill="#e8a33a" stroke="#e8a33a" stroke-width="4"/><text x="125" y="46" text-anchor="middle" font-size="17" font-weight="800" fill="#1f2933">1</text><text x="125" y="90" text-anchor="middle" font-size="15.5" font-weight="800" fill="#1f2933">計測の検証（課題1）</text><text x="125" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">住宅とオフィスで</text><text x="125" y="138" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">繰り返し記録</text>
-<circle cx="375" cy="40" r="22" fill="#fff" stroke="#2fa58c" stroke-width="4"/><text x="375" y="46" text-anchor="middle" font-size="17" font-weight="800" fill="#1b6e5c">2</text><text x="375" y="90" text-anchor="middle" font-size="15.5" font-weight="800" fill="#1f2933">小規模な実験（課題2・3）</text><text x="375" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">協力者の判断と</text><text x="375" y="138" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">備えの変化を見る</text>
-<circle cx="625" cy="40" r="22" fill="#fff" stroke="#2fa58c" stroke-width="4"/><text x="625" y="46" text-anchor="middle" font-size="17" font-weight="800" fill="#1b6e5c">3</text><text x="625" y="90" text-anchor="middle" font-size="15.5" font-weight="800" fill="#1f2933">地域での実証（課題3・4）</text><text x="625" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">自治体かマンションの</text><text x="625" y="138" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">避難訓練で使う</text>
-<circle cx="875" cy="40" r="22" fill="#fff" stroke="#2fa58c" stroke-width="4"/><text x="875" y="46" text-anchor="middle" font-size="17" font-weight="800" fill="#1b6e5c">4</text><text x="875" y="90" text-anchor="middle" font-size="15.5" font-weight="800" fill="#1f2933">普及</text><text x="875" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">効果を確かめてから</text><text x="875" y="138" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">個別避難計画などへ</text>
-<text x="160" y="20" text-anchor="start" font-size="14" font-weight="800" fill="#9a5b00">いまここ（準備中）</text>
-</svg></div>
-    <h3 class="h3">現在の状況</h3>
-    <div class="pcs">
-      <div class="po ok"><b>ある</b>iPhoneの記録アプリと、階・階段・部屋を推定する試作プログラム</div>
-      <div class="po ok"><b>ある</b>屋内の記録5件(オフィス4件、住宅1件)</div>
-      <div class="po ok"><b>ある</b>6つの論文データベースでの先行研究の調査と、最初の実験の計画</div>
-      <div class="po ng"><b>まだ</b>正解と比べた精度の評価</div>
-      <div class="po ng"><b>まだ</b>屋外の避難場所までの計測、Androidでの動作の確認</div>
-      <div class="po ng"><b>まだ</b>Scopus・Web of Scienceでの確認、判断の流れの専門家による確認</div>
-    </div>
-    <h3 class="h3">成果が届く先</h3>
-    <div class="cols3">
-      <div class="tile"><div class="tn">本人・家族</div><div class="tc">自分の家に合う避難を決められる</div></div>
-      <div class="tile"><div class="tn">市区町村</div><div class="tc">個別避難計画に、家の中からの時間と手助けが要る区間を書ける</div></div>
-      <div class="tile"><div class="tn">マンション</div><div class="tc">階段の混み方を、訓練の改善に使える</div></div>
-    </div>
-    <p class="cap">対象の世帯・売上・利用者の数は、公的統計に仮定を置いた推計で、実測ではない。課題3の結果で見直す。</p>
-    <h3 class="h3">先生に相談したいこと</h3>
-    <div class="pcs">
-      <div class="pc"><div class="pt">1 新しさ</div><div class="pn">本人のスマホだけで、家の中から避難場所までを区間ごとに測ることは、研究の新しさとして十分か</div></div>
-      <div class="pc"><div class="pt">2 先行研究</div><div class="pn">釧路市の調査、個別訓練、逃げトレ、Proulxの研究のほかに、比べるべき研究はあるか</div></div>
-      <div class="pc"><div class="pt">3 合格の基準</div><div class="pn">最初の実験の「誤差が1秒か10%の大きいほう以内の回が8割以上」は妥当か</div></div>
-      <div class="pc"><div class="pt">4 人数と期間</div><div class="pn">課題3の比較実験は、どのくらいの人数と期間が必要か</div></div>
-      <div class="pc"><div class="pt">5 倫理審査</div><div class="pn">自宅の中の記録を扱うとき、倫理審査はどう進めるか</div></div>
-      <div class="pc"><div class="pt">6 協力先</div><div class="pn">協力をお願いできる自治体、マンション、防災の専門家はいるか</div></div>
-    </div>
   </section>
-</section>
-<section class="tab" id="flow">
+<div class="part" id="research">
   <section class="sec">
-    <h2>状況ごとの選択肢</h2>
-    <div class="opt" id="flowSel" style="margin:6px 0 10px"></div>
-    <div class="wrap"><svg id="flowSvg" viewBox="0 0 1000 560" class="dia" role="img" aria-label="災害の状況ごとの避難の選択肢"></svg></div>
-    <div class="legend"><span><i style="background:#374151"></i>きっかけ</span><span><i style="background:#fff;border:2px solid #2fa58c"></i>判断</span><span><i style="background:#e9f5f1"></i>行動</span><span><i style="background:#2fa58c"></i>避難先</span><span><i style="background:#14594a"></i>在宅避難</span><span><b class="bd">1</b>価値を出せる所</span><span><i style="background:linear-gradient(90deg,#2fa58c 40%,#f5c9c4 40%)"></i>備えている割合</span><span><i style="background:#9ca3af"></i>計算上の仮定</span></div>
-    <h3 class="h3">備えていた場合・いなかった場合</h3>
-    <div class="pcs" id="prepCards"></div>
-    <h3 class="h3">価値を出せる所と、必要なデータ</h3>
-    <div class="vals" id="flowVals"></div>
-    <p class="cap">判断の流れは、内閣府の「避難行動判定フロー」と警戒レベルの考え方をもとに簡略化。</p>
-  </section>
-</section>
-<section class="tab" id="research">
-  <section class="sec">
-    <h2>避難経路の既存研究</h2>
+    <h2><i class="no r">4</i>家の中の時間は、あまり測られていない</h2>
     <p class="lead">道路に出てからは研究が多く、<b>建物を出るまで</b>が手薄</p>
     <div class="wrap"><svg viewBox="0 0 1000 408" class="dia" role="img" aria-label="避難の流れ5段階ごとの既存研究の厚みと、足りていること・足りないこと。玄関までと建物の外へ出るまでの2段階が薄い">
 <rect x="263" y="4" width="365" height="400" rx="14" fill="#fff8ec" stroke="#e8a33a" stroke-width="2.5" stroke-dasharray="8 6"/>
@@ -378,17 +377,17 @@ details>summary{cursor:pointer;font-weight:700;font-size:14px;margin-top:14px}
 <text x="900" y="331" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">本人に返した例はあるが</text>
 <text x="900" y="355" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">効果の比較は見当たらず</text>
 </svg></div>
-    <p class="cap">厚みは、6つの論文データベースの約4,870件から選別した結果での判断。Scopus・Web of Scienceは未検索。</p>
+    <div class="evs"><span class="ev own"><b>自分の調査・計画</b>6つの論文データベース 約4,870件から選別</span><a class="ev pap" href="https://kaken.nii.ac.jp/file/KAKENHI-PROJECT-16K01344/16K01344seika.pdf" target="_blank" rel="noopener"><b>論文・報告書</b>時間 2.7〜4.4分：照本 2019</a><a class="ev pap" href="https://www.hro.or.jp/upload/23007/379.pdf" target="_blank" rel="noopener"><b>論文・報告書</b>釧路市の訓練</a></div><p class="cap">厚みは、見つかった研究の数と内容からの判断。Scopus・Web of Scienceは未検索。段階ごとの研究は下の表に載せた。</p>
     <h3 class="h3">建物を出るまでの時間は、避難全体の約2〜4割</h3>
     <div class="st" style="margin-top:10px"><div class="hb" style="grid-template-columns:1fr auto"><span>訓練参加者296人の回答(照本 2019)</span><b>約4割</b></div><div style="display:flex;height:22px;border-radius:6px;overflow:hidden;gap:2px"><i style="width:40%;background:#e8a33a"></i><i style="flex:1;background:var(--teal)"></i></div><div class="hb" style="grid-template-columns:1fr auto"><span>釧路市の訓練(2016年、両方の時間が分かる12人)</span><b>約2割</b></div><div style="display:flex;height:22px;border-radius:6px;overflow:hidden;gap:2px"><i style="width:20%;background:#e8a33a"></i><i style="flex:1;background:var(--teal)"></i></div>
       <div class="legend"><span><i style="background:#e8a33a"></i>玄関・屋外に出るまで</span><span><i style="background:#2fa58c"></i>避難場所まで</span></div>
-      <div class="cap">割合は報告書の数値から計算。普段や訓練の時間で、災害時の時間とは異なる。</div></div>
+      <div class="cap">割合は報告書の数値から計算。普段や訓練の時間で、災害時の時間とは異なる。</div><div class="evs"><a class="ev pap" href="https://kaken.nii.ac.jp/file/KAKENHI-PROJECT-16K01344/16K01344seika.pdf" target="_blank" rel="noopener"><b>論文・報告書</b>照本 2019</a><a class="ev pap" href="https://www.hro.or.jp/upload/23007/379.pdf" target="_blank" rel="noopener"><b>論文・報告書</b>北海道立総合研究機構 2017</a></div></div>
     <h3 class="h3">要素ごとの先例と、残る制約</h3>
     <div class="tiles t4">
-      <div class="tile"><div class="tn">室内と屋外を分ける</div><div class="tc">釧路市の訓練</div><div class="tc">平面図と家具を人が調べる</div></div>
-      <div class="tile"><div class="tn">部屋から屋外まで</div><div class="tc">岡田・黒田 2003</div><div class="tc">計算で、実測ではない</div></div>
-      <div class="tile"><div class="tn">集合住宅の階段</div><div class="tc">Proulx 1995</div><div class="tc">固定カメラと調査員が要る</div></div>
-      <div class="tile"><div class="tn">自宅から測り本人に返す</div><div class="tc">個別訓練 2014</div><div class="tc">児童5人が付き添う</div></div>
+      <div class="tile"><div class="tn">室内と屋外を分ける</div><div class="tc"><a href="https://www.hro.or.jp/upload/23007/379.pdf" target="_blank" rel="noopener">釧路市の訓練</a></div><div class="tc">平面図と家具を人が調べる</div></div>
+      <div class="tile"><div class="tn">部屋から屋外まで</div><div class="tc"><a href="https://doi.org/10.3130/aijs.68.83_1" target="_blank" rel="noopener">岡田・黒田 2003</a></div><div class="tc">計算で、実測ではない</div></div>
+      <div class="tile"><div class="tn">集合住宅の階段</div><div class="tc"><a href="https://doi.org/10.1016/0379-7112(95)00023-m" target="_blank" rel="noopener">Proulx 1995</a></div><div class="tc">固定カメラと調査員が要る</div></div>
+      <div class="tile"><div class="tn">自宅から測り本人に返す</div><div class="tc"><a href="https://doi.org/10.5595/001c.11726" target="_blank" rel="noopener">個別訓練 2014</a></div><div class="tc">児童5人が付き添う</div></div>
     </div>
     <h3 class="h3">検索で見つからなかった2つ(新しさの候補)</h3>
     <div class="cols3" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
@@ -397,17 +396,60 @@ details>summary{cursor:pointer;font-weight:700;font-size:14px;margin-top:14px}
     </div>
     <details><summary>段階ごとの主な研究(表)</summary><div class="wrap"><table class="rt" style="min-width:640px"><tr><th>段階</th><th>分かっていること</th><th>主な研究</th></tr><tr><td style="white-space:nowrap"><b>1 決める</b></td><td>避難を始めるまでの時間と避難する人の割合が、死者数を大きく左右する</td><td><a href="https://nhess.copernicus.org/articles/23/733/2023/" target="_blank" rel="noopener">Chenら 2023</a>、<a href="https://arxiv.org/abs/2412.05795" target="_blank" rel="noopener">能登の位置データ分析</a></td></tr><tr><td style="white-space:nowrap"><b>2 玄関まで</b></td><td>訓練では平均2.7〜4.4分。高齢の人ほど長い</td><td><a href="https://kaken.nii.ac.jp/file/KAKENHI-PROJECT-16K01344/16K01344seika.pdf" target="_blank" rel="noopener">照本 2019</a>、<a href="https://www.hro.or.jp/upload/23007/379.pdf" target="_blank" rel="noopener">北海道立総合研究機構 2017</a></td></tr><tr><td style="white-space:nowrap"><b>2 玄関まで</b></td><td>準備時間を実際より短く見積もる人が56.3%(要旨のみ確認)</td><td><a href="https://doi.org/10.1016/j.ijdrr.2025.105767" target="_blank" rel="noopener">米国沿岸の家庭内訓練 2025</a></td></tr><tr><td style="white-space:nowrap"><b>2 玄関まで</b></td><td>部屋ごとに屋外までの時間を計算できる。例の住宅では、震度6弱で平常時の3倍以上かかる</td><td><a href="https://doi.org/10.3130/aijs.68.83_1" target="_blank" rel="noopener">岡田・黒田 2003</a></td></tr><tr><td style="white-space:nowrap"><b>2 玄関まで</b></td><td>家具が散らばると避難が遅れる(計算)</td><td><a href="https://confit-sfs.atlas.jp/customer/jsces30/abstract/D-05-01.pdf" target="_blank" rel="noopener">山崎・磯部 2025</a></td></tr><tr><td style="white-space:nowrap"><b>3 建物の外へ</b></td><td>カナダの集合住宅4棟の訓練で、住戸を出るまで平均2分30秒〜9分42秒、そこから外まで平均1分5秒〜1分17秒</td><td><a href="https://doi.org/10.1016/0379-7112(95)00023-m" target="_blank" rel="noopener">Proulx 1995</a></td></tr><tr><td style="white-space:nowrap"><b>3 建物の外へ</b></td><td>スマホで階を99%以上当てられる。ただしオフィスで、図面とWi-Fiを使う</td><td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8271586/" target="_blank" rel="noopener">Sensors 2021</a></td></tr><tr><td style="white-space:nowrap"><b>4 道路</b></td><td>建物の倒壊による道路閉塞を入れ、東京都全域で避難の難しさを計算できる</td><td><a href="https://www.gisa-japan.org/content/files/conferences/2016/papers/C23.pdf" target="_blank" rel="noopener">岸本ら 2016</a></td></tr><tr><td style="white-space:nowrap"><b>4 道路</b></td><td>GPSで避難の軌跡と津波の浸水を重ねて見られる。避難を始めるまでの時間は手で入力する</td><td><a href="https://www.dpri.kyoto-u.ac.jp/nenpo/no61/ronbunA/a61a0p03.pdf" target="_blank" rel="noopener">逃げトレ(矢守 2018)</a></td></tr><tr><td style="white-space:nowrap"><b>5 備えを直す</b></td><td>1人ずつ自宅から避難する「個別訓練」を記録し、動画にして本人に返した例がある</td><td><a href="https://doi.org/10.5595/001c.11726" target="_blank" rel="noopener">孫ら 2014</a></td></tr><tr><td style="white-space:nowrap"><b>5 備えを直す</b></td><td>案内アプリを使うと、避難場所に着いた人が70%から85%に増えた(43人、屋外)</td><td><a href="https://icce-ojs-tamu.tdl.org/icce/article/view/12996" target="_blank" rel="noopener">Hanら(鎌倉市)</a></td></tr></table></div></details>
     <details><summary>検索の範囲と限界</summary><ul class="open"><li>OpenAlex、Crossref、PubMed、arXiv、CiNii Research、J-STAGEを2026年12月25日に検索し、中核の論文の引用関係もたどった。重複を除いた約4,870件を語で絞り、題名を約970件読み、近いものだけ要旨か本文を確認した</li><li>Scopus、Web of Science、IEEE Xplore、Google Scholarは検索していない</li><li>各検索式の上位だけを集めたため、見落としの可能性が残る</li><li>日本の超高層集合住宅の訓練調査(水野・野竹・吉野 2018『火災』68巻1号、野竹 2024『建築防災』4月号)は本文を確認できておらず、図書館で入手して確かめる必要がある</li><li>平常時に歩いた時間は、災害時の時間とは違う。家具の転倒や停電の影響は、別の評価と組み合わせる必要がある</li></ul></details>
-    <details><summary>出典</summary><p class="src">
-1 決める：<a href="https://nhess.copernicus.org/articles/23/733/2023/" target="_blank" rel="noopener">Chenら 2023</a>、<a href="https://arxiv.org/abs/2412.05795" target="_blank" rel="noopener">能登の位置データ分析</a><br>
-2 玄関まで：<a href="https://kaken.nii.ac.jp/file/KAKENHI-PROJECT-16K01344/16K01344seika.pdf" target="_blank" rel="noopener">照本 2019</a>、<a href="https://www.hro.or.jp/upload/23007/379.pdf" target="_blank" rel="noopener">北海道立総合研究機構 2017(釧路市の訓練)</a>、<a href="https://doi.org/10.1016/j.ijdrr.2025.105767" target="_blank" rel="noopener">米国沿岸の家庭内訓練 2025</a>(要旨のみ確認)、<a href="https://doi.org/10.3130/aijs.68.83_1" target="_blank" rel="noopener">岡田・黒田 2003</a>、<a href="https://confit-sfs.atlas.jp/customer/jsces30/abstract/D-05-01.pdf" target="_blank" rel="noopener">山崎・磯部 2025</a><br>
-3 建物の外へ：<a href="https://doi.org/10.1016/0379-7112(95)00023-m" target="_blank" rel="noopener">Proulx 1995</a>、<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8271586/" target="_blank" rel="noopener">Sensors 2021</a>(図面とWi-Fiを使用)<br>
-4 道路：<a href="https://www.gisa-japan.org/content/files/conferences/2016/papers/C23.pdf" target="_blank" rel="noopener">岸本ら 2016</a>、<a href="https://www.dpri.kyoto-u.ac.jp/nenpo/no61/ronbunA/a61a0p03.pdf" target="_blank" rel="noopener">逃げトレ(矢守 2018)</a><br>
-5 備えを直す：<a href="https://doi.org/10.5595/001c.11726" target="_blank" rel="noopener">個別訓練(孫ら 2014)</a>、<a href="https://icce-ojs-tamu.tdl.org/icce/article/view/12996" target="_blank" rel="noopener">Hanら(鎌倉市、43人)</a></p></details>
+    <p class="so"><b>だから</b>建物を出るまでの区間が、研究で狙う所になる。4つの課題に分けて確かめる。</p>
   </section>
-</section>
-<section class="tab" id="experiment">
   <section class="sec">
-    <h2>最初の実験の計画</h2>
+    <h2>4つの研究課題</h2>
+    <h3 class="h3">なぜこの4つか</h3>
+    <div class="tiles t4">
+      <div class="tile"><div class="tn">1 計測</div><div class="tc">建物を出るまでは、調査員や固定カメラが要り、家ごとに測れていない</div><a class="tc" href="#research">根拠：4 既存研究</a></div>
+      <div class="tile"><div class="tn">2 判断</div><div class="tc">判断の流れには、家ごとに違う値が要る</div><a class="tc" href="#flow">根拠：3 判断の流れ</a></div>
+      <div class="tile"><div class="tn">3 行動</div><div class="tc">結果を見た人と見ない人を比べた研究が、見つかっていない</div><a class="tc" href="#research">根拠：4 既存研究</a></div>
+      <div class="tile"><div class="tn">4 集計</div><div class="tc">被害想定の「すぐ避難20%」は、計算のために置かれた値</div><a class="tc" href="#focus1">根拠：1 被害の試算</a></div>
+    </div>
+    <h3 class="h3">問いと確かめ方</h3>
+    <div class="wrap"><svg viewBox="0 0 1000 436" class="dia" role="img" aria-label="4つの研究課題。計測、判断、行動、集計のそれぞれの問い、データ、確かめ方、見る指標">
+<text x="4" y="117" text-anchor="start" font-size="14" font-weight="800" fill="#4b5563">問い</text>
+<text x="4" y="207" text-anchor="start" font-size="14" font-weight="800" fill="#4b5563">データ</text>
+<text x="4" y="297" text-anchor="start" font-size="14" font-weight="800" fill="#4b5563">確かめ方</text>
+<text x="4" y="387" text-anchor="start" font-size="14" font-weight="800" fill="#4b5563">見る指標</text>
+<rect x="78" y="2" width="226" height="430" rx="16" fill="#fff8ec" stroke="#e8a33a" stroke-width="2.5" stroke-dasharray="8 6"/>
+<rect x="84" y="10" width="214" height="44" rx="10" fill="#1b6e5c"/><text x="191" y="38" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">1 計測（中心）</text>
+<rect x="84" y="70" width="214" height="80" rx="12" fill="#e9f5f1"/><text x="191" y="105" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2933">区間ごとの時間を</text><text x="191" y="129" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2933">正確に測れるか</text>
+<rect x="84" y="160" width="214" height="80" rx="12" fill="#f5f8f8"/><text x="191" y="195" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">気圧・歩数・加速度・</text><text x="191" y="219" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">カメラによる位置</text>
+<rect x="84" y="250" width="214" height="80" rx="12" fill="#f5f8f8"/><text x="191" y="285" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">動画や間取り図を</text><text x="191" y="309" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">正解にして比べる</text>
+<rect x="84" y="340" width="214" height="80" rx="12" fill="#f5f8f8"/><text x="191" y="375" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">時間の誤差、階の</text><text x="191" y="399" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">正答率、道のりの誤差</text>
+<rect x="313" y="10" width="214" height="44" rx="10" fill="#2fa58c"/><text x="420" y="38" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">2 判断</text>
+<rect x="313" y="70" width="214" height="80" rx="12" fill="#e9f5f1"/><text x="420" y="105" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2933">状況に合う選択肢を</text><text x="420" y="129" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2933">示せるか</text>
+<rect x="313" y="160" width="214" height="80" rx="12" fill="#f5f8f8"/><text x="420" y="195" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">課題1の値、浸水の深さ、</text><text x="420" y="219" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">津波の到達時間、備蓄</text>
+<rect x="313" y="250" width="214" height="80" rx="12" fill="#f5f8f8"/><text x="420" y="285" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">同じ条件での専門家の</text><text x="420" y="309" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">判断と比べる</text>
+<rect x="313" y="340" width="214" height="80" rx="12" fill="#f5f8f8"/><text x="420" y="375" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">判断の一致率、</text><text x="420" y="399" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">危険な誤りの数</text>
+<rect x="542" y="10" width="214" height="44" rx="10" fill="#1b6e5c"/><text x="649" y="38" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">3 行動</text>
+<rect x="542" y="70" width="214" height="80" rx="12" fill="#e9f5f1"/><text x="649" y="105" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2933">自分の家の結果を見ると</text><text x="649" y="129" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2933">備えが変わるか</text>
+<rect x="542" y="160" width="214" height="80" rx="12" fill="#f5f8f8"/><text x="649" y="195" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">前後のアンケート、</text><text x="649" y="219" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">避難訓練の記録</text>
+<rect x="542" y="250" width="214" height="80" rx="12" fill="#f5f8f8"/><text x="649" y="285" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">一般的な防災情報を</text><text x="649" y="309" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">見る人たちと比べる</text>
+<rect x="542" y="340" width="214" height="80" rx="12" fill="#f5f8f8"/><text x="649" y="375" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">決めている人の割合の差、</text><text x="649" y="399" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">訓練での避難時間</text>
+<rect x="771" y="10" width="214" height="44" rx="10" fill="#2fa58c"/><text x="878" y="38" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">4 集計</text>
+<rect x="771" y="70" width="214" height="80" rx="12" fill="#e9f5f1"/><text x="878" y="105" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2933">個人が分からない粗さで</text><text x="878" y="129" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2933">計画や想定に使えるか</text>
+<rect x="771" y="160" width="214" height="80" rx="12" fill="#f5f8f8"/><text x="878" y="195" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">本人が同意した</text><text x="878" y="219" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">結果だけ</text>
+<rect x="771" y="250" width="214" height="80" rx="12" fill="#f5f8f8"/><text x="878" y="285" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">メッシュの粗さを</text><text x="878" y="309" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">変えて集計する</text>
+<rect x="771" y="340" width="214" height="80" rx="12" fill="#f5f8f8"/><text x="878" y="375" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">特定される危険と、</text><text x="878" y="399" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">地域差の見えやすさ</text>
+</svg></div>
+    <p class="cap">課題3で、測った結果に意味があるかを確かめる。課題4には注意が要る。避難にかかる時間を測っても、実際にすぐ逃げるかどうかは分からない。</p>
+    <h3 class="h3">進め方</h3>
+    <div class="wrap"><svg viewBox="0 0 1000 150" class="dia" role="img" aria-label="計測の検証、小規模な実験、地域での実証、普及の4段階。いまは計測の検証の準備中">
+<path d="M125 40H875" stroke="#c9d0d4" stroke-width="5"/>
+<circle cx="125" cy="40" r="22" fill="#e8a33a" stroke="#e8a33a" stroke-width="4"/><text x="125" y="46" text-anchor="middle" font-size="17" font-weight="800" fill="#1f2933">1</text><text x="125" y="90" text-anchor="middle" font-size="15.5" font-weight="800" fill="#1f2933">計測の検証（課題1）</text><text x="125" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">住宅とオフィスで</text><text x="125" y="138" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">繰り返し記録</text>
+<circle cx="375" cy="40" r="22" fill="#fff" stroke="#2fa58c" stroke-width="4"/><text x="375" y="46" text-anchor="middle" font-size="17" font-weight="800" fill="#1b6e5c">2</text><text x="375" y="90" text-anchor="middle" font-size="15.5" font-weight="800" fill="#1f2933">小規模な実験（課題2・3）</text><text x="375" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">協力者の判断と</text><text x="375" y="138" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">備えの変化を見る</text>
+<circle cx="625" cy="40" r="22" fill="#fff" stroke="#2fa58c" stroke-width="4"/><text x="625" y="46" text-anchor="middle" font-size="17" font-weight="800" fill="#1b6e5c">3</text><text x="625" y="90" text-anchor="middle" font-size="15.5" font-weight="800" fill="#1f2933">地域での実証（課題3・4）</text><text x="625" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">自治体かマンションの</text><text x="625" y="138" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">避難訓練で使う</text>
+<circle cx="875" cy="40" r="22" fill="#fff" stroke="#2fa58c" stroke-width="4"/><text x="875" y="46" text-anchor="middle" font-size="17" font-weight="800" fill="#1b6e5c">4</text><text x="875" y="90" text-anchor="middle" font-size="15.5" font-weight="800" fill="#1f2933">普及</text><text x="875" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">効果を確かめてから</text><text x="875" y="138" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">個別避難計画などへ</text>
+<text x="160" y="20" text-anchor="start" font-size="14" font-weight="800" fill="#9a5b00">いまここ（準備中）</text>
+</svg></div>
+  </section>
+</div>
+<div class="part" id="experiment">
+  <section class="sec">
+    <h2><i class="no r">5</i>スマホで測れるか、実験で確かめる</h2>
     <p class="lead">スマホだけで、<b>建物を出るまでの時間</b>を区間ごとに正しく測れるか</p>
     <div class="chips"><span class="chip warn">計画段階：まだ実施していない</span><span class="chip">住宅とオフィスの2か所</span><span class="chip">1か所20回、合計40回</span></div>
     <h3 class="h3">5つの地点で時刻を記録し、3つの状況で歩く</h3>
@@ -429,6 +471,7 @@ details>summary{cursor:pointer;font-weight:700;font-size:14px;margin-top:14px}
 <text x="4" y="318" text-anchor="start" font-size="15" font-weight="800" fill="#c62828">通行止め</text><text x="4" y="338" text-anchor="start" font-size="13" font-weight="700" fill="#4b5563">5回</text>
 <path d="M170 320H290" fill="none" stroke="#c62828" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M352 320H905" fill="none" stroke="#c9d0d4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 14"/><circle cx="318" cy="320" r="16" fill="#fff" stroke="#c62828" stroke-width="4"/><path d="M308 330l20-20" stroke="#c62828" stroke-width="4"/><path d="M290 320V372H880V320H910" fill="none" stroke="#c62828" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M914 307l22 13-22 13z" fill="#c62828"/><text x="585" y="398" text-anchor="middle" font-size="14" font-weight="700" fill="#c62828">別の経路でゴールへ（足止め＋遠回り）</text>
 </svg></div>
+    <p class="cap">障害物と通行止めを入れるのは、先行研究で、散らばった家具やふさがった道の影響が計算で示されているため。</p><div class="evs"><a class="ev pap" href="https://doi.org/10.3130/aijs.68.83_1" target="_blank" rel="noopener"><b>論文・報告書</b>例の住宅では震度6弱で3倍以上：岡田・黒田 2003</a><a class="ev pap" href="https://confit-sfs.atlas.jp/customer/jsces30/abstract/D-05-01.pdf" target="_blank" rel="noopener"><b>論文・報告書</b>家具の散乱：山崎・磯部 2025</a><a class="ev pap" href="https://www.gisa-japan.org/content/files/conferences/2016/papers/C23.pdf" target="_blank" rel="noopener"><b>論文・報告書</b>道路の閉塞：岸本ら 2016</a></div>
     <p class="cap">記録は必ず屋内で始める。階段の上と下では、立ち止まってから記録する。別の経路がなければ歩かず、「経路なし」と記録する。</p>
     <h3 class="h3">1か所で歩く順番</h3>
     <div class="wrap"><svg viewBox="0 0 1000 138" class="dia" role="img" aria-label="1か所20回の順番。通常5回、障害物5回、通行止め5回、通常5回">
@@ -462,7 +505,7 @@ details>summary{cursor:pointer;font-weight:700;font-size:14px;margin-top:14px}
     <div class="wrap"><svg viewBox="0 0 1000 214" class="dia" role="img" aria-label="動画から読んだ正解の時間とアプリの時間を区間ごとに比べ、誤差が1秒か10%の大きいほう以内の回が8割以上なら測れると判定する"><defs><marker id="exa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#4b5563"/></marker></defs>
 <rect x="8" y="10" width="220" height="84" rx="12" fill="#e9f5f1"/><text x="118.0" y="45.5" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2933">正解の時間</text><text x="118.0" y="68.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">同行者の動画をコマ送り</text><rect x="8" y="120" width="220" height="84" rx="12" fill="#fff8ec"/><text x="118.0" y="155.5" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2933">アプリの時間</text><text x="118.0" y="178.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">スマホの記録</text><path d="M232 52L290 92" stroke="#4b5563" stroke-width="2.5" marker-end="url(#exa)"/><path d="M232 162L290 122" stroke="#4b5563" stroke-width="2.5" marker-end="url(#exa)"/><rect x="296" y="62" width="170" height="90" rx="12" fill="#f5f8f8"/><text x="381.0" y="100.5" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2933">区間ごとの誤差</text><text x="381.0" y="123.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">アプリ − 正解</text><path d="M470 107L512 107" stroke="#4b5563" stroke-width="2.5" marker-end="url(#exa)"/><rect x="518" y="48" width="214" height="118" rx="12" fill="#fff" stroke="#4b5563" stroke-width="2.5"/><text x="625.0" y="89.0" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2933">誤差が1秒か10%の</text><text x="625.0" y="112.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">大きいほう以内の回が</text><text x="625.0" y="135.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">8割以上か</text><path d="M736 84L784 58" stroke="#4b5563" stroke-width="2.5" marker-end="url(#exa)"/><path d="M736 130L784 156" stroke="#4b5563" stroke-width="2.5" marker-end="url(#exa)"/><text x="752" y="56" text-anchor="middle" font-size="14" font-weight="800" fill="#1b6e5c">はい</text><text x="762" y="184" text-anchor="middle" font-size="14" font-weight="800" fill="#c62828">いいえ</text><rect x="790" y="10" width="202" height="84" rx="12" fill="#1b6e5c"/><text x="891.0" y="45.5" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">その区間は測れる</text><text x="891.0" y="68.5" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">参加者を募る実験へ</text><rect x="790" y="120" width="202" height="84" rx="12" fill="#fdecea"/><text x="891.0" y="155.5" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2933">その区間は難しい</text><text x="891.0" y="178.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">測り方を直して再実験</text>
 </svg></div>
-    <p class="cap">合格の基準は仮の値。歩き始める前に決め、途中で変えない。</p>
+    <div class="evs"><span class="ev asm"><b>仮定</b>1秒か10%・8割以上・各10回</span></div><p class="cap">合格の基準は仮の値で、先生に相談して決める。歩き始める前に決め、途中で変えない。</p>
     <h3 class="h3">この実験で分かること・分からないこと</h3>
     <div class="pcs">
       <div class="po ok"><b>分かる</b>地点でボタンを押す方法の誤差</div>
@@ -474,82 +517,37 @@ details>summary{cursor:pointer;font-weight:700;font-size:14px;margin-top:14px}
     </div>
     <h3 class="h3">安全のための決まり</h3>
     <div class="chips"><span class="chip">走らない</span><span class="chip">障害物は軽い箱を平らな通路にだけ置く</span><span class="chip">通行止めは紙を貼るだけで、扉や避難口はふさがない</span><span class="chip">避難はしごなどは使わない</span><span class="chip">管理者の許可を取る</span></div>
+    <p class="so"><b>だから</b>この実験で測れると分かれば、参加者を募る実験(課題2・3)へ進む。測れなければ、測り方を直す。</p>
   </section>
-</section>
-<section class="tab" id="target">
-  <section class="sec">
-  <section class="filters" aria-label="条件">
-    <div class="f"><div class="lab">ユーザーの幅(端末)</div><div class="opt" id="fDev" role="group" aria-label="端末"></div></div>
-    <div class="f"><div class="lab">エリア</div><select id="fArea" aria-label="エリア"></select></div>
-    <div class="f"><div class="lab">絞り込み</div>
-      <div class="sub2" style="margin-top:0">住宅の種類</div><div class="opt" id="fType" role="group" aria-label="住宅の種類"></div>
-      <div class="sub2">条件</div><div class="opt" id="fCond" role="group" aria-label="条件"></div>
+</div>
+  <section class="sec" id="status">
+    <h2>現在の状況と相談したいこと</h2>
+    <h3 class="h3">現在の状況</h3>
+    <div class="pcs">
+      <div class="po ok"><b>ある</b>iPhoneの記録アプリと、階・階段・部屋を推定する試作プログラム</div>
+      <div class="po ok"><b>ある</b>屋内の記録5件(オフィス4件、住宅1件)</div>
+      <div class="po ok"><b>ある</b>6つの論文データベースでの先行研究の調査と、最初の実験の計画</div>
+      <div class="po ng"><b>まだ</b>正解と比べた精度の評価</div>
+      <div class="po ng"><b>まだ</b>屋外の避難場所までの計測、Androidでの動作の確認</div>
+      <div class="po ng"><b>まだ</b>Scopus・Web of Scienceでの確認、判断の流れの専門家による確認</div>
     </div>
-  </section>
-
-  <section class="kpis" aria-live="polite">
-    <div class="kpi"><div class="lab">対象の世帯</div><div class="val" id="kH"></div><div class="note" id="kHs"></div></div>
-    <div class="kpi"><div class="lab">対象の人(世帯の人数)</div><div class="val" id="kP"></div><div class="note" id="kPs"></div></div>
-    <div class="kpi"><div class="lab">エリアの全世帯に対する割合</div><div class="val" id="kR"></div><div class="note" id="kRs"></div></div>
-  </section>
-
-  <div class="wrap"><svg id="sankey" viewBox="0 0 1000 440" role="img" aria-label="全世帯から対象ユーザーまでの絞り込み"></svg></div>
-    <details>
-    <summary>推計の仮定(調整できます)</summary>
-    <div id="sliders"></div>
-  </details>
-    <details>
-    <summary>推計の方法と出典</summary>
-    <div class="src" id="method"></div>
-  </details>
-
-    <h3 class="h3">対象となる企業・団体</h3>
-    <div class="tiles"><div class="tile"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5M9 12h.01M15 12h.01"/></svg><div class="tn">市区町村</div><div class="tv">1,741</div><div class="tc">個別避難計画に添付</div></div><div class="tile"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V3h10v18M15 9h4v12M8 7h4M8 11h4M8 15h4M3 21h18"/></svg><div class="tn">マンション</div><div class="tv">713万戸</div><div class="tc">建物の避難の流れ</div></div><div class="tile"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18L12 4zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg><div class="tn">都道府県・国</div><div class="tv">47+国</div><div class="tc">被害想定を実測で</div></div><div class="tile"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div class="tn">損害保険</div><div class="tv">—</div><div class="tc">備えの集計指標</div></div><div class="tile"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/><circle cx="12" cy="14" r="2"/></svg><div class="tn">不動産</div><div class="tv">—</div><div class="tc">避難のしやすさ</div></div><div class="tile"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10v11M8 21h8M7.5 6.5a6 6 0 0 1 9 0M5 4a9.5 9.5 0 0 1 14 0"/><circle cx="12" cy="9" r="1.5"/></svg><div class="tn">通信会社</div><div class="tv">—</div><div class="tc">配布の窓口</div></div></div>
-  </section>
-</section>
-<section class="tab" id="money">
-  <section class="sec">
-    <h2>誰がいくら払うか</h2>
-    <div class="kpis" style="grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)">
-      <div class="kpi"><div class="lab">年の売上</div><div class="val" id="rTotal"></div><div class="note" id="rTotalS"></div><div id="rBar" class="rbar" aria-hidden="true"></div><div id="rLeg" style="display:none"></div></div>
-      <div class="kpi"><svg id="rChart" viewBox="0 0 700 250" class="dia" role="img" aria-label="売る相手ごとの年の売上"></svg></div>
+    <h3 class="h3">先生に相談したいこと</h3>
+    <div class="pcs">
+      <div class="pc"><div class="pt">1 新しさ</div><div class="pn">本人のスマホだけで、家の中から避難場所までを区間ごとに測ることは、研究の新しさとして十分か</div></div>
+      <div class="pc"><div class="pt">2 先行研究</div><div class="pn">釧路市の調査、個別訓練、逃げトレ、Proulxの研究のほかに、比べるべき研究はあるか</div></div>
+      <div class="pc"><div class="pt">3 合格の基準</div><div class="pn">最初の実験の「誤差が1秒か10%の大きいほう以内の回が8割以上」は妥当か</div></div>
+      <div class="pc"><div class="pt">4 人数と期間</div><div class="pn">課題3の比較実験は、どのくらいの人数と期間が必要か</div></div>
+      <div class="pc"><div class="pt">5 倫理審査</div><div class="pn">自宅の中の記録を扱うとき、倫理審査はどう進めるか</div></div>
+      <div class="pc"><div class="pt">6 協力先</div><div class="pn">協力をお願いできる自治体、マンション、防災の専門家はいるか</div></div>
     </div>
-    <details><summary>価格と導入率を変える</summary><div class="wrap"><table class="rt" id="rTable"></table></div>
-    <p class="src">★出典あり：要支援者670万人・作成15.1%・年約20万件(内閣府・消防庁 R8)、1件7,000円(福山市)、分譲マンション713万戸(国交省)、市町村1,741。他は仮定。</p></details>
-  </section>
-  <section class="sec">
-    <h2>社会全体の効果</h2>
-    <div class="eq">
-      <div class="eb"><div class="lab">助かる人/回</div><div class="val" id="eLives"></div></div><div class="op">×</div>
-      <div class="eb"><div class="lab">1人の命の価値</div><div class="val" id="eVsl"></div></div><div class="op">=</div>
-      <div class="eb"><div class="lab">1回の地震あたり</div><div class="val" id="eEvent"></div></div><div class="op">×</div>
-      <div class="eb"><div class="lab">年に起きる確率</div><div class="val" id="eProb"></div></div><div class="op">=</div>
-      <div class="eb hl"><div class="lab">1年あたりの期待値</div><div class="val" id="eYear"></div></div>
-    </div>
-    <span id="eEventS" hidden></span><span id="eYearS" hidden></span>
-    <details><summary>前提を変える</summary><div class="cols3" id="eCtrl"></div>
-    <p class="src">減らせる死者 約12.1万人：南海トラフ 津波の死者21.5万人(すぐ避難20%)→9.4万人(70%)(国 2025年3月)。命の価値 6.01億円(国総研、旧2.26億円)。確率は仮定。</p></details>
-  </section>
-  <section class="sec">
-    <h2>お金の大きさ</h2>
-    <div class="wrap"><svg viewBox="0 0 1000 235" class="dia" role="img" aria-label="金額の大きさの比較(対数目盛)"><text x="250" y="30" text-anchor="end" font-size="14" fill="#374151">南海トラフ 経済被害</text><rect x="262" y="14" width="559" height="24" rx="4" fill="#c62828"/><text x="829" y="31" font-size="14" font-weight="800" fill="#111827">292兆円</text><text x="250" y="74" text-anchor="end" font-size="14" fill="#374151">首都直下 経済被害</text><rect x="262" y="58" width="503" height="24" rx="4" fill="#c62828"/><text x="773" y="75" font-size="14" font-weight="800" fill="#111827">83兆円</text><text x="250" y="118" text-anchor="end" font-size="14" fill="#374151">残りの個別避難計画(1件7,000円)</text><rect x="262" y="102" width="164" height="24" rx="4" fill="var(--teal)"/><text x="434" y="119" font-size="14" font-weight="800" fill="#111827">約400億円</text><text x="250" y="162" text-anchor="end" font-size="14" fill="#374151">防災情報システム市場/年</text><rect x="262" y="146" width="129" height="24" rx="4" fill="var(--teal)"/><text x="399" y="163" font-size="14" font-weight="800" fill="#111827">184億円</text><text x="250" y="206" text-anchor="end" font-size="14" fill="#374151">このサービスの売上/年(初期値)</text><rect x="262" y="190" width="42" height="24" rx="4" fill="var(--tealD)"/><text x="312" y="207" font-size="14" font-weight="800" fill="#111827">約26億円</text></svg></div><p class="cap">対数目盛。被害額は国の想定、市場は矢野経済研究所(2024年)。</p>
+    <p class="cap">測った結果を誰にどう届けるかは、<a href="#biz">事業</a>にまとめた。</p>
   </section>
 </section>
-<section class="tab" id="plan-tab">
+<section class="tab" id="biz">
+<div class="part" id="data">
   <section class="sec">
-    <h2>提案するプラン</h2>
-    <div class="tiles t4"><div class="tile"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg><div class="tn">個人 無料</div><div class="tv sm">0円</div><div class="tc">わが家の避難ルート</div></div><div class="tile"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c.6-3.5 3-5.5 6-5.5s5.4 2 6 5.5M14 20c.4-2.6 1.6-4.2 3-4.2s2.6 1.6 3 4.2"/></svg><div class="tn">個人 有料</div><div class="tv sm">月300円</div><div class="tc">家族・再計測・間取り</div></div><div class="tile"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V3h10v18M15 9h4v12M8 7h4M8 11h4M8 15h4M3 21h18"/></svg><div class="tn">マンション</div><div class="tv sm">戸あたり年1,000円</div><div class="tc">建物まるごと</div></div><div class="tile"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5M9 12h.01M15 12h.01"/></svg><div class="tn">自治体</div><div class="tv sm">1件7,000円〜</div><div class="tc">個別避難計画と地域</div></div></div>
-  </section>
-  <section class="sec">
-    <h2>進め方</h2>
-    <div class="steps"><div class="stp"><div class="bar"><i style="height:8%"></i></div><div class="sv">助成・実証</div><div class="sl">0〜1年目</div><div class="sn">検証</div></div><div class="stp"><div class="bar"><i style="height:22%"></i></div><div class="sv">数千万円</div><div class="sl">1〜2年目</div><div class="sn">実証と最初の売上</div></div><div class="stp"><div class="bar"><i style="height:62%"></i></div><div class="sv">数億〜10億円</div><div class="sl">2〜4年目</div><div class="sn">継続課金</div></div><div class="stp"><div class="bar"><i style="height:100%"></i></div><div class="sv">+数億円</div><div class="sl">4年目〜</div><div class="sn">集計データ</div></div></div>
-    <div class="chips"><span class="chip warn">最重要の未決：アプリで「決める率」が何pt上がるか</span><span class="chip">価格と最初の実証先</span><span class="chip">命の価値 6.01億か2.26億か</span><span class="chip">集計の粒度と同意の取り方</span></div>
-    <div id="phases" hidden></div>
-  </section>
-</section>
-<section class="tab" id="data">
-  <section class="sec">
-    <h2>必要なデータ → 処理 → 提供する価値</h2>
+    <p class="lead">研究で測れると分かった値を、<b>必要な人に届けて続ける</b></p>
+    <h2><i class="no b">6</i>測った値を、必要な人に届ける</h2>
     <div class="wrap"><svg viewBox="0 0 1000 560" class="dia" role="img" aria-label="データ、処理、提供する価値の流れ">
  <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#17785f"/></marker></defs>
  <g font-size="13" font-weight="800" fill="#6b7280"><text x="20" y="22">データ</text><text x="270" y="22">処理(端末の中)</text><text x="660" y="22">同意・集計</text><text x="830" y="22">提供する価値</text></g>
@@ -579,23 +577,63 @@ details>summary{cursor:pointer;font-weight:700;font-size:14px;margin-top:14px}
 <rect x="20" y="60" width="190" height="56" rx="12" fill="#e9f5f1"/><text x="40" y="84" font-size="15" font-weight="800" fill="#14594a">気圧</text><text x="40" y="105" font-size="13" fill="#374151">階の高さ</text><path d="M210 88 C 245 88, 245 145, 274 145" fill="none" stroke="#17785f" stroke-width="2" marker-end="url(#ah2)"/><rect x="20" y="138" width="190" height="56" rx="12" fill="#e9f5f1"/><text x="40" y="162" font-size="15" font-weight="800" fill="#14594a">歩数・IMU</text><text x="40" y="183" font-size="13" fill="#374151">道のり</text><path d="M210 166 C 245 166, 245 145, 274 145" fill="none" stroke="#17785f" stroke-width="2" marker-end="url(#ah2)"/><rect x="20" y="216" width="190" height="56" rx="12" fill="#e9f5f1"/><text x="40" y="240" font-size="15" font-weight="800" fill="#14594a">カメラ・AR</text><text x="40" y="261" font-size="13" fill="#374151">床・壁(追加)</text><path d="M210 244 C 245 244, 245 145, 274 145" fill="none" stroke="#17785f" stroke-width="2" marker-end="url(#ah2)"/><rect x="20" y="294" width="190" height="56" rx="12" fill="#e9f5f1"/><text x="40" y="318" font-size="15" font-weight="800" fill="#14594a">LiDAR・映像</text><text x="40" y="339" font-size="13" fill="#374151">精密(追加)</text><path d="M210 322 C 245 322, 245 145, 274 145" fill="none" stroke="#17785f" stroke-width="2" marker-end="url(#ah2)"/><rect x="20" y="372" width="190" height="56" rx="12" fill="#e9f5f1"/><text x="40" y="396" font-size="15" font-weight="800" fill="#14594a">GPS(外)</text><text x="40" y="417" font-size="13" fill="#374151">避難場所まで</text><path d="M210 400 C 245 400, 245 315, 274 315" fill="none" stroke="#17785f" stroke-width="2" marker-end="url(#ah2)"/><rect x="815" y="45" width="170" height="62" rx="12" fill="#14594a" stroke="#14594a" stroke-width="2"/><text x="900" y="71" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">本人・家族</text><text x="900" y="93" text-anchor="middle" font-size="13" fill="#fff">避難ルートと時間</text><rect x="815" y="140" width="170" height="62" rx="12" fill="#fff" stroke="#14594a" stroke-width="2"/><text x="900" y="166" text-anchor="middle" font-size="15" font-weight="800" fill="#14594a">市区町村</text><text x="900" y="188" text-anchor="middle" font-size="13" fill="#374151">個別避難計画</text><path d="M800 315 C 808 315, 800 171, 811 171" fill="none" stroke="#17785f" stroke-width="2" marker-end="url(#ah2)"/><rect x="815" y="235" width="170" height="62" rx="12" fill="#fff" stroke="#14594a" stroke-width="2"/><text x="900" y="261" text-anchor="middle" font-size="15" font-weight="800" fill="#14594a">マンション</text><text x="900" y="283" text-anchor="middle" font-size="13" fill="#374151">建物の避難の流れ</text><path d="M800 315 C 808 315, 800 266, 811 266" fill="none" stroke="#17785f" stroke-width="2" marker-end="url(#ah2)"/><rect x="815" y="330" width="170" height="62" rx="12" fill="#fff" stroke="#14594a" stroke-width="2"/><text x="900" y="356" text-anchor="middle" font-size="15" font-weight="800" fill="#14594a">県・国</text><text x="900" y="378" text-anchor="middle" font-size="13" fill="#374151">被害想定を実測で</text><path d="M800 315 C 808 315, 800 361, 811 361" fill="none" stroke="#17785f" stroke-width="2" marker-end="url(#ah2)"/><rect x="815" y="425" width="170" height="62" rx="12" fill="#fff" stroke="#14594a" stroke-width="2"/><text x="900" y="451" text-anchor="middle" font-size="15" font-weight="800" fill="#14594a">保険・不動産</text><text x="900" y="473" text-anchor="middle" font-size="13" fill="#374151">商品・物件の根拠</text><path d="M800 315 C 808 315, 800 456, 811 456" fill="none" stroke="#17785f" stroke-width="2" marker-end="url(#ah2)"/>
 </svg></div>
     <div class="chips"><span class="chip"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>点線の中(端末)から位置は出さない</span><span class="chip">濃い色＝本人だけが見る</span></div>
+    <div class="evs"><span class="ev own"><b>自分の調査・計画</b>処理の一部は試作済み(階・階段・部屋)。避難の計算と集計はこれから</span></div>
   </section>
-</section>
-<section class="tab" id="spread">
+</div>
+<div class="part" id="plan-tab">
   <section class="sec">
-    <h2>広げ方</h2>
-    <div class="road"><div class="rd"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5M9 12h.01M15 12h.01"/></svg><div class="sl">1年目</div><div class="sn">実証の市・数棟</div></div><div class="rd"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><div class="sl">2年目</div><div class="sn">自治体の訓練・防災週間</div></div><div class="rd"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V3h10v18M15 9h4v12M8 7h4M8 11h4M8 15h4M3 21h18"/></svg><div class="sl">3年目</div><div class="sn">管理会社で一括導入</div></div><div class="rd"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10v11M8 21h8M7.5 6.5a6 6 0 0 1 9 0M5 4a9.5 9.5 0 0 1 14 0"/><circle cx="12" cy="9" r="1.5"/></svg><div class="sl">4〜5年目</div><div class="sn">通信・保険の特典</div></div></div>
+    <h3 class="h3">誰に、何を、いくらで</h3>
+    <div class="wrap"><table class="rt who"><thead><tr><th>相手</th><th>数と根拠</th><th>届ける値</th><th>価格と根拠</th></tr></thead><tbody><tr><td><b>本人・家族</b></td><td><b>3,102万世帯</b><div class="evs"><a class="ev calc" href="#target"><b>推計</b>2の推計</a></div></td><td>出口・避難場所までの時間、詰まる所</td><td><b>0円 / 月300円</b><div class="evs"><span class="ev asm"><b>仮定</b>月300円</span></div></td></tr><tr><td><b>市区町村</b></td><td><b>1,741団体<br>要支援者 670万人</b><div class="evs"><a class="ev stat" href="https://www.bousai.go.jp/taisaku/hisaisyagyousei/pdf/r8chosa1.pdf" target="_blank" rel="noopener"><b>公的統計</b>内閣府・消防庁 R8</a><a class="ev pol" href="https://www.bousai.go.jp/kaigirep/hakusho/r07/honbun/1b_1s_02_04.html" target="_blank" rel="noopener"><b>制度</b>計画の作成は努力義務・交付税措置</a></div></td><td>個別避難計画に付ける、家からの時間と手助けが要る区間</td><td><b>1件 7,000円</b><div class="evs"><a class="ev stat" href="https://www.city.sendai.jp/kekaku/kurashi/anzen/saigaitaisaku/youhairyosya/documents/04_fukushijigyosyo.pdf" target="_blank" rel="noopener"><b>公的統計</b>仙台市が計画1件に払う謝礼</a></div></td></tr><tr><td><b>マンション</b></td><td><b>分譲 723.6万戸</b><div class="evs"><a class="ev stat" href="https://www.mlit.go.jp/jutakukentiku/house/content/002027585.pdf" target="_blank" rel="noopener"><b>公的統計</b>国交省 R7年末</a></div></td><td>建物全体の流れ、混む階段</td><td><b>1戸 年1,000円</b><div class="evs"><span class="ev asm"><b>仮定</b>価格</span><a class="ev pol" href="https://www.metro.tokyo.lg.jp/information/press/2025/05/2025050710" target="_blank" rel="noopener"><b>制度</b>参考：東京都の防災備蓄の補助 上限100万円</a></div></td></tr><tr><td><b>都道府県・国</b></td><td><b>47+国</b><div class="evs"><a class="ev est" href="https://scienceportal.jst.go.jp/stories/20250401_e01/" target="_blank" rel="noopener"><b>国・県の試算</b>被害想定は「すぐ避難20%」の仮定を使う</a></div></td><td>避難にかかる時間の分布(集計だけ)</td><td><b>1件 年500万円</b><div class="evs"><span class="ev asm"><b>仮定</b>価格</span></div></td></tr><tr><td><b>保険・不動産・通信</b></td><td><b>未調査</b><div class="evs"><span class="ev asm"><b>仮定</b>需要はまだ確かめていない</span></div></td><td>備えの集計、物件の説明、配布の窓口</td><td><b>未定</b><div class="evs"><span class="ev asm"><b>仮定</b>価格</span></div></td></tr></tbody></table></div>
+    <h3 class="h3">いま始める理由</h3>
+    <div class="evs"><a class="ev pol" href="https://www.bousai.go.jp/juyou/hossokushiki.html" target="_blank" rel="noopener"><b>制度</b>防災庁が2026年11月2日に発足</a><a class="ev pol" href="https://www.digital.go.jp/policies/disaster_prevention/disaster-apps-and-services" target="_blank" rel="noopener"><b>制度</b>デジタル庁が自治体の防災アプリ調達を後押し</a><a class="ev stat" href="https://www.bousai.go.jp/taisaku/hisaisyagyousei/pdf/r8chosa1.pdf" target="_blank" rel="noopener"><b>公的統計</b>個別避難計画は直近1年で19.8万件</a></div>
+    <p class="so"><b>だから</b>最初の相手は、計画づくりが制度で決まっている市区町村と、建物ごとにまとめて使えるマンションにする。</p>
   </section>
+</div>
+<div class="part" id="money">
   <section class="sec">
-    <h2>増えると想定する人数</h2>
+    <h2><i class="no b">7</i>続けられる収入にする</h2>
+    <div class="evs"><span class="ev calc"><b>推計</b>相手の数(根拠は上の表)× 価格 × 導入率</span><span class="ev asm"><b>仮定</b>導入率 1〜30%</span></div>
+    <div class="kpis rev">
+      <div class="kpi"><div class="lab">年の売上</div><div class="val" id="rTotal"></div><div class="note" id="rTotalS"></div><div id="rBar" class="rbar" aria-hidden="true"></div><div id="rLeg" style="display:none"></div></div>
+      <div class="kpi"><div class="wrap" style="margin-top:0"><svg id="rChart" viewBox="0 0 700 250" class="dia" role="img" aria-label="売る相手ごとの年の売上"></svg></div></div>
+    </div>
+    <details><summary>価格と導入率を変える</summary><div class="wrap"><table class="rt" id="rTable"></table></div></details>
+    <h3 class="h3">お金の大きさを比べる</h3>
+    <div class="wrap"><svg viewBox="0 0 1000 235" class="dia" role="img" aria-label="金額の大きさの比較(対数目盛)"><text x="250" y="30" text-anchor="end" font-size="14" fill="#374151">南海トラフ 経済被害</text><rect x="262" y="14" width="559" height="24" rx="4" fill="#c62828"/><text x="829" y="31" font-size="14" font-weight="800" fill="#111827">292兆円</text><text x="250" y="74" text-anchor="end" font-size="14" fill="#374151">首都直下 経済被害</text><rect x="262" y="58" width="503" height="24" rx="4" fill="#c62828"/><text x="773" y="75" font-size="14" font-weight="800" fill="#111827">83兆円</text><text x="250" y="118" text-anchor="end" font-size="14" fill="#374151">残りの個別避難計画(1件7,000円)</text><rect x="262" y="102" width="164" height="24" rx="4" fill="var(--teal)"/><text x="434" y="119" font-size="14" font-weight="800" fill="#111827">約400億円</text><text x="250" y="162" text-anchor="end" font-size="14" fill="#374151">防災情報システム市場/年</text><rect x="262" y="146" width="129" height="24" rx="4" fill="var(--teal)"/><text x="399" y="163" font-size="14" font-weight="800" fill="#111827">184億円</text><text x="250" y="206" text-anchor="end" font-size="14" fill="#374151">このサービスの売上/年(初期値)</text><rect x="262" y="190" width="42" height="24" rx="4" fill="var(--tealD)"/><text x="312" y="207" font-size="14" font-weight="800" fill="#111827">約26億円</text></svg></div>
+    <div class="evs"><a class="ev est" href="https://www.nippon.com/ja/japan-data/h02873/" target="_blank" rel="noopener"><b>国・県の試算</b>被害額 292兆円・83兆円(国の想定)</a><a class="ev mkt" href="https://www.yano.co.jp/press-release/show/press_id/3909" target="_blank" rel="noopener"><b>民間調査</b>市場 184億円(矢野経済研究所 2024年)</a><span class="ev calc"><b>推計</b>残りの計画 約568万人 × 7,000円</span></div>
+    <p class="cap">対数目盛。</p>
+    <h3 class="h3">社会全体の効果</h3>
+    <div class="eq">
+      <div class="eb"><div class="lab">助かる人/回</div><div class="val" id="eLives"></div></div><div class="op">×</div>
+      <div class="eb"><div class="lab">1人の命の価値</div><div class="val" id="eVsl"></div></div><div class="op">=</div>
+      <div class="eb"><div class="lab">1回の地震あたり</div><div class="val" id="eEvent"></div></div><div class="op">×</div>
+      <div class="eb"><div class="lab">年に起きる確率</div><div class="val" id="eProb"></div></div><div class="op">=</div>
+      <div class="eb hl"><div class="lab">1年あたりの期待値</div><div class="val" id="eYear"></div></div>
+    </div>
+    <span id="eEventS" hidden></span><span id="eYearS" hidden></span>
+    <details><summary>前提を変える</summary><div class="cols3" id="eCtrl"></div></details>
+    <div class="evs"><a class="ev est" href="https://scienceportal.jst.go.jp/stories/20250401_e01/" target="_blank" rel="noopener"><b>国・県の試算</b>減らせる死者 最大 約12.1万人(1と同じ試算)</a><span class="ev asm"><b>仮定</b>そのうちアプリの貢献 1%</span><a class="ev pol" href="https://www.nilim.go.jp/lab/peg/img/file2300.pdf" target="_blank" rel="noopener"><b>制度</b>命の価値 6.01億円(国の公共事業の評価)</a><span class="ev asm"><b>仮定</b>年4%(30年で70%に相当)</span></div>
+    <p class="cap">貢献の割合に裏付けはまだない。研究課題3の結果で置き換える。南海トラフ地震の30年以内の確率は、国の評価で「60〜90%程度以上」と「20〜50%」の2つがある(<a href="https://www.jishin.go.jp/evaluation/long_term_evaluation/summary_nankai/" target="_blank" rel="noopener">地震調査研究推進本部</a>)。</p>
+  </section>
+</div>
+<div class="part" id="spread">
+  <section class="sec">
+    <h2>研究の結果に合わせて広げる</h2>
+    <div class="road"><div class="rd"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5M9 12h.01M15 12h.01"/></svg><div class="sl">0〜1年目</div><div class="sn">検証</div><div class="cap">研究の実験1・2</div><div class="sv">助成・実証の予算</div><div class="cap">次へ進む条件：測れると分かる、決める人が増える</div></div><div class="rd"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><div class="sl">1〜2年目</div><div class="sn">市町村と数棟で実証</div><div class="cap">訓練・防災週間に合わせる</div><div class="sv">数千万円</div><div class="cap">次へ進む条件：実証先が続けて使う</div></div><div class="rd"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V3h10v18M15 9h4v12M8 7h4M8 11h4M8 15h4M3 21h18"/></svg><div class="sl">2〜4年目</div><div class="sn">管理会社で一括導入</div><div class="cap">自治体の年額利用</div><div class="sv">数億〜10億円</div><div class="cap">次へ進む条件：解約が少ない</div></div><div class="rd"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10v11M8 21h8M7.5 6.5a6 6 0 0 1 9 0M5 4a9.5 9.5 0 0 1 14 0"/><circle cx="12" cy="9" r="1.5"/></svg><div class="sl">4年目〜</div><div class="sn">通信・保険の特典</div><div class="cap">集計データの提供</div><div class="sv">+数億円</div><div class="cap">次へ進む条件：本人の同意と匿名の集計</div></div></div>
+    <div class="evs"><span class="ev asm"><b>仮定</b>時期と売上の目安</span></div>
+    <h3 class="h3">増えると想定する人数</h3>
+    <div class="evs"><span class="ev asm"><b>仮定</b>自治体・棟・個人の数</span></div>
     <div class="kpis">
       <div class="kpi"><div class="lab">5年目の利用者</div><div class="val" id="sTotal"></div><div class="note" id="sTotalS"></div></div>
       <div class="kpi"><div class="lab">対象の人に対する割合</div><div class="val" id="sPct"></div><div class="pg"><i id="sPctBar"></i></div></div>
-      <div class="kpi"><div class="lab">参考：防災アプリを入れている人</div><div class="val">45<span class="u">%</span></div><div class="note">スマホ所有者(ドコモ モバイル社会研究所 2024年)</div></div>
+      <div class="kpi"><div class="lab">参考：防災アプリを入れている人</div><div class="val">45<span class="u">%</span></div><div class="note">スマホを持つ人のうち</div><div class="evs"><a class="ev mkt" href="https://www.j-cast.com/2025/02/17501669.html" target="_blank" rel="noopener"><b>民間調査</b>モバイル社会研究所 2024年(J-CASTの記事)</a></div></div>
     </div>
     <div class="wrap" style="margin-top:14px"><svg id="spreadChart" viewBox="0 0 1000 330" role="img" aria-label="年ごとの想定利用者数" style="width:100%;height:auto;display:block;min-width:600px"></svg></div>
     <details><summary>経路ごとの数を変える(初期値は仮定)</summary><div class="wrap"><table class="rt" id="sTable"></table></div></details>
+    <div id="phases" hidden></div>
+    <p class="so"><b>最重要の未決</b>結果を見た人の「決める率」が何ポイント上がるか。これが分かるまで、効果と売上は仮定のまま。<a href="#research">研究課題3へ戻る</a></p>
   </section>
+</div>
 </section>
 </main>
 
@@ -710,16 +748,16 @@ function renderEffect(){
  try{localStorage.setItem('tuE',JSON.stringify(E))}catch(e){}
 }
 $('eCtrl').innerHTML=`<div class="f ctl"><label for="e_share">アプリの貢献率</label><span class="o" id="o_share"></span><input type="range" id="e_share" min="0.1" max="20" step="0.1" value="${E.share}"><span class="note">早めの避難で減らせる死者のうち、アプリが助ける割合(仮定)</span></div>
-<div class="f ctl"><label>1人の命の価値</label><div class="opt" id="e_vsl"><button type="button" data-v="6.01">6.01億円(新)</button><button type="button" data-v="2.26">2.26億円(旧)</button></div><span class="note">公共事業の評価で使う値。新しい値は正式採用を要確認</span></div>
+<div class="f ctl"><label>1人の命の価値</label><div class="opt" id="e_vsl"><button type="button" data-v="6.01">6.01億円(新)</button><button type="button" data-v="2.26">2.26億円(旧)</button></div><span class="note">公共事業の評価で使う値。2024年9月に2.26億円から6.01億円へ改定</span></div>
 <div class="f ctl"><label for="e_prob">年に起きる確率</label><span class="o" id="o_prob"></span><input type="range" id="e_prob" min="0.5" max="10" step="0.5" value="${E.prob}"><span class="note">4%は「30年で70%」と置いた場合(仮定)</span></div>`;
 const syncE=()=>{$('o_share').textContent=E.share+'%';$('o_prob').textContent=E.prob+'%';$('e_vsl').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===E.vsl));renderEffect()};
 $('e_share').oninput=e=>{E.share=+e.target.value;syncE()};$('e_prob').oninput=e=>{E.prob=+e.target.value;syncE()};
 $('e_vsl').querySelectorAll('button').forEach(b=>b.onclick=()=>{E.vsl=+b.dataset.v;syncE()});
 const RV=[
  {k:'plan',when:'1〜2年目から',who:'市町村',what:'個別避難計画に付ける、家から避難場所までの時間と詰まる所',base:()=>200000,baseL:'年に作られる計画 約20万件★',p:7000,pL:'円/件★',a:10,aL:'%を受託'},
- {k:'condo',when:'1〜2年目から',who:'マンション管理会社・管理組合',what:'建物全体の避難の流れ、混む階段、訓練の振り返り',base:()=>7130000,baseL:'分譲マンション 約713万戸★',p:1000,pL:'円/戸・年',a:10,aL:'%が導入'},
+ {k:'condo',when:'1〜2年目から',who:'マンション管理会社・管理組合',what:'建物全体の避難の流れ、混む階段、訓練の振り返り',base:()=>7236000,baseL:'分譲マンション 約723.6万戸★',p:1000,pL:'円/戸・年',a:10,aL:'%が導入'},
  {k:'city',when:'2〜4年目から',who:'市町村',what:'年額サービス(要支援者と地域の避難データの管理)',base:()=>1741,baseL:'市区町村 1,741★',p:3000000,pL:'円/団体・年',a:10,aL:'%が導入'},
- {k:'person',when:'2〜4年目から',who:'個人(有料プラン)',what:'家族の登録、詳しい対策、間取り推定などの追加機能',base:()=>lastHH,baseL:'上で選んだ対象の世帯',p:300,pL:'円/月',a:1,aL:'%が有料',mon:1},
+ {k:'person',when:'2〜4年目から',who:'個人(有料プラン)',what:'家族の登録、詳しい対策、間取り推定などの追加機能',base:()=>lastHH,baseL:'「なぜ必要か」の2で選んだ対象の世帯',p:300,pL:'円/月',a:1,aL:'%が有料',mon:1},
  {k:'data',when:'4年目以降',who:'都道府県・国・保険・不動産',what:'メッシュごとの避難時間の分布、備えていない世帯の割合',base:()=>47,baseL:'都道府県 47(相手の目安)',p:5000000,pL:'円/件・年',a:30,aL:'%と契約'}];
 const RC=['var(--teal)','#74c4ac','var(--tealD)','#b5e0d3','#4b5563'];
 const R={};try{Object.assign(R,JSON.parse(localStorage.getItem('tuR')||'{}'))}catch(e){}
@@ -771,15 +809,15 @@ const FL={
  po:{l:'停電',n:{a:[0,240,'s','停電\n(災害・設備の故障)'],b:[1,240,'a','明かりを確保\nブレーカーを落とす',[1],'kan'],c:[2,240,'q','命に関わる電気機器？\n(在宅医療など)',[6]],d:[3,90,'q','予備電源で\n足りる？'],e:[4,40,'h','在宅で継続',[7]],f:[4,160,'o','電源のある所へ\n病院・福祉避難所',[3,6]],g:[3,300,'q','暑さ・寒さ・断水に\n耐えられる？',[6]],h:[4,280,'q','水・食料・トイレは\n3日分ある？',[5],'stock'],i:[5,230,'h','在宅避難',[5,7]],j:[5,360,'o','給水所・避難所を\n利用',[3]],k:[4,440,'o','冷暖房のある\n避難所・親戚宅へ',[3]],l:[2,420,'a','高層はEV停止\n階段で上り下り',[6]]},
   e:[['a','b'],['b','c'],['c','d','はい'],['d','e','はい'],['d','f','いいえ'],['c','g','いいえ'],['g','h','はい'],['h','i','はい'],['h','j','いいえ'],['g','k','いいえ'],['b','l']]}};
 const PREP={
- furn:{n:'家具・家電を固定',p:37.6,s:'内閣府 世論調査 R7',ok:'下敷き・出口がふさがるのを防ぐ。東京都の想定では固定率100%で家具による死者・重傷者が約8割減',ng:'阪神・淡路では、けが人の4分の3近くが家具の転倒など'},
- seis:{n:'住宅が耐震性あり',p:90,s:'国交省 2023年推計',ok:'倒れず、在宅避難の候補になる',ng:'耐震性不十分は約570万戸。阪神・淡路の死者の約88%が家屋・家具の倒壊による圧迫死'},
- kan:{n:'感震ブレーカーを設置',p:6.0,s:'割合：内閣府 世論調査 R7 ／ 火災：消防庁',ok:'揺れで電気を止め、通電火災を防ぐ',ng:'過去の大地震では、電気が原因の火災が半数以上'},
- route:{n:'避難場所・経路を決めている',p:37.0,s:'内閣府 世論調査 R7',ok:'迷わず安全な道で移動できる',ng:'その場で探す・危ない道を通る(地震時の効果を示す試算は未確認)'},
- stock:{n:'トイレ3日分を備蓄',p:27.2,s:'内閣府 世論調査 R7 問8',x:'3日分以上の備蓄：飲料水 69.8%、食料 59.8%、携帯・簡易トイレ 27.2%。3つともそろう人は多くても27.2%',ok:'家が無事なら在宅避難を続けやすい',ng:'避難所へ移ることになりやすい。避難生活では関連死も起きる(熊本地震2016の関連死220人は直接死の4.4倍)'},
- anpi:{n:'安否確認の方法を決めた',p:15.1,s:'内閣府 世論調査 R7',ok:'家族を探しに危ない所へ出ずに済む',ng:'連絡が取れず、移動して危険にあう(数字の試算は未確認)'},
- haz:{n:'危ない場所(浸水など)を確認',p:30.5,s:'内閣府 世論調査 R7',ok:'自宅が区域かどうかで迷わず判断できる',ng:'区域内と気づかず、逃げ遅れる'},
- early:{n:'国の仮定：すぐ避難',p:20,as:1,s:'国 南海トラフ想定 2025年、宮崎県 2026年',x:'計算のために置かれた値で、実際に備えている人の割合ではない',ok:'国の試算で津波の死者 9.4万人。宮崎県の試算で死者 約5,400人',ng:'国の試算で津波の死者 21.5万人。宮崎県の試算で死者 約2.1万人'},
- routeF:{n:'避難場所・経路を決めた(風水害)',p:34.6,s:'内閣府 世論調査 R7',ok:'早めに立ち退ける',ng:'暗くなってから・水が来てから動くことになる'}};
+ furn:{n:'家具・家電を固定',p:37.6,s:[['内閣府 世論調査 R7','https://survey.gov-online.go.jp/public_safety/202510/r07/r07-bousai/index.html'],['負傷の原因：内閣府 教訓情報資料集','https://www.bousai.go.jp/kyoiku/kyokun/hanshin_awaji/data/detail/1-1-2.html']],ok:'下敷きになる、出口がふさがるのを防ぐ',ng:'阪神・淡路のけがの多くは、家具の転倒、家屋の倒壊、落下物など'},
+ seis:{n:'住宅が耐震性あり',p:90,s:[['国交省 2023年推計','https://www.mlit.go.jp/policy/shingikai/content/001885273.pdf'],['死因：国交省(警察庁調べ)','https://www.mlit.go.jp/jutakukentiku/build/taishin/01higai.pdf']],ok:'倒れず、在宅避難の候補になる',ng:'耐震性不十分は約570万戸。阪神・淡路の死者の約88%が家屋・家具の倒壊による圧迫死'},
+ kan:{n:'感震ブレーカーを設置',p:6.0,s:[['内閣府 世論調査 R7','https://survey.gov-online.go.jp/public_safety/202510/r07/r07-bousai/index.html'],['火災：内閣官房の資料','https://www.cas.go.jp/jp/seisaku/suisinkaigi/joukyou_dai16/shiryou6.pdf']],ok:'揺れで電気を止め、通電火災を防ぐ',ng:'電気が原因の火災は、阪神・淡路で約6割、東日本で5割強'},
+ route:{n:'避難場所・経路を決めている',p:37.0,s:[['内閣府 世論調査 R7','https://survey.gov-online.go.jp/public_safety/202510/r07/r07-bousai/index.html']],ok:'迷わず安全な道で移動できる',ng:'その場で探す・危ない道を通る(地震時の効果を示す試算は未確認)'},
+ stock:{n:'トイレ3日分を備蓄',p:27.2,s:[['内閣府 世論調査 R7','https://survey.gov-online.go.jp/public_safety/202510/r07/r07-bousai/index.html'],['関連死：熊本日日新聞','https://kumanichi.com/articles/2038265']],x:'3日分以上の備蓄：飲料水 69.8%、食料 59.8%、携帯・簡易トイレ 27.2%。3つともそろう人は多くても27.2%',ok:'家が無事なら在宅避難を続けやすい',ng:'避難所へ移ることになりやすい。避難生活では関連死も起きる(熊本地震2016の関連死220人は直接死の4.4倍)'},
+ anpi:{n:'安否確認の方法を決めた',p:15.1,s:[['内閣府 世論調査 R7','https://survey.gov-online.go.jp/public_safety/202510/r07/r07-bousai/index.html']],ok:'家族を探しに危ない所へ出ずに済む',ng:'連絡が取れず、移動して危険にあう(数字の試算は未確認)'},
+ haz:{n:'危ない場所(浸水など)を確認',p:30.5,s:[['内閣府 世論調査 R7','https://survey.gov-online.go.jp/public_safety/202510/r07/r07-bousai/index.html']],ok:'自宅が区域かどうかで迷わず判断できる',ng:'区域内と気づかず、逃げ遅れる'},
+ early:{n:'国の仮定：すぐ避難',p:20,as:1,s:[['国の想定 2025年','https://scienceportal.jst.go.jp/stories/20250401_e01/'],['宮崎県 2026年','https://www.pref.miyazaki.lg.jp/documents/106883/106883_20260330104518-1.pdf']],x:'計算のために置かれた値で、実際に備えている人の割合ではない',ok:'国の試算で津波の死者 9.4万人。宮崎県の試算で死者 約5,400人',ng:'国の試算で津波の死者 21.5万人。宮崎県の試算で死者 約2.1万人'},
+ routeF:{n:'避難場所・経路を決めた(風水害)',p:34.6,s:[['内閣府 世論調査 R7','https://survey.gov-online.go.jp/public_safety/202510/r07/r07-bousai/index.html']],ok:'早めに立ち退ける',ng:'暗くなってから・水が来てから動くことになる'}};
 let fk='eq',fHi=0;
 function drawFlow(){
  const F=FL[fk],X=c=>10+c*200,W=148,H=72,pos={};
@@ -801,7 +839,7 @@ function drawFlow(){
   if(F.n[k][5]){const q=PREP[F.n[k][5]],yy=y+H+5;usedP.push(F.n[k][5]);g+=`<g class="pb" data-p="${F.n[k][5]}" style="cursor:pointer"><rect x="${P.x}" y="${yy}" width="${W}" height="9" rx="4" fill="${q.as?'#e5e7eb':'#f5c9c4'}"/><rect x="${P.x}" y="${yy}" width="${(W*q.p/100).toFixed(1)}" height="9" rx="4" fill="${q.as?'#9ca3af':'#2fa58c'}"/><text x="${P.x}" y="${yy+22}" font-size="11.5" font-weight="700" fill="#374151" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(q.n)} <tspan fill="#17785f" font-weight="800">${q.p}%</tspan></text></g>`}
   (bd||[]).forEach((n,i)=>{used.add(n);const cx=P.x+W-8-i*24,cy=y;g+=`<g class="bdg" data-n="${n}" style="cursor:pointer"><circle cx="${cx}" cy="${cy}" r="11" fill="#e8a33a" stroke="#fff" stroke-width="2"${fHi===n?' stroke-width="3" stroke="#111827"':''}/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${n}</text></g>`})}
  $('flowSvg').innerHTML=g+lab;
- $('prepCards').innerHTML=[...new Set(usedP)].map(k=>{const q=PREP[k];return `<div class="pc"><div class="pt">${esc(q.n)}</div><div class="pbar"${q.as?' style="background:#e5e7eb"':''}><i style="width:${q.p}%${q.as?';background:#9ca3af':''}"></i></div>${q.as?'':`<div class="pn"><b>${q.p}%</b> 備えている ／ <b class="r">${num(100-q.p,1)}%</b> 備えていない</div>`}${q.x?`<div class="cap">${esc(q.x)}</div>`:''}<div class="po ok"><b>${q.as?'すぐ避難が70%の場合':'備えていた'}</b>${esc(q.ok)}</div><div class="po ng"><b>${q.as?'すぐ避難が20%の場合':'いなかった'}</b>${esc(q.ng)}</div><div class="cap">${esc(q.s)}</div></div>`}).join('');
+ $('prepCards').innerHTML=[...new Set(usedP)].map(k=>{const q=PREP[k];return `<div class="pc"><div class="pt">${esc(q.n)}</div><div class="pbar"${q.as?' style="background:#e5e7eb"':''}><i style="width:${q.p}%${q.as?';background:#9ca3af':''}"></i></div>${q.as?'':`<div class="pn"><b>${q.p}%</b> 備えている ／ <b class="r">${num(100-q.p,1)}%</b> 備えていない</div>`}${q.x?`<div class="cap">${esc(q.x)}</div>`:''}<div class="po ok"><b>${q.as?'すぐ避難が70%の場合':'備えていた'}</b>${esc(q.ok)}</div><div class="po ng"><b>${q.as?'すぐ避難が20%の場合':'いなかった'}</b>${esc(q.ng)}</div><div class="evs">${q.s.map(([l,u])=>`<a class="ev" href="${esc(u)}" target="_blank" rel="noopener"><b>根拠</b>${esc(l)}</a>`).join('')}</div></div>`}).join('');
  $('flowSvg').querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>{fk=e.dataset.go;fHi=0;drawFlow()});
  $('flowSvg').querySelectorAll('.bdg').forEach(e=>e.onclick=()=>{fHi=fHi===+e.dataset.n?0:+e.dataset.n;drawFlow()});
  $('flowSel').innerHTML=Object.keys(FL).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===fk}">${FL[k].l}</button>`).join('');
@@ -838,9 +876,10 @@ function renderSpread(){
 }
 let lastPpl=0;
 const TABS=[...document.querySelectorAll('.toc [data-t]')];
-function showTab(id){if(!document.getElementById(id))id='focus';TABS.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('on',s.id===id))}
-TABS.forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.t);showTab(b.dataset.t);window.scrollTo(0,0)});
-showTab(location.hash.slice(1));if(location.hash)addEventListener('load',()=>setTimeout(()=>window.scrollTo({top:0,behavior:'instant'}),0));addEventListener('hashchange',()=>{showTab(location.hash.slice(1));window.scrollTo({top:0,behavior:'instant'})});
+function showTab(id){const el=document.getElementById(id),t=el&&el.closest('.tab')||document.getElementById('why');TABS.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t.id));document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('on',s===t));return el&&el!==t&&el.closest('.tab')?el:null}
+const goHash=()=>{const el=showTab(location.hash.slice(1));if(el)el.scrollIntoView({behavior:'instant',block:'start'});else window.scrollTo({top:0,behavior:'instant'})};
+TABS.forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.t);goHash()});
+showTab(location.hash.slice(1));if(location.hash)addEventListener('load',()=>setTimeout(goHash,0));addEventListener('hashchange',goHash);
 renderSliders();update();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
