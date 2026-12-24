@@ -144,6 +144,13 @@ details>summary{cursor:pointer;font-weight:700;font-size:14px;margin-top:14px}
 .vc .vd{font-size:12.5px;color:var(--ink)}.vc .vd b{color:var(--mute);font-weight:700;margin-right:4px}
 .vs{font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;align-self:flex-start}
 .vs.ok{background:#2fa58c;color:#fff}.vs.add{background:#fff;color:#b26b00;border:1px solid #e8a33a}.vs.ext{background:#fff;color:#374151;border:1px solid var(--line)}
+.pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:8px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:7px}
+.pt{font-weight:800;font-size:14.5px}
+.pbar{height:12px;border-radius:6px;background:#f5c9c4;overflow:hidden}.pbar i{display:block;height:100%;background:var(--teal)}
+.pn{font-size:12.5px;color:var(--mute)}.pn b{color:var(--tealD);font-size:15px}.pn b.r{color:#c62828}
+.po{font-size:12.5px;padding:8px 10px;border-radius:10px;line-height:1.5}.po b{display:block;font-size:12px;margin-bottom:2px}
+.po.ok{background:#e9f5f1}.po.ok b{color:var(--tealD)}.po.ng{background:#fdecea}.po.ng b{color:#c62828}
 </style>
 </head>
 <body>
@@ -189,6 +196,7 @@ details>summary{cursor:pointer;font-weight:700;font-size:14px;margin-top:14px}
     </div>
     <div class="chips"><span class="chip"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18L12 4zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg>防災庁 2026年度設置</span><span class="chip"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>デジタル庁 防災DX調達支援</span><span class="chip"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5M9 12h.01M15 12h.01"/></svg>個別避難計画は努力義務・交付税措置</span><span class="chip"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>記録は必ず屋内で開始・位置は端末の外に出さない</span></div>
     <details><summary>更新履歴</summary><ul class="log">
+      <li><b>2026-12-24</b> 判断の流れに、備えている人の割合と、備えていた・いなかった場合の違いを追加</li>
       <li><b>2026-12-24</b> 「状況と選択肢」タブを追加(地震・津波・大雨の判断の流れと、価値を出せる所・必要なデータ)</li>
       <li><b>2026-12-24</b> 文字を減らし、図を中心にした</li>
       <li><b>2026-12-24</b> 6つのタブに分けた(着眼点・対象・お金・プラン・データと価値・普及)</li>
@@ -204,8 +212,10 @@ details>summary{cursor:pointer;font-weight:700;font-size:14px;margin-top:14px}
   <section class="sec">
     <h2>状況ごとの選択肢</h2>
     <div class="opt" id="flowSel" style="margin:6px 0 10px"></div>
-    <div class="wrap"><svg id="flowSvg" viewBox="0 0 1000 540" class="dia" role="img" aria-label="災害の状況ごとの避難の選択肢"></svg></div>
-    <div class="legend"><span><i style="background:#374151"></i>きっかけ</span><span><i style="background:#fff;border:2px solid #2fa58c"></i>判断</span><span><i style="background:#e9f5f1"></i>行動</span><span><i style="background:#2fa58c"></i>避難先</span><span><i style="background:#14594a"></i>在宅避難</span><span><b class="bd">1</b>価値を出せる所</span></div>
+    <div class="wrap"><svg id="flowSvg" viewBox="0 0 1000 560" class="dia" role="img" aria-label="災害の状況ごとの避難の選択肢"></svg></div>
+    <div class="legend"><span><i style="background:#374151"></i>きっかけ</span><span><i style="background:#fff;border:2px solid #2fa58c"></i>判断</span><span><i style="background:#e9f5f1"></i>行動</span><span><i style="background:#2fa58c"></i>避難先</span><span><i style="background:#14594a"></i>在宅避難</span><span><b class="bd">1</b>価値を出せる所</span><span><i style="background:linear-gradient(90deg,#2fa58c 40%,#f5c9c4 40%)"></i>備えている割合</span></div>
+    <h3 class="h3">備えていた場合・いなかった場合</h3>
+    <div class="pcs" id="prepCards"></div>
     <h3 class="h3">価値を出せる所と、必要なデータ</h3>
     <div class="vals" id="flowVals"></div>
     <p class="cap">判断の流れは、内閣府の「避難行動判定フロー」と警戒レベルの考え方をもとに簡略化。</p>
@@ -495,12 +505,23 @@ const VAL=[
  {n:6,t:'手助けが要る区間',d:'階段・段差の位置、家族の歩く速さ',s:'ok',sl:'アプリで取れる'},
  {n:7,t:'在宅避難者の把握(自治体)',d:'本人が同意した「在宅/避難中」の状態',s:'add',sl:'追加が必要'}];
 const FL={
- eq:{l:'地震',n:{a:[0,220,'s','強い揺れ'],b:[1,220,'a','身を守り\n出口を確保',[1]],c:[2,220,'q','家は無事？\n倒壊・傾き・火災'],d:[3,60,'o','一時避難場所へ',[3,6]],e:[4,60,'o','指定避難所へ\n(戻れないとき)'],f:[3,220,'q','周りで火災が\n広がっている？'],g:[4,190,'o','広域避難場所へ',[3]],h:[3,390,'q','水・食料・トイレは\n3日分ある？',[5]],i:[4,330,'h','在宅避難',[5,7]],j:[4,450,'o','親戚宅・避難所へ',[3]]},
+ eq:{l:'地震',n:{a:[0,220,'s','強い揺れ'],b:[1,220,'a','身を守り\n出口を確保',[1],'furn'],c:[2,220,'q','家は無事？\n倒壊・傾き・火災',[],'seis'],d:[3,60,'o','一時避難場所へ',[3,6],'route'],e:[4,60,'o','指定避難所へ\n(戻れないとき)'],f:[3,220,'q','周りで火災が\n広がっている？',[],'kan'],g:[4,190,'o','広域避難場所へ',[3]],h:[3,390,'q','水・食料・トイレは\n3日分ある？',[5],'stock'],i:[4,330,'h','在宅避難',[5,7],'anpi'],j:[4,450,'o','親戚宅・避難所へ',[3]]},
   e:[['a','b'],['b','c'],['c','d','危ない'],['d','e'],['c','f','無事'],['f','g','はい'],['f','h','いいえ'],['h','i','はい'],['h','j','いいえ']]},
- ts:{l:'津波',n:{a:[0,220,'s','強い揺れ\n津波警報'],b:[1,220,'q','自宅は浸水する\n区域？',[2]],c:[2,400,'h','在宅\n(地震の流れへ)'],d:[2,110,'q','高台・避難ビルに\n間に合う？',[4,6]],e:[3,40,'o','すぐ高台・\n津波避難ビルへ',[3]],f:[3,230,'q','自宅は3階以上で\n頑丈？',[2]],g:[4,170,'h','自宅の上の階へ\n(垂直避難)',[1]],h:[4,310,'o','近くの高い建物へ',[3]]},
+ ts:{l:'津波',n:{a:[0,220,'s','強い揺れ\n津波警報'],b:[1,220,'q','自宅は浸水する\n区域？',[2],'haz'],c:[2,400,'h','在宅\n(地震の流れへ)'],d:[2,110,'q','高台・避難ビルに\n間に合う？',[4,6],'early'],e:[3,40,'o','すぐ高台・\n津波避難ビルへ',[3]],f:[3,230,'q','自宅は3階以上で\n頑丈？',[2]],g:[4,170,'h','自宅の上の階へ\n(垂直避難)',[1]],h:[4,310,'o','近くの高い建物へ',[3]]},
   e:[['a','b'],['b','c','いいえ'],['b','d','はい'],['d','e','間に合う'],['d','f','無理'],['f','g','はい'],['f','h','いいえ']]},
- rn:{l:'大雨(洪水・土砂)',n:{a:[0,220,'s','大雨\n警戒レベル3・4'],b:[1,220,'q','自宅は浸水・土砂の\n区域？',[2]],c:[2,410,'h','在宅避難',[5]],d:[2,120,'q','土砂・家が流される\n区域？'],e:[3,40,'o','立ち退き避難\n避難所・親戚・ホテル',[3,6]],f:[4,40,'a','間に合わない時\n上の階・崖の反対側',[1]],g:[3,240,'q','上の階で水が\n引くまで耐える？',[2,5]],h:[4,190,'h','在宅避難(上の階)',[7]],i:[4,320,'o','立ち退き避難',[3]]},
+ rn:{l:'大雨(洪水・土砂)',n:{a:[0,220,'s','大雨\n警戒レベル3・4'],b:[1,220,'q','自宅は浸水・土砂の\n区域？',[2],'haz'],c:[2,410,'h','在宅避難',[5]],d:[2,120,'q','土砂・家が流される\n区域？'],e:[3,40,'o','立ち退き避難\n避難所・親戚・ホテル',[3,6],'routeF'],f:[4,40,'a','間に合わない時\n上の階・崖の反対側',[1]],g:[3,240,'q','上の階で水が\n引くまで耐える？',[2,5],'stock'],h:[4,190,'h','在宅避難(上の階)',[7]],i:[4,320,'o','立ち退き避難',[3]]},
   e:[['a','b'],['b','c','いいえ'],['b','d','はい'],['d','e','はい'],['e','f'],['d','g','いいえ'],['g','h','はい'],['g','i','いいえ']]}};
+
+const PREP={
+ furn:{n:'家具・家電を固定',p:37.6,s:'内閣府 世論調査 R7',ok:'下敷き・出口がふさがるのを防ぐ。東京都の想定では固定率100%で家具による死者・重傷者が約8割減',ng:'阪神・淡路では、けが人の4分の3近くが家具の転倒など'},
+ seis:{n:'住宅が耐震性あり',p:90,s:'国交省 2023年推計',ok:'倒れず、在宅避難の候補になる',ng:'耐震性不十分は約570万戸。阪神・淡路の死者の約88%が家屋・家具の倒壊による圧迫死'},
+ kan:{n:'感震ブレーカーを設置',p:5.2,s:'消防庁 R4参考値',ok:'揺れで電気を止め、通電火災を防ぐ',ng:'過去の大地震では、電気が原因の火災が半数以上'},
+ route:{n:'避難場所・経路を決めている',p:37.0,s:'内閣府 世論調査 R7',ok:'迷わず安全な道で移動できる',ng:'その場で探す・危ない道を通る(地震時の効果を示す試算は未確認)'},
+ stock:{n:'食料・水などを準備',p:46.1,s:'内閣府 世論調査 R7',ok:'家が無事なら在宅避難を続けられる',ng:'避難所へ。熊本地震(2016)の関連死220人は直接死の4.4倍、能登半島地震の関連死536人は直接死228人の2倍超'},
+ anpi:{n:'安否確認の方法を決めた',p:15.1,s:'内閣府 世論調査 R7',ok:'家族を探しに危ない所へ出ずに済む',ng:'連絡が取れず、移動して危険にあう(数字の試算は未確認)'},
+ haz:{n:'危ない場所(浸水など)を確認',p:30.5,s:'内閣府 世論調査 R7',ok:'自宅が区域かどうかで迷わず判断できる',ng:'区域内と気づかず、逃げ遅れる'},
+ early:{n:'すぐ避難する人(国の想定)',p:20,s:'国 南海トラフ想定 2025年',ok:'宮崎県の試算で早期避難70%なら死者 約5,400人',ng:'早期避難20%なら死者 約2.1万人(約4倍)'},
+ routeF:{n:'避難場所・経路を決めた(風水害)',p:34.6,s:'内閣府 世論調査 R7',ok:'早めに立ち退ける',ng:'暗くなってから・水が来てから動くことになる'}};
 let fk='eq',fHi=0;
 function drawFlow(){
  const F=FL[fk],X=c=>10+c*200,W=148,H=72,pos={};
@@ -512,12 +533,14 @@ function drawFlow(){
   g+=`<path d="${d}" fill="none" stroke="#9ca3af" stroke-width="2" marker-end="url(#fa)"/>`;
   if(l)lab+=`<text x="${lx}" y="${ly}" font-size="12" paint-order="stroke" stroke="#fff" stroke-width="4" font-weight="800" fill="#6b7280">${esc(l)}</text>`});
  const ST={s:['#374151','#374151','#fff'],q:['#fff','#2fa58c','#111827'],a:['#e9f5f1','#e9f5f1','#14594a'],o:['#2fa58c','#2fa58c','#fff'],h:['#14594a','#14594a','#fff']};
- const used=new Set();
+ const used=new Set(),usedP=[];
  for(const k in F.n){const[c,y,ty,tx,bd]=F.n[k],P=pos[k],[f,s,tc]=ST[ty];
   g+=`<rect x="${P.x}" y="${y}" width="${W}" height="${H}" rx="${ty==='q'?8:16}" fill="${f}" stroke="${s}" stroke-width="2"/>`;
   const L=tx.split('\n');L.forEach((ln,i)=>g+=`<text x="${P.x+W/2}" y="${y+H/2+(i-(L.length-1)/2)*18+5}" text-anchor="middle" font-size="13" font-weight="${ty==='q'?700:800}" fill="${tc}">${esc(ln)}</text>`);
+  if(F.n[k][5]){const q=PREP[F.n[k][5]],yy=y+H+5;usedP.push(F.n[k][5]);g+=`<g class="pb" data-p="${F.n[k][5]}" style="cursor:pointer"><rect x="${P.x}" y="${yy}" width="${W}" height="9" rx="4" fill="#f5c9c4"/><rect x="${P.x}" y="${yy}" width="${(W*q.p/100).toFixed(1)}" height="9" rx="4" fill="#2fa58c"/><text x="${P.x}" y="${yy+22}" font-size="11.5" font-weight="700" fill="#374151" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(q.n)} <tspan fill="#17785f" font-weight="800">${q.p}%</tspan></text></g>`}
   (bd||[]).forEach((n,i)=>{used.add(n);const cx=P.x+W-8-i*24,cy=y;g+=`<g class="bdg" data-n="${n}" style="cursor:pointer"><circle cx="${cx}" cy="${cy}" r="11" fill="#e8a33a" stroke="#fff" stroke-width="2"${fHi===n?' stroke-width="3" stroke="#111827"':''}/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${n}</text></g>`})}
  $('flowSvg').innerHTML=g+lab;
+ $('prepCards').innerHTML=[...new Set(usedP)].map(k=>{const q=PREP[k];return `<div class="pc"><div class="pt">${esc(q.n)}</div><div class="pbar"><i style="width:${q.p}%"></i></div><div class="pn"><b>${q.p}%</b> 備えている ／ <b class="r">${num(100-q.p,1)}%</b> 備えていない</div><div class="po ok"><b>備えていた</b>${esc(q.ok)}</div><div class="po ng"><b>いなかった</b>${esc(q.ng)}</div><div class="cap">${esc(q.s)}</div></div>`}).join('');
  $('flowSvg').querySelectorAll('.bdg').forEach(e=>e.onclick=()=>{fHi=fHi===+e.dataset.n?0:+e.dataset.n;drawFlow()});
  $('flowSel').innerHTML=Object.keys(FL).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===fk}">${FL[k].l}</button>`).join('');
  $('flowSel').querySelectorAll('button').forEach(b=>b.onclick=()=>{fk=b.dataset.k;fHi=0;drawFlow()});
