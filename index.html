@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>対象ユーザーの推計</title>
+<title>屋内構造推定 防災サービス 企画の全体像</title>
 <meta name="description" content="屋内構造推定アプリの対象となる世帯と人の数を、端末・エリア・住宅や備えの条件で絞り込んで推計する。">
 <meta name="theme-color" content="#e6f4ef">
 <link rel="manifest" href="manifest.webmanifest">
@@ -56,6 +56,43 @@ summary{cursor:pointer;font-weight:700;font-size:14px}
 .btn{font:inherit;font-size:13px;font-weight:700;min-height:36px;padding:6px 14px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer}
 .src{font-size:12px;color:var(--mute);line-height:1.7}
 .src a{color:inherit}
+.toc{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px;position:sticky;top:0;background:#fff;padding:10px 0;z-index:2;border-bottom:1px solid var(--line)}
+.toc a{font-size:13px;font-weight:700;color:var(--mute);text-decoration:none;padding:6px 12px;border-radius:999px;background:var(--soft)}
+.toc a:hover{color:var(--teal)}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+.sec{padding-top:34px;margin-top:10px}
+.sec+.sec{border-top:1px solid var(--line)}
+.sec>h2{font-size:22px;margin-bottom:10px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px}
+@media(max-width:860px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.f p{margin:0;font-size:14px}
+.ctl{display:flex;flex-direction:column;gap:4px}
+.ctl label{font-size:13px;font-weight:700}
+.ctl input[type=range]{accent-color:var(--teal);width:100%}
+.ctl .o{font-weight:800;font-variant-numeric:tabular-nums}
+.rbar{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:2px;margin:12px 0 10px}
+.rbar i{display:block;height:100%}
+.rleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--mute)}
+.rleg span{display:inline-flex;align-items:center;gap:6px}
+.rleg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.rt{border-collapse:collapse;width:100%;min-width:820px;font-size:13.5px;font-variant-numeric:tabular-nums}
+.rt th{font-size:12px;color:var(--mute);text-align:left;padding:8px 10px;border-bottom:2px solid var(--ink);white-space:nowrap}
+.rt td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.rt td.n{text-align:right;white-space:nowrap;font-weight:800}
+.rt input{width:84px;font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;text-align:right}
+.rt .when{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap}
+.rt small{color:var(--mute);display:block;font-size:12px}
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:10px}
+@media(max-width:860px){.phases{grid-template-columns:minmax(0,1fr)}}
+.ph{border-top:5px solid var(--teal);background:var(--soft);border-radius:0 0 14px 14px;padding:14px 16px}
+.ph .t{font-size:12px;font-weight:800;color:var(--teal)}
+.ph h3{font-size:16px;margin:4px 0 6px}
+.ph p{font-size:13px;margin:0 0 6px;color:var(--ink)}
+.ph .g{font-size:12px;color:var(--mute);border-top:1px dashed var(--gray);padding-top:6px;margin-top:8px}
+ul.open,ul.log{margin:8px 0 0;padding-left:1.2em;font-size:14px}
+ul.log{list-style:none;padding-left:0}
+ul.log li{padding:6px 0;border-bottom:1px solid var(--line)}
+ul.log b{font-variant-numeric:tabular-nums;margin-right:10px}
 </style>
 </head>
 <body>
@@ -64,13 +101,27 @@ summary{cursor:pointer;font-weight:700;font-size:14px}
     <div>
       <div class="title">
         <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#e3f3ee"/><path d="M8 16.5 16 9l8 7.5V24a1 1 0 0 1-1 1h-4.5v-5h-5v5H9a1 1 0 0 1-1-1z" fill="none" stroke="#2fa58c" stroke-width="2.2" stroke-linejoin="round"/></svg>
-        <h1>屋内構造推定</h1><span class="sep" aria-hidden="true"></span><h1>対象ユーザーの推計</h1>
+        <h1>屋内構造推定</h1><span class="sep" aria-hidden="true"></span><h1>企画の全体像</h1>
       </div>
-      <p class="sub">端末・エリア・条件を選ぶと、対象になる世帯と人の数を出します</p>
+      <p class="sub">一時避難の備えを1軒ごとに測る防災サービスの、対象・効果・収益・進め方の記録</p>
     </div>
     <div class="date">2026.12 時点・推計</div>
   </div>
 
+<nav class="toc" aria-label="目次"><a href="#about">概要</a><a href="#users">対象ユーザー</a><a href="#effect">経済効果</a><a href="#revenue">収益の見込み</a><a href="#plan">進め方</a><a href="#log">更新履歴</a></nav>
+
+  <section class="sec" id="about">
+    <h2>概要</h2>
+    <div class="cols3">
+      <div class="f"><div class="lab">何をするか</div><p>スマホを持って家の中を歩くと、家から出口、そして一時避難場所までの道のりと時間、途中で詰まる所が分かる。記録は必ず屋内で始める。</p></div>
+      <div class="f"><div class="lab">基本と追加</div><p><b>基本</b>：全スマホで、気圧計・歩数計による階と移動の推定と、避難場所までの時間。<br><b>追加</b>：対応端末では間取り推定、LiDAR付きでは精密計測。</p></div>
+      <div class="f"><div class="lab">データの扱い</div><p>位置は端末の中だけで計算する。外に出すのは本人が同意した結果と、粗いメッシュで集計した値だけ。</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="users">
+    <h2>対象ユーザー</h2>
+    <p class="note" style="margin:0 0 4px">端末・エリア・条件を選ぶと、対象になる世帯と人の数を出します。ここで選んだ対象の数は、下の「収益の見込み」の個人向けにも使います。</p>
   <section class="filters" aria-label="条件">
     <div class="f"><div class="lab">ユーザーの幅(端末)</div><div class="opt" id="fDev" role="group" aria-label="端末"></div></div>
     <div class="f"><div class="lab">エリア</div><select id="fArea" aria-label="エリア"></select></div>
@@ -87,6 +138,53 @@ summary{cursor:pointer;font-weight:700;font-size:14px}
   </section>
 
   <div class="wrap"><svg id="sankey" viewBox="0 0 1000 440" role="img" aria-label="全世帯から対象ユーザーまでの絞り込み"></svg></div>
+  </section>
+
+  <section class="sec" id="effect">
+    <h2>経済効果(社会全体)</h2>
+    <p class="note" style="margin:0">南海トラフ地震で、早めの避難によって減らせる死者のうち、アプリが何%に貢献するかで計算します。</p>
+    <div class="kpis">
+      <div class="kpi"><div class="lab">1回の地震で助かる人</div><div class="val" id="eLives"></div><div class="note">減らせる死者 約11万人 × 貢献率</div></div>
+      <div class="kpi"><div class="lab">1回の地震あたりの価値</div><div class="val" id="eEvent"></div><div class="note" id="eEventS"></div></div>
+      <div class="kpi"><div class="lab">1年あたりの期待値</div><div class="val" id="eYear"></div><div class="note" id="eYearS"></div></div>
+    </div>
+    <div class="cols3" style="margin-top:14px" id="eCtrl"></div>
+    <p class="src" style="margin-top:10px">減らせる死者：国の想定(2025年3月)で津波の死者20万人超が、早く避難する人が多く呼びかけが届けば約9万人前後になる差。1人の命の価値：国総研が示した6.01億円(令和4年度内閣府調査による。以前は2.26億円)。発生確率は仮定。命の価値は人々がリスクを減らすために払ってよい額で、実際のお金の流れではない。首都直下地震(死者約1.8万人・経済被害約83兆円)の避難の効果は、数字の試算が見つからず含めていない。</p>
+  </section>
+
+  <section class="sec" id="revenue">
+    <h2>収益の見込み</h2>
+    <p class="note" style="margin:0">売る相手ごとに、価格と導入率を変えて年の売上を見ます。初期値は仮定で、出典がある値には印を付けています。</p>
+    <div class="kpis" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr)">
+      <div class="kpi"><div class="lab">年の売上(すべて導入された時点)</div><div class="val" id="rTotal"></div><div class="note" id="rTotalS"></div></div>
+      <div class="kpi"><div class="lab">内訳</div><div id="rBar" class="rbar" aria-hidden="true"></div><div id="rLeg" class="rleg"></div></div>
+    </div>
+    <div class="wrap" style="margin-top:14px"><table class="rt" id="rTable"></table></div>
+    <p class="src" style="margin-top:10px">★出典あり：個別避難計画の対象 約670万人・作成済み15.1%・年約20万人作成(内閣府・消防庁 令和8年調査、共同通信)、作成委託 1件7,000円(福山市)、分譲マンション 約713万戸(国交省・民間集計)、市町村1,741、防災情報システム市場184億円(矢野経済研究所 2024年)。似た人流データの価格は非公開(個別見積もり)。</p>
+  </section>
+
+  <section class="sec" id="plan">
+    <h2>進め方</h2>
+    <div class="phases" id="phases"></div>
+    <h3 style="font-size:16px;margin-top:22px">未決の論点</h3>
+    <ul class="open">
+      <li>アプリを使うと、避難場所・経路を決める人が何ポイント増えるか(すべての金額の根拠。最初の検証で測る)</li>
+      <li>価格と、誰が払うか。最初の実証先(市町村かマンションか)</li>
+      <li>1人の命の価値をどちらの値で示すか(6.01億円か2.26億円か)</li>
+      <li>集計データの粒度と、本人の同意の取り方</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="log">
+    <h2>更新履歴</h2>
+    <ul class="log">
+      <li><b>2026-12-24</b> 企画の全体像の記録場所にした。経済効果、収益の見込み、進め方を追加</li>
+      <li><b>2026-12-24</b> 対象ユーザーの基本を全スマホにした(間取り推定は追加機能)</li>
+      <li><b>2026-12-24</b> 内閣府 防災に関する世論調査の確報値に更新(避難場所・経路 37.0%など)</li>
+      <li><b>2026-12-24</b> 住宅・土地統計調査(令和5年)の世帯と住宅の種類、旧耐震の割合を追加</li>
+      <li><b>2026-12-23</b> 都道府県別の端末の推計人数と防災指標のサイトを作成</li>
+    </ul>
+  </section>
 
   <details>
     <summary>推計の仮定(調整できます)</summary>
@@ -184,6 +282,7 @@ function update(){
  $('kPs').textContent='対象世帯に住む人の合計(家族を含む)';
  $('kRs').textContent=`${areaName()}の全${man(tot[0])}世帯のうち`;
  drawSankey(steps,V);
+ lastHH=last[0];if(typeof renderRevenue==='function'&&$('rTable'))renderRevenue();
 }
 const ar=$('fArea');
 ar.innerHTML=`<option value="all">全国</option><optgroup label="地方">${Object.keys(EV.region_prefs).map(r=>`<option value="r:${r}">${r}地方</option>`).join('')}</optgroup><optgroup label="都道府県">${P.map((p,i)=>`<option value="${i}">${esc(p)}</option>`).join('')}</optgroup>`;
@@ -196,6 +295,54 @@ function renderSliders(){
 }
 $('method').innerHTML=`<p>世帯数・住宅の種類・旧耐震の割合は都道府県別の公表値。避難場所・経路を決めている割合は全国調査の値を、地方ブロック別と住宅の種類別の結果で各都道府県に割り振った推計(ブロックごとの回答は52〜599人で、誤差が大きい)。「避難が難しい家族がいる」は全国の調査値(${num(EV.national.needs_help_family)}%)を一律に掛けている。端末は「家族に1人以上その端末を持つ人がいる世帯」で、スマホ利用率と端末の割合から計算。各条件は互いに独立と仮定している。</p>
 <p>・<a href="${esc(HH.url)}" target="_blank" rel="noopener">${esc(HH.source)}</a>(${esc(HH.year)})<br>・<a href="${esc(EV.url)}" target="_blank" rel="noopener">${esc(EV.source)}</a>(${esc(EV.year)}、回答${EV.n.toLocaleString()}人)<br>・${esc(D.smartphone.source)}(${esc(D.smartphone.year)})<br>・iPhoneのシェア: ${esc(N.ios_share.source)}/LiDAR: ${esc(N.lidar_share.source)}/ARCore: ${esc(N.arcore_share.source)}</p>`;
+
+const fmtYen=v=>{if(v>=1e12)return num(v/1e12,1)+'<span class="u">兆円</span>';if(v>=1e8)return num(v/1e8,v>=1e10?0:1)+'<span class="u">億円</span>';return num(v/1e4,0)+'<span class="u">万円</span>'};
+const yenT=v=>v>=1e12?num(v/1e12,1)+'兆円':v>=1e8?num(v/1e8,v>=1e10?0:1)+'億円':num(v/1e4,0)+'万円';
+const E={share:1,vsl:6.01,prob:4};try{Object.assign(E,JSON.parse(localStorage.getItem('tuE')||'{}'))}catch(e){}
+function renderEffect(){
+ const lives=110000*E.share/100,ev=lives*E.vsl*1e8,yr=ev*E.prob/100;
+ $('eLives').innerHTML=`${num(lives,0)}<span class="u">人</span>`;
+ $('eEvent').innerHTML=fmtYen(ev);$('eEventS').textContent=`助かる人 × 1人の命の価値 ${E.vsl}億円`;
+ $('eYear').innerHTML=fmtYen(yr);$('eYearS').textContent=`1回あたり × 年に起きる確率 ${E.prob}%`;
+ try{localStorage.setItem('tuE',JSON.stringify(E))}catch(e){}
+}
+$('eCtrl').innerHTML=`<div class="f ctl"><label for="e_share">アプリの貢献率</label><span class="o" id="o_share"></span><input type="range" id="e_share" min="0.1" max="20" step="0.1" value="${E.share}"><span class="note">早めの避難で減らせる死者のうち、アプリが助ける割合(仮定)</span></div>
+<div class="f ctl"><label>1人の命の価値</label><div class="opt" id="e_vsl"><button type="button" data-v="6.01">6.01億円(新)</button><button type="button" data-v="2.26">2.26億円(旧)</button></div><span class="note">公共事業の評価で使う値。新しい値は正式採用を要確認</span></div>
+<div class="f ctl"><label for="e_prob">年に起きる確率</label><span class="o" id="o_prob"></span><input type="range" id="e_prob" min="0.5" max="10" step="0.5" value="${E.prob}"><span class="note">4%は「30年で70%」と置いた場合(仮定)</span></div>`;
+const syncE=()=>{$('o_share').textContent=E.share+'%';$('o_prob').textContent=E.prob+'%';$('e_vsl').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===E.vsl));renderEffect()};
+$('e_share').oninput=e=>{E.share=+e.target.value;syncE()};$('e_prob').oninput=e=>{E.prob=+e.target.value;syncE()};
+$('e_vsl').querySelectorAll('button').forEach(b=>b.onclick=()=>{E.vsl=+b.dataset.v;syncE()});
+const RV=[
+ {k:'plan',when:'1〜2年目から',who:'市町村',what:'個別避難計画に付ける、家から避難場所までの時間と詰まる所',base:()=>200000,baseL:'年に作られる計画 約20万件★',p:7000,pL:'円/件★',a:10,aL:'%を受託'},
+ {k:'condo',when:'1〜2年目から',who:'マンション管理会社・管理組合',what:'建物全体の避難の流れ、混む階段、訓練の振り返り',base:()=>7130000,baseL:'分譲マンション 約713万戸★',p:1000,pL:'円/戸・年',a:10,aL:'%が導入'},
+ {k:'city',when:'2〜4年目から',who:'市町村',what:'年額サービス(要支援者と地域の避難データの管理)',base:()=>1741,baseL:'市区町村 1,741★',p:3000000,pL:'円/団体・年',a:10,aL:'%が導入'},
+ {k:'person',when:'2〜4年目から',who:'個人(有料プラン)',what:'家族の登録、詳しい対策、間取り推定などの追加機能',base:()=>lastHH,baseL:'上で選んだ対象の世帯',p:300,pL:'円/月',a:1,aL:'%が有料',mon:1},
+ {k:'data',when:'4年目以降',who:'都道府県・国・保険・不動産',what:'メッシュごとの避難時間の分布、備えていない世帯の割合',base:()=>47,baseL:'都道府県 47(相手の目安)',p:5000000,pL:'円/件・年',a:30,aL:'%と契約'}];
+const RC=['var(--teal)','#74c4ac','var(--tealD)','#b5e0d3','#4b5563'];
+const R={};try{Object.assign(R,JSON.parse(localStorage.getItem('tuR')||'{}'))}catch(e){}
+RV.forEach(r=>{R[r.k]=Object.assign({p:r.p,a:r.a},R[r.k]||{})});
+let lastHH=0;
+function renderRevenue(){
+ const vals=RV.map(r=>{const b=r.base();return b*R[r.k].a/100*R[r.k].p*(r.mon?12:1)});
+ const tot=vals.reduce((a,b)=>a+b,0);
+ $('rTotal').innerHTML=fmtYen(tot);$('rTotalS').textContent='すべての相手で、下の導入率に達したときの年額';
+ $('rBar').innerHTML=vals.map((v,i)=>`<i style="width:${tot?(v/tot*100).toFixed(2):0}%;background:${RC[i]}"></i>`).join('');
+ $('rLeg').innerHTML=RV.map((r,i)=>`<span><i style="background:${RC[i]}"></i>${esc(r.who)} ${esc(yenT(vals[i]))}</span>`).join('');
+ if(!$('rTable').dataset.built){
+  $('rTable').innerHTML=`<thead><tr><th>時期</th><th>売る相手</th><th>売るもの・価値</th><th>母数</th><th>価格</th><th>導入率</th><th style="text-align:right">年の売上</th></tr></thead><tbody>${RV.map(r=>`<tr><td class="when">${esc(r.when)}</td><td><b>${esc(r.who)}</b></td><td>${esc(r.what)}</td><td><span id="b_${r.k}"></span><small>${esc(r.baseL)}</small></td><td><input type="number" min="0" step="any" id="p_${r.k}" value="${R[r.k].p}" aria-label="${esc(r.who)}の価格"><small>${esc(r.pL)}</small></td><td><input type="number" min="0" max="100" step="any" id="a_${r.k}" value="${R[r.k].a}" aria-label="${esc(r.who)}の導入率"><small>${esc(r.aL)}</small></td><td class="n" id="v_${r.k}"></td></tr>`).join('')}</tbody>`;
+  $('rTable').dataset.built=1;
+  RV.forEach(r=>{['p','a'].forEach(f=>$(f+'_'+r.k).addEventListener('input',e=>{R[r.k][f]=+e.target.value||0;renderRevenue()}))});
+ }
+ RV.forEach((r,i)=>{const b=r.base();$('b_'+r.k).textContent=b>=1e4?man(b)+(r.k==='person'?'世帯':r.k==='condo'?'戸':'件'):num(b,0);$('v_'+r.k).textContent=yenT(vals[i])});
+ try{localStorage.setItem('tuR',JSON.stringify(R))}catch(e){}
+}
+const PH=[
+ {t:'0〜1年目',h:'検証',p:'自宅・会社の屋内記録で、階・出口までの時間の精度を測る。使った人が避難場所・経路を決める率がどれだけ上がるかを測る。',m:'お金：研究助成・自治体の実証予算',g:'次へ進む関門：誤差が目標以内、決める率が上がる'},
+ {t:'1〜2年目',h:'実証と最初の売上',p:'市町村の個別避難計画(1件7,000円が目安)と、マンションの防災訓練(東京とどまるマンションの補助 上限100万円)で使う。',m:'売上の目安：数千万円',g:'関門：実証先が続けて使う'},
+ {t:'2〜4年目',h:'継続課金',p:'市町村の年額サービス、管理会社の戸あたり課金、個人の有料プラン。',m:'売上の目安：数億〜10億円',g:'関門：解約が少なく、件数が増える'},
+ {t:'4年目以降',h:'集計データ',p:'被害想定の「すぐ避難する人の割合」を実測で置き換えるデータを国・県へ。保険・不動産には商品や物件説明の根拠として。',m:'売上の目安：+数億円',g:'前提：本人の同意と、個人が分からない集計'}];
+$('phases').innerHTML=PH.map(x=>`<div class="ph"><div class="t">${esc(x.t)}</div><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p><p style="font-weight:700">${esc(x.m)}</p><div class="g">${esc(x.g)}</div></div>`).join('');
+syncE();
 renderSliders();update();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
