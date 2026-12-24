@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>防災と端末の地域地図</title>
+<meta name="description" content="都道府県ごとに、屋内構造推定アプリを使える端末の推定人数と、防災対策の指標を比べるダッシュボード。">
+<meta name="theme-color" content="#e6f4ef">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="防災地図">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#e9f5f1;--card:#fff;--ink:#1f2933;--mute:#6b7680;--line:#e3e8ea;--soft:#f5f8f8;
+--teal:#2fa58c;--tealSoft:#e3f3ee;--red:#dc2f2f;--redSoft:#fde6e6;--slate:#4b5563;--gray:#c9d0d4;
+--t0:#e4f3ee;--t1:#b5e0d3;--t2:#74c4ac;--t3:#2fa58c;--t4:#1b6e5c;
+--c0:#fdecea;--c1:#f7c1bd;--c2:#ee8580;--c3:#dc2f2f;--c4:#9b1414}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(180deg,#e3f3ee 0%,#f3f8f6 60%,#eef5f2 100%) fixed;color:var(--ink);font:15px/1.65 "Noto Sans JP",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.shell{max-width:1120px;margin:clamp(12px,3vw,40px) auto;padding:clamp(20px,4vw,48px);background:var(--card);border-radius:28px;box-shadow:0 1px 2px rgba(16,40,32,.04),0 12px 40px rgba(16,40,32,.06)}
+@media(max-width:640px){.shell{margin:0;border-radius:0;padding:20px 16px 40px}}
+h1,h2,h3{margin:0;line-height:1.3;font-weight:800}
+p{margin:.35em 0}
+.head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.title h1{font-size:clamp(20px,2.6vw,26px)}
+.title .sep{width:1px;height:26px;background:var(--ink);opacity:.5}
+.title .logo{width:30px;height:30px;flex:none}
+.date{font-size:13px;color:var(--mute);font-weight:500;padding-top:6px}
+.sub{color:var(--mute);font-size:14px;margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+@media(max-width:820px){.kpis{grid-template-columns:minmax(0,1fr)}}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.kpi .lab{font-size:14px;font-weight:700}
+.kpi .val{font-size:clamp(30px,3.6vw,40px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi .val small{font-size:.45em;font-weight:700;margin-left:2px}
+.kpi .val .u{font-size:.42em;font-weight:700;color:var(--mute);margin-left:4px}
+.kpi.t .lab{color:var(--teal)}.kpi.r .lab{color:var(--red)}
+.kpi .row{white-space:nowrap;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;font-size:13px;align-items:baseline}
+.kpi .row b{font-size:15px;font-variant-numeric:tabular-nums}
+.kpi .split{display:grid;grid-template-columns:auto 1px minmax(0,1fr);gap:12px;align-items:center}
+.kpi .split .bar{background:var(--line);align-self:stretch}
+.tabs{display:flex;gap:26px;border-bottom:1px solid var(--line);margin-top:34px;overflow-x:auto;scrollbar-width:none}
+.tabs button{font:inherit;font-size:15px;font-weight:700;background:none;border:0;color:var(--mute);padding:10px 0 12px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--teal);border-bottom-color:var(--teal)}
+.pane{padding-top:24px}
+.pane[hidden]{display:none}
+.lead{font-size:15px;color:var(--mute)}
+.lead b{color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px;background:var(--soft);padding:4px;border-radius:12px;margin:14px 0 6px}
+.seg button{font:inherit;font-size:14px;font-weight:700;min-height:38px;padding:6px 14px;border:0;border-radius:9px;background:none;color:var(--mute);cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.sankeyWrap{overflow-x:auto;margin-top:6px}
+.sankey{min-width:640px;width:100%;height:auto;display:block}
+.sankey text{font-family:inherit}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin-top:10px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.box{border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.map svg{width:100%;height:auto;display:block}
+.map text{font-size:11px;font-weight:700;pointer-events:none}
+.tile{stroke:#fff;stroke-width:2;cursor:pointer}
+.tile.sel{stroke:var(--ink);stroke-width:3}
+.big{font-size:clamp(32px,4vw,44px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.big small{font-size:.4em;font-weight:700;margin-left:3px}
+.note{font-size:12.5px;color:var(--mute)}
+.legend{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mute);margin-top:8px;flex-wrap:wrap}
+.legend i{width:24px;height:10px;display:inline-block;border-radius:2px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.figs div{background:var(--soft);border-radius:12px;padding:12px 14px}
+.figs b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.figs span{font-size:12.5px;color:var(--mute)}
+.bars{display:grid;gap:3px;margin-top:10px}
+.brow{display:grid;grid-template-columns:4.5em minmax(0,1fr) 5em;gap:8px;align-items:center;font-size:13px;cursor:pointer;border-radius:6px;padding:1px 4px}
+.brow:hover{background:var(--soft)}
+.brow i{display:block;height:12px;border-radius:0 3px 3px 0;background:var(--c1)}
+.brow.sel{font-weight:800}.brow.sel i{background:var(--red)}
+.brow em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.rankScroll{max-height:520px;overflow:auto;padding-right:4px}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) 4em;gap:2px 10px;align-items:center;margin:12px 0}
+.sl label{font-size:14px;font-weight:500}
+.sl input{grid-column:1/3;width:100%;accent-color:var(--teal);height:26px}
+.sl output{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.btn{font:inherit;font-size:13px;font-weight:700;min-height:38px;padding:6px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;cursor:pointer}
+select{font:inherit;font-size:14px;min-height:40px;padding:6px 10px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#fff}
+th{color:var(--mute);font-weight:700;cursor:pointer;font-size:12px}
+tbody tr{cursor:pointer}tbody tr:hover td{background:var(--soft)}
+tr.sel td{background:var(--tealSoft);font-weight:800}
+.src{font-size:12.5px;color:var(--mute);margin-top:8px}
+.src a{color:inherit}
+.mrow{display:grid;grid-template-columns:10em minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line);padding:10px 0}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main class="shell">
+  <div class="head">
+    <div>
+      <div class="title">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#e3f3ee"/><path d="M8 16.5 16 9l8 7.5V24a1 1 0 0 1-1 1h-4.5v-5h-5v5H9a1 1 0 0 1-1-1z" fill="none" stroke="#2fa58c" stroke-width="2.2" stroke-linejoin="round"/></svg>
+        <h1>屋内構造推定</h1><span class="sep" aria-hidden="true"></span><h1>端末と防災の地域地図</h1>
+      </div>
+      <p class="sub">誰が使えて、どこの備えが薄いか</p>
+    </div>
+    <div class="date">2026.12 時点・推計</div>
+  </div>
+
+  <section class="kpis" aria-label="全国の主な数字">
+    <div class="kpi t"><div class="lab">間取りまで推定できる人</div><div class="val" id="kUse"></div><div class="note" id="kUseSub"></div></div>
+    <div class="kpi t"><div class="lab">LiDARで精密に測れる人</div><div class="val" id="kLidar"></div><div class="note" id="kLidarSub"></div></div>
+    <div class="kpi r"><div class="lab">家庭の備え(全国)</div>
+      <div class="val" id="kFurn"></div><div class="note">家具を固定している人の割合</div>
+      <div class="row" id="kPrepRows" style="margin-top:4px;padding-top:8px;border-top:1px solid var(--line)"></div></div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="表示の切り替え">
+    <button role="tab" data-t="flow" aria-selected="true">端末の内訳</button>
+    <button role="tab" data-t="users" aria-selected="false">都道府県別の人数</button>
+    <button role="tab" data-t="prep" aria-selected="false">防災対策の指標</button>
+    <button role="tab" data-t="cross" aria-selected="false">重ねて見る</button>
+    <button role="tab" data-t="table" aria-selected="false">一覧表</button>
+    <button role="tab" data-t="method" aria-selected="false">推計の方法と出典</button>
+  </nav>
+
+  <section class="pane" id="p-flow" role="tabpanel">
+    <p class="lead" id="flowLead"></p>
+    <div class="seg" id="flowScope" role="group" aria-label="範囲"></div>
+    <div class="sankeyWrap"><svg class="sankey" id="sankey" viewBox="0 0 1000 460" role="img" aria-label="人口から端末構成への内訳"></svg></div>
+    <div class="box" style="margin-top:18px">
+      <h3 style="font-size:15px">普及率の仮定(調整できます)</h3>
+      <div id="sliders"></div>
+      <p class="note">都道府県別の端末シェアの公的統計はないため、全国の普及率を各都道府県のスマートフォン利用者に掛けた推計です。</p>
+    </div>
+  </section>
+
+  <section class="pane" id="p-users" role="tabpanel" hidden>
+    <p class="lead" id="headline"></p>
+    <div class="seg" id="cfgBtns" role="group" aria-label="端末構成"></div>
+    <div class="grid">
+      <div><div class="map" id="mapU"></div><div class="legend" id="legU"></div></div>
+      <div class="box"><div id="detU"></div><div class="figs" id="figsU"></div></div>
+    </div>
+  </section>
+
+  <section class="pane" id="p-prep" role="tabpanel" hidden>
+    <div class="seg" id="prepBtns" role="group" aria-label="指標"></div>
+    <div class="grid">
+      <div><div class="map" id="mapP"></div><div class="legend" id="legP"></div><p class="src" id="srcP"></p></div>
+      <div class="box"><div id="detP"></div><h3 style="margin-top:14px;font-size:14px" id="rankTitle"></h3><div class="rankScroll"><div class="bars" id="barsP"></div></div></div>
+    </div>
+    <div class="box" id="natWrap" style="margin-top:18px">
+      <h3 style="font-size:15px">全国の家庭の備え(都道府県別の統計はなし)</h3>
+      <div class="bars" id="natBars"></div>
+      <p class="src" id="natSrc"></p>
+    </div>
+  </section>
+
+  <section class="pane" id="p-cross" role="tabpanel" hidden>
+    <p class="lead">横軸に端末構成の推定人数、縦軸に防災指標を置きます。<b>右下ほど「使える人が多く、備えが薄い」</b>地域です。</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0">
+      <label for="xSel" class="note">横軸</label><select id="xSel"></select>
+      <label for="ySel" class="note">縦軸</label><select id="ySel"></select>
+    </div>
+    <svg id="scatter" width="100%" height="440" role="img" aria-label="散布図"></svg>
+  </section>
+
+  <section class="pane" id="p-table" role="tabpanel" hidden>
+    <p class="note">見出しを押すと並べ替えます。推定人数は「端末の内訳」の仮定で計算した値です。</p>
+    <div class="scroll"><table id="tbl"></table></div>
+  </section>
+
+  <section class="pane" id="p-method" role="tabpanel" hidden>
+    <div id="methodBody"></div>
+    <div id="srcList" class="src"></div>
+  </section>
+
+  <footer class="note">数値は公表統計と普及率の仮定にもとづく推計です。推定人数は「その端末を持っている人」の目安で、アプリの利用者数ではありません。</footer>
+</main>
+
+<script id="stats">window.STATS={"prefs": ["北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県", "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県", "新潟県", "富山県", "石川県", "福井県", "山梨県", "長野県", "岐阜県", "静岡県", "愛知県", "三重県", "滋賀県", "京都府", "大阪府", "兵庫県", "奈良県", "和歌山県", "鳥取県", "島根県", "岡山県", "広島県", "山口県", "徳島県", "香川県", "愛媛県", "高知県", "福岡県", "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"], "datasets": {"population": {"label": "総人口", "unit": "人", "year": "2024年10月1日", "source": "総務省統計局 人口推計 第2表", "url": "https://www.stat.go.jp/data/jinsui/2024np/index.html", "note": "原表は千人単位。×1000して格納(千人未満は丸め)。2025年10月1日分は国勢調査年のため人口推計の都道府県表なし。", "values": [5043000, 1165000, 1145000, 2248000, 897000, 1011000, 1743000, 2806000, 1885000, 1890000, 7332000, 6251000, 14178000, 9225000, 2099000, 997000, 1098000, 739000, 791000, 1987000, 1916000, 3527000, 7460000, 1711000, 1402000, 2520000, 8757000, 5337000, 1285000, 880000, 531000, 642000, 1831000, 2714000, 1281000, 685000, 917000, 1276000, 656000, 5092000, 788000, 1252000, 1697000, 1085000, 1033000, 1532000, 1466000]}, "smartphone": {"label": "スマートフォンでのインターネット利用率", "unit": "%", "year": "令和7年(2025年8月末時点)", "source": "総務省 令和7年通信利用動向調査 別紙2 図表1-11", "url": "https://www.soumu.go.jp/main_content/001074768.pdf", "note": "6歳以上の世帯構成員のうち、過去1年間にスマートフォンでインターネットを利用した人の割合(無回答除く)。スマホ保有率ではない。全国74.3%。標本調査で県別n=473〜1,181のため誤差に注意。", "values": [69.3, 67.7, 66.3, 68.9, 64.6, 68.9, 65.4, 72.2, 66.7, 73.4, 77.8, 75.0, 82.2, 80.4, 68.9, 73.2, 77.1, 67.9, 71.5, 70.8, 71.7, 74.8, 76.0, 76.0, 77.0, 73.1, 79.2, 73.4, 72.3, 70.5, 67.8, 68.5, 71.0, 73.9, 69.2, 69.5, 71.7, 70.0, 62.3, 75.6, 70.5, 65.2, 66.3, 63.1, 66.2, 61.8, 65.4]}, "jishubo": {"label": "自主防災組織活動カバー率", "unit": "%", "year": "令和7年4月1日", "source": "消防庁 令和7年版消防白書 資料4-1", "url": "https://www.fdma.go.jp/publication/hakusho/r7/document/69575.html", "note": "自主防災組織が活動範囲とする地域の世帯数÷管内世帯数。全国85.9%。", "values": [80.3, 59.2, 88.8, 80.2, 72.0, 92.7, 73.1, 81.6, 83.4, 94.3, 93.2, 75.9, 78.1, 71.7, 87.8, 90.2, 97.7, 93.7, 89.7, 95.4, 86.5, 93.0, 95.1, 90.8, 89.7, 92.0, 91.3, 98.0, 87.5, 97.1, 94.0, 78.9, 89.3, 95.4, 92.9, 95.3, 97.5, 94.6, 97.3, 94.3, 92.9, 79.1, 87.8, 95.2, 80.4, 92.4, 45.2]}, "jishin_hoken": {"label": "地震保険付帯率", "unit": "%", "year": "2025年度", "source": "損害保険料率算出機構(GIROJ) 地震保険 都道府県別付帯率", "url": "https://www.giroj.or.jp/databank/earthquake.html", "note": "当該年度に契約された火災保険(住宅物件)のうち地震保険を付帯した割合。共済は含まない。全国70.8%。", "values": [64.2, 74.4, 76.5, 87.4, 77.7, 71.7, 82.2, 67.2, 75, 68.4, 65.4, 65.8, 62.4, 64.2, 76.4, 69.4, 66.3, 74.2, 74.1, 72.1, 80.8, 69.3, 77.2, 77.2, 70.6, 69.9, 71.8, 72.7, 77.5, 72.9, 79.6, 71.6, 70.4, 77, 73.1, 77.6, 77.7, 78.3, 87.6, 78.1, 66.7, 57.2, 88.7, 79.6, 86.6, 86.7, 58.5]}, "setai_kanyu": {"label": "地震保険世帯加入率", "unit": "%", "year": "2025年(年末)", "source": "損害保険料率算出機構(GIROJ) 地震保険 都道府県別世帯加入率", "url": "https://www.giroj.or.jp/databank/earthquake.html", "note": "2025年末の地震保険保有契約件数÷2026年1月1日住民基本台帳世帯数。共済は含まない。全国35.5%。", "values": [30.7, 26.2, 29, 53.3, 26.8, 27.7, 37.4, 32.2, 35, 28.9, 33.5, 35.7, 36.3, 37.2, 28.5, 29.3, 33.4, 36.6, 37.1, 30.3, 41.8, 33, 44.8, 34.9, 37.5, 39, 39, 36.3, 36.5, 35.1, 33.3, 23.6, 32.6, 35.9, 31.6, 32.9, 37.6, 31.8, 29.2, 39.6, 31.6, 22.3, 42.5, 31.9, 28.7, 30.1, 18.8]}, "taishin": {"label": "住宅の耐震化率", "unit": "%", "year": "令和3〜7年(県により異なる)", "source": "国土交通省 都道府県別の住宅の耐震化率(令和8年4月1日時点)", "url": "https://www.mlit.go.jp/jutakukentiku/house/content/001845180.pdf", "note": "各都道府県の報告値。算定年次・方法が県ごとに異なり単純比較不可。時点: 北海道R7年度, 青森県R5年度, 岩手県R7年度, 宮城県R5年度, 秋田県R7年度末, 山形県R5年度, 福島県R5年度, 茨城県R3年度, 栃木県R7年度末, 群馬県R6年度末, 埼玉県R6年度末, 千葉県R5年度, 東京都R6年度末, 神奈川県R5年, 新潟県R5年, 富山県R5年, 石川県R5年, 福井県R7年, 山梨県R7年度末, 長野県R5年, 岐阜県R5年, 静岡県R5年, 愛知県R7年度末, 三重県R7年度, 滋賀県R7年, 京都府R7年, 大阪府R7年, 兵庫県R5年, 奈良県R7年, 和歌山県R7年度末, 鳥取県R7年度末, 島根県R5年, 岡山県R6年度末, 広島県R7年度末, 山口県R5年度, 徳島県R5年, 香川県R5年, 愛媛県R5年度央, 高知県R7年度末, 福岡県R5年, 佐賀県R5年, 長崎県R5年, 熊本県R5年, 大分県R5年, 宮崎県R7年度末, 鹿児島県R5年, 沖縄県R5年度。全国は約90%(令和5年、国交省推計)。", "values": [91.9, 86.5, 86.9, 94.0, 86.4, 85.7, 90.4, 91.5, 92.0, 90.4, 93.2, 93.0, 91.3, 94.0, 87.0, 84.0, 86.0, 86.8, 90.1, 86.0, 86.0, 92.8, 93.1, 89.8, 90.3, 91.0, 91.3, 91.7, 90.0, 85.0, 87.0, 81.0, 85.0, 87.4, 86.1, 86.0, 86.0, 86.4, 90.0, 91.9, 86.0, 89.0, 89.5, 88.0, 88.0, 86.5, 93.1], "years": ["R7年度", "R5年度", "R7年度", "R5年度", "R7年度末", "R5年度", "R5年度", "R3年度", "R7年度末", "R6年度末", "R6年度末", "R5年度", "R6年度末", "R5年", "R5年", "R5年", "R5年", "R7年", "R7年度末", "R5年", "R5年", "R5年", "R7年度末", "R7年度", "R7年", "R7年", "R7年", "R5年", "R7年", "R7年度末", "R7年度末", "R5年", "R6年度末", "R7年度末", "R5年度", "R5年", "R5年", "R5年度央", "R7年度末", "R5年", "R5年", "R5年", "R5年", "R5年", "R7年度末", "R5年", "R5年度"]}}, "national": {"ios_share": {"value": 45.6, "label": "メイン利用スマホのiPhone比率", "year": "2026年8月", "source": "MMD研究所 2026年8月スマートフォンOSシェア調査", "url": "https://mmdlabo.jp/investigation/detail_2567.html", "note": "18〜79歳4万人のネット調査(人口構成比でウエイトバック)、機種把握者34,838人ベース。Android 54.1%。iPhoneユーザーの利用シリーズ: iPhone 16 21.8%、17 17.3%、15 12.4%(Pro/無印の区別なし)。 参考: StatCounter(閲覧数ベース) 60.4%"}, "ios_share_mmd": {"value": 45.6, "label": "メイン利用スマホのiPhone比率", "year": "2026年8月", "source": "MMD研究所 2026年8月スマートフォンOSシェア調査", "url": "https://mmdlabo.jp/investigation/detail_2567.html", "note": "18〜79歳4万人のネット調査(人口構成比でウエイトバック)、機種把握者34,838人ベース。Android 54.1%。iPhoneユーザーの利用シリーズ: iPhone 16 21.8%、17 17.3%、15 12.4%(Pro/無印の区別なし)。"}, "ios_regional": {"value": null, "label": "地方別iPhone比率", "year": null, "source": null, "url": null, "note": "地方別・都道府県別のiPhone比率を公表した調査は見つからず。"}, "lidar_share": {"value": 32, "estimate": true, "range": [25, 40], "label": "利用中iPhoneのうちLiDAR搭載(12 Pro以降のPro/Pro Max)比率(推計)", "year": "2026", "source": "推計(BCN、MMD研究所を根拠)", "url": "https://www.bcnretail.com/topics_detail10/20251007_562151.html", "note": "公的な直接統計なし。根拠: BCN(キャリア販売、発売15日間)でiPhone 17シリーズは無印47.3%/Air11.9%/Pro33.9%(残り約6.9%がPro Max)→Pro系約41%、16シリーズのProは17より約10pt高いとの記載。利用中端末には11以前・SE等のLiDAR非搭載機も含まれるため、Pro系比率約40〜45%×12シリーズ以降比率を勘案し25〜40%と推計。全スマホ比ではiPhone比率(45.6%)を掛けて約11〜18%。"}, "arcore_share": {"value": 70, "label": "AndroidのうちARCore対応", "source": "仮定(公的な統計なし)", "year": "", "note": "公的な統計が見つからないため仮置き"}, "furniture_fix": {"value": 37.5, "label": "家具・家電などを固定し転倒・落下・移動を防止している", "year": "令和7年8〜9月", "source": "内閣府 防災に関する世論調査(速報) 問4", "url": "https://survey.gov-online.go.jp/202510/r07/r07-bousai/gairyaku.pdf", "note": "全国18歳以上3,000人郵送、回収1,551(速報値)。大地震への備え(複数回答)。固定者のうち『ほぼ全て固定』は8.8%。", "group": "household"}, "stockpile": {"value": 45.8, "label": "食料・飲料水・日用品・医薬品などを準備している", "year": "令和7年8〜9月", "source": "内閣府 防災に関する世論調査(速報) 問4", "url": "https://survey.gov-online.go.jp/202510/r07/r07-bousai/gairyaku.pdf", "note": "大地震への備え(複数回答)。別設問(問8)で3日分以上備蓄: 食料59.7%、飲料水69.8%。", "group": "household"}, "stockpile_3day_water": {"value": 69.8, "label": "飲料水を3日分以上備蓄", "year": "令和7年8〜9月", "source": "内閣府 防災に関する世論調査(速報) 問8", "url": "https://survey.gov-online.go.jp/202510/r07/r07-bousai/gairyaku.pdf", "note": "食料59.7%、携帯トイレ・簡易トイレ27.5%。", "group": "household"}, "hazard_check": {"value": 30.0, "label": "浸水しやすい地域など危険な場所を確認している", "year": "令和7年8〜9月", "source": "内閣府 防災に関する世論調査(速報) 問7", "url": "https://survey.gov-online.go.jp/202510/r07/r07-bousai/gairyaku.pdf", "note": "台風・大雨への備え(複数回答)。『ハザードマップ確認率』そのものの設問ではないため代替指標。", "group": "household"}, "evac_route": {"value": 36.6, "label": "避難場所・避難経路を決めている(地震)", "year": "令和7年8〜9月", "source": "内閣府 防災に関する世論調査(速報) 問4", "url": "https://survey.gov-online.go.jp/202510/r07/r07-bousai/gairyaku.pdf", "note": "『特に対策は取っていない』13.7%。", "group": "household"}, "eq_insurance_survey": {"value": 65.7, "label": "地震保険・地震共済に付帯加入している(自己申告)", "year": "令和7年8〜9月", "source": "内閣府 防災に関する世論調査(速報) 問9", "url": "https://survey.gov-online.go.jp/202510/r07/r07-bousai/gairyaku.pdf", "note": "共済を含む自己申告。GIROJの世帯加入率(共済除く)とは定義が異なる。", "group": "household"}, "taishin_national": {"value": 90, "label": "住宅の耐震化率(全国)", "year": "令和5年", "source": "国土交通省", "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_fr_000043.html", "note": "約90%(住宅・土地統計調査をもとにした国交省推計)。"}, "ios_share_statcounter": {"value": 60.4, "label": "iOSシェア(モバイルOS、Webアクセス比)", "year": "2026年11月", "source": "StatCounter Global Stats (Mobile OS, Japan)", "url": "https://gs.statcounter.com/os-market-share/mobile/japan", "note": "ページビュー基準で端末台数ではない。2025年12月〜2026年11月の月次平均60.8%(月により53.9〜65.0%)。"}, "jishubo_national": {"value": 85.9, "label": "自主防災組織活動カバー率"}, "jishin_hoken_national": {"value": 70.8, "label": "地震保険付帯率"}, "setai_kanyu_national": {"value": 35.5, "label": "地震保険世帯加入率"}, "smartphone_national": {"value": 74.3, "label": "スマートフォンでのインターネット利用率"}}};
+</script>
+<script>
+{
+const S=window.STATS||{prefs:[],datasets:{},national:{}};
+const P=S.prefs, D=S.datasets, N=S.national;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const short=n=>n==='北海道'?n:n.replace(/(都|府|県)$/,'');
+const POS={北海道:[12,0],青森県:[12,1],秋田県:[11,2],岩手県:[12,2],山形県:[11,3],宮城県:[12,3],石川県:[8,4],富山県:[9,4],新潟県:[10,4],福島県:[11,4],
+島根県:[3,5],鳥取県:[4,5],兵庫県:[5,5],京都府:[6,5],福井県:[7,5],岐阜県:[8,5],長野県:[9,5],群馬県:[10,5],栃木県:[11,5],茨城県:[12,5],
+山口県:[2,6],広島県:[3,6],岡山県:[4,6],大阪府:[5,6],滋賀県:[6,6],三重県:[7,6],愛知県:[8,6],山梨県:[9,6],埼玉県:[10,6],東京都:[11,6],千葉県:[12,6],
+佐賀県:[0,7],福岡県:[1,7],愛媛県:[3,7],香川県:[4,7],和歌山県:[5,7],奈良県:[6,7],静岡県:[9,7],神奈川県:[10,7],
+長崎県:[0,8],熊本県:[1,8],大分県:[2,8],高知県:[3,8],徳島県:[4,8],鹿児島県:[1,9],宮崎県:[2,9],沖縄県:[0,10.4]};
+const num=(v,d=1)=>v==null||isNaN(v)?'—':Number(v).toLocaleString('ja-JP',{maximumFractionDigits:d,minimumFractionDigits:d});
+const man=v=>v==null||isNaN(v)?'—':v>=1e4?num(v/1e4,v>=1e6?0:1)+'万':num(v,0);
+const manHTML=v=>{if(v==null||isNaN(v))return'—';const m=Math.round(v/1e4);const o=Math.floor(m/1e4),r=m%1e4;return (o?`${o}<small>億</small>`:'')+`${o?String(r).padStart(4,'0'):r.toLocaleString('ja-JP')}<span class="u">万人</span>`};
+
+const nv=k=>N[k]&&typeof N[k].value==='number'?N[k].value:null;
+const DEF={ios:nv('ios_share')??46,lidar:nv('lidar_share')??30,arcore:nv('arcore_share')??70};
+const A={...DEF};
+try{const s=JSON.parse(localStorage.getItem('mkA2')||'null');if(s)Object.assign(A,s)}catch(e){}
+const save=()=>{try{localStorage.setItem('mkA2',JSON.stringify(A))}catch(e){}};
+
+const pop=D.population?D.population.values:P.map(()=>null);
+const smart=D.smartphone?D.smartphone.values:P.map(()=>null);
+const smartNat=nv('smartphone_national');
+const smartUsers=i=>pop[i]==null?null:pop[i]*((smart[i]??smartNat??80)/100);
+const CFG=[
+ {k:'walk',l:'歩行のみ',d:'気圧計と歩数計だけで階と移動を推定。ほぼすべてのスマートフォン。',f:i=>smartUsers(i)},
+ {k:'arkit',l:'ARKit(iPhone)',d:'カメラの自己位置推定で間取りまで推定。iPhone全機種。',f:i=>smartUsers(i)==null?null:smartUsers(i)*A.ios/100},
+ {k:'arcore',l:'ARCore(Android)',d:'Androidの対応機種で同じ推定。',f:i=>smartUsers(i)==null?null:smartUsers(i)*(1-A.ios/100)*A.arcore/100},
+ {k:'lidar',l:'LiDAR(iPhone Pro)',d:'距離を直接測れるため、床の高さや壁の位置が数cmの精度。',f:i=>smartUsers(i)==null?null:smartUsers(i)*A.ios/100*A.lidar/100}];
+const prepKeys=()=>Object.keys(D).filter(k=>!['population','smartphone'].includes(k)&&D[k].values&&D[k].values.some(v=>v!=null));
+let tab='flow',cfg='arkit',prepK=prepKeys()[0]||null,sel=P.indexOf('東京都'),scope='all';
+try{const s=JSON.parse(localStorage.getItem('mkUI2')||'null');if(s){tab=s.tab||tab;cfg=s.cfg||cfg;if(s.prep&&D[s.prep])prepK=s.prep;if(typeof s.sel==='number')sel=s.sel;scope=s.scope||scope}}catch(e){}
+const saveUI=()=>{try{localStorage.setItem('mkUI2',JSON.stringify({tab,cfg,prep:prepK,sel,scope}))}catch(e){}};
+
+const scale=(vals,pal)=>{const v=vals.filter(x=>x!=null&&!isNaN(x)).sort((a,b)=>a-b);if(!v.length)return()=>'var(--soft)';
+ const q=[.2,.4,.6,.8].map(p=>v[Math.floor(p*(v.length-1))]);
+ const f=x=>x==null||isNaN(x)?'var(--soft)':`var(--${pal}${q.filter(t=>x>t).length})`;f.q=q;f.min=v[0];f.max=v[v.length-1];return f};
+const legend=(el,f,fmt,pal)=>{if(!f.q){el.innerHTML='';return}el.innerHTML='少 '+[0,1,2,3,4].map(k=>`<i style="background:var(--${pal}${k})"></i>`).join('')+' 多 <span>('+esc(fmt(f.min))+' 〜 '+esc(fmt(f.max))+')</span>'};
+const drawMap=(el,vals,fmt,pal)=>{
+ const f=scale(vals,pal),W=13,H=11.6,s=40;
+ el.innerHTML=`<svg viewBox="0 0 ${W*s} ${H*s}" role="img" aria-label="都道府県タイル地図">${P.map((p,i)=>{const [c,r]=POS[p]||[0,0];const fill=f(vals[i]);
+  return `<g data-i="${i}"><rect class="tile${i===sel?' sel':''}" x="${c*s+1}" y="${r*s+1}" width="${s-2}" height="${s-2}" rx="6" fill="${fill}"><title>${esc(p)} ${esc(fmt(vals[i]))}</title></rect><text x="${c*s+s/2}" y="${r*s+s/2+4}" text-anchor="middle" fill="${/[ct][34]\)/.test(fill)?'#fff':'#1f2933'}">${esc(short(p).slice(0,3))}</text></g>`}).join('')}</svg>`;
+ el.querySelectorAll('g[data-i]').forEach(g=>g.addEventListener('click',()=>pick(+g.dataset.i)));
+ return f};
+const pick=i=>{sel=i;saveUI();render()};
+const sumF=f=>P.reduce((a,_,i)=>a+(f(i)||0),0);
+
+function renderKPI(){
+ const ar=sumF(CFG[1].f),ac=sumF(CFG[2].f),li=sumF(CFG[3].f),sm=sumF(CFG[0].f);
+ $('kUse').innerHTML=manHTML(ar+ac);
+ $('kUseSub').textContent=`iPhone ${man(ar)}人 + Android ${man(ac)}人(スマホ利用者の${num((ar+ac)/sm*100,0)}%)`;
+ $('kLidar').innerHTML=manHTML(li);
+ $('kLidarSub').textContent=`iPhoneのうちPro機種 ${A.lidar}%と仮定`;
+ const f=nv('furniture_fix');$('kFurn').innerHTML=f==null?'—':`${num(f)}<span class="u">%</span>`;
+ const rows=[['食料などの備蓄','stockpile'],['避難経路の確認','evac_route'],['ハザードマップ','hazard_check']].filter(([,k])=>nv(k)!=null);
+ $('kPrepRows').innerHTML=rows.map(([l,k])=>`<span>${esc(l)}</span><b>${esc(num(nv(k)))}%</b>`).join('');
+}
+
+function renderSankey(){
+ const idx=scope==='pref'&&sel>=0?[sel]:P.map((_,i)=>i);
+ const S1=f=>idx.reduce((a,i)=>a+(f(i)||0),0);
+ const tot=S1(i=>pop[i]),sm=S1(CFG[0].f),ip=S1(CFG[1].f),li=S1(CFG[3].f),ac=S1(CFG[2].f),an=sm-ip;
+ $('flowScope').innerHTML=[['all','全国'],['pref',sel>=0?P[sel]:'都道府県']].map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===scope}">${esc(l)}</button>`).join('');
+ $('flowScope').querySelectorAll('button').forEach(b=>b.onclick=()=>{scope=b.dataset.k;saveUI();renderSankey()});
+ $('flowLead').innerHTML=`${esc(scope==='pref'&&sel>=0?P[sel]:'全国')}の人口 <b>${esc(man(tot))}人</b> のうち、間取りまで推定できる端末を持つ人は <b>${esc(man(ip+ac))}人(${num((ip+ac)/tot*100,0)}%)</b>。都道府県は「都道府県別の人数」で選べます。`;
+ const T='var(--teal)',G='var(--gray)',SL='var(--slate)',TD='var(--t4)';
+ const nodes=[
+  {id:'pop',c:0,v:tot,l:'人口',col:SL},
+  {id:'sm',c:1,v:sm,l:'スマホ利用',col:T},{id:'nosm',c:1,v:tot-sm,l:'スマホなし',col:G},
+  {id:'ip',c:2,v:ip,l:'iPhone',col:T},{id:'an',c:2,v:an,l:'Android',col:T},
+  {id:'li',c:3,v:li,l:'LiDAR付き\n(Pro)',col:TD},{id:'ar',c:3,v:ip-li,l:'ARKitのみ',col:T},{id:'ac',c:3,v:ac,l:'ARCore対応',col:T},{id:'na',c:3,v:an-ac,l:'非対応\n(歩行のみ)',col:G}];
+ const links=[['pop','sm'],['pop','nosm'],['sm','ip'],['sm','an'],['ip','li'],['ip','ar'],['an','ac'],['an','na']];
+ const W=1000,H=460,top=40,bot=14,nw=30,gap=30,X=[120,370,630,840];
+ const byId={};nodes.forEach(n=>byId[n.id]=n);
+ for(let c=0;c<4;c++){const ns=nodes.filter(n=>n.c===c);const avail=H-top-bot-gap*(ns.length-1);let y=top;ns.forEach(n=>{n.x=X[c];n.h=Math.max(2,n.v/tot*avail);n.y=y;n.oy=y;n.iy=y;y+=n.h+gap})}
+ // vertically center columns
+ for(let c=0;c<4;c++){const ns=nodes.filter(n=>n.c===c);const last=ns[ns.length-1];const off=(H-bot-(last.y+last.h))/2;ns.forEach(n=>{n.y+=off;n.oy=n.y;n.iy=n.y})}
+ const pct=v=>{const p=v/tot*100;return p<1&&p>0?'<1%':num(p,0)+'%'};
+ const L=links.map(([s,t])=>({a:byId[s],b:byId[t],v:byId[t].v}));
+ nodes.forEach(n=>{n.oy=n.y});
+ const paths=L.map(({a,b,v})=>{const hs=v/a.v*a.h,ht=b.h;const ys=a.oy;a.oy+=hs;const yt=b.y;const x0=a.x+nw,x1=b.x,mx=(x0+x1)/2;
+  const fill=b.col===G?'#eef1f2':'#dff2ec';
+  return `<path d="M${x0},${ys} C${mx},${ys} ${mx},${yt} ${x1},${yt} L${x1},${yt+ht} C${mx},${yt+ht} ${mx},${ys+hs} ${x0},${ys+hs}Z" fill="${fill}" opacity=".95"><title>${esc(a.l.replace('\n',''))} → ${esc(b.l.replace('\n',''))} ${esc(man(v))}人</title></path>`}).join('');
+ const rects=nodes.map(n=>{const lines=n.l.split('\n');const lx=n.c===0?n.x-10:n.x+nw+10,anchor=n.c===0?'end':'start';const cy=n.y+n.h/2;
+  const showName=n.h>=16||n.c===3;
+  return `<rect x="${n.x}" y="${n.y}" width="${nw}" height="${n.h}" fill="${n.col}" rx="2"><title>${esc(n.l.replace('\n',''))} ${esc(man(n.v))}人</title></rect>
+  <text x="${n.x+nw/2}" y="${n.y-7}" text-anchor="middle" font-size="15" font-weight="800" fill="${n.col===G?'#6b7680':n.col===SL?'#1f2933':'#1b8a73'}">${pct(n.v)}</text>
+  ${showName?`<text x="${lx}" y="${cy-(lines.length-1)*8+2}" text-anchor="${anchor}" font-size="${n.c===3?13:14}" font-weight="700" fill="#1f2933">${lines.map((t,k)=>`<tspan x="${lx}" dy="${k?16:0}">${esc(t)}</tspan>`).join('')}<tspan x="${lx}" dy="16" font-size="12" font-weight="500" fill="#6b7680">${esc(man(n.v))}人</tspan></text>`:''}`}).join('');
+ $('sankey').innerHTML=paths+rects;
+}
+
+function renderUsers(){
+ const c=CFG.find(x=>x.k===cfg)||CFG[1];
+ $('cfgBtns').innerHTML=CFG.map(x=>`<button type="button" data-k="${x.k}" aria-pressed="${x.k===cfg}">${esc(x.l)}</button>`).join('');
+ $('cfgBtns').querySelectorAll('button').forEach(b=>b.onclick=()=>{cfg=b.dataset.k;saveUI();render()});
+ const vals=P.map((_,i)=>c.f(i));
+ const f=drawMap($('mapU'),vals,v=>man(v)+'人','t');legend($('legU'),f,v=>man(v),'t');
+ const tots=CFG.map(x=>sumF(x.f));
+ const rank=[...vals.keys()].sort((a,b)=>(vals[b]||0)-(vals[a]||0)).indexOf(sel)+1;
+ $('detU').innerHTML=sel>=0?`<h3 style="font-size:16px">${esc(P[sel])}</h3><div class="big">${esc(man(vals[sel]))}<small>人</small></div><p class="note">${esc(c.l)}・全国${rank}位/人口 ${esc(man(pop[sel]))}人・スマホ利用 ${esc(num(smart[sel]))}%</p><p style="font-size:14px">${esc(c.d)}</p>`:'';
+ $('figsU').innerHTML=CFG.map((x,k)=>`<div><b>${esc(man(tots[k]))}人</b><span>${esc(x.l)}・全国</span></div>`).join('');
+ $('headline').innerHTML=`ARKitで間取りまで推定できる人は全国で約<b>${esc(man(tots[1]))}人</b>、LiDARまで使える人は約<b>${esc(man(tots[3]))}人</b>。地図を押すと都道府県を選べます。`;
+}
+function renderSliders(){
+ const defs=[['ios','iPhone(iOS)のシェア',N.ios_share],['lidar','iPhoneのうちLiDAR付き(Pro)の割合',N.lidar_share],['arcore','AndroidのうちARCore対応の割合',N.arcore_share]];
+ $('sliders').innerHTML=defs.map(([k,l,n])=>`<div class="sl"><label for="s_${k}">${esc(l)}</label><output id="o_${k}">${A[k]}%</output><input type="range" id="s_${k}" min="0" max="100" step="1" value="${A[k]}">${n&&n.source?`<span class="note" style="grid-column:1/3">既定値 ${esc(num(n.value))}%(${esc(n.source)}${n.year?'・'+esc(n.year):''})</span>`:''}</div>`).join('')+
+ `<button type="button" class="btn" id="s_reset">既定値に戻す</button>`;
+ defs.forEach(([k])=>{$('s_'+k).addEventListener('input',e=>{A[k]=+e.target.value;$('o_'+k).textContent=A[k]+'%';save();render()})});
+ $('s_reset').onclick=()=>{Object.assign(A,DEF);save();renderSliders();render()};
+}
+function renderPrep(){
+ const ks=prepKeys();if(!prepK||!D[prepK])prepK=ks[0];
+ $('prepBtns').innerHTML=ks.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===prepK}">${esc(D[k].label)}</button>`).join('');
+ $('prepBtns').querySelectorAll('button').forEach(b=>b.onclick=()=>{prepK=b.dataset.k;saveUI();render()});
+ if(!prepK)return;
+ const d=D[prepK],vals=d.values,u=d.unit||'';
+ const fmt=v=>num(v,u==='%'?1:0)+u;
+ const f=drawMap($('mapP'),vals,fmt,'c');legend($('legP'),f,fmt,'c');
+ $('srcP').innerHTML=`出典: ${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.source)}</a>`:esc(d.source)}${d.year?'・'+esc(d.year):''}${d.note?'。'+esc(d.note):''}`;
+ const order=[...vals.keys()].filter(i=>vals[i]!=null).sort((a,b)=>vals[b]-vals[a]);
+ const mx=Math.max(...order.map(i=>vals[i]));
+ const nat=N[prepK+'_national']||null;
+ const r=order.indexOf(sel)+1;
+ $('detP').innerHTML=sel>=0?`<h3 style="font-size:16px">${esc(P[sel])}</h3><div class="big" style="color:var(--red)">${esc(fmt(vals[sel]))}</div><p class="note">${esc(d.label)}・全国${r>0?r+'位/'+order.length:'—'}${nat?'・全国値 '+esc(fmt(nat.value)):''}</p>`:'';
+ $('rankTitle').textContent=`${d.label}の高い順`;
+ $('barsP').innerHTML=order.map(i=>`<div class="brow${i===sel?' sel':''}" data-i="${i}"><span>${esc(short(P[i]))}</span><i style="width:${(vals[i]/mx*100).toFixed(1)}%"></i><em>${esc(fmt(vals[i]))}</em></div>`).join('');
+ $('barsP').querySelectorAll('.brow').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+}
+function renderNat(){
+ const ks=Object.keys(N).filter(k=>N[k]&&N[k].group==='household'&&typeof N[k].value==='number');
+ if(!ks.length){$('natWrap').style.display='none';return}
+ $('natBars').innerHTML=ks.map(k=>`<div class="brow" style="grid-template-columns:12em minmax(0,1fr) 4em;cursor:default"><span>${esc(N[k].label)}</span><i style="width:${N[k].value}%;background:var(--c2)"></i><em>${esc(num(N[k].value))}%</em></div>`).join('');
+ $('natSrc').textContent='出典: '+[...new Set(ks.map(k=>String(N[k].source).replace(/\s*問\d+.*$/,'')))].join(' / ');
+}
+function renderCross(){
+ const xs=$('xSel'),ys=$('ySel');
+ if(!xs.options.length){xs.innerHTML=CFG.map(x=>`<option value="${x.k}">${esc(x.l)}</option>`).join('');xs.value=cfg;xs.onchange=renderCross;}
+ const ks=prepKeys();if(ys.options.length!==ks.length){ys.innerHTML=ks.map(k=>`<option value="${k}">${esc(D[k].label)}</option>`).join('');ys.value=prepK;ys.onchange=renderCross;}
+ const svg=$('scatter'),W=svg.clientWidth;if(!W)return;const H=440,m={l:56,r:16,t:16,b:44};
+ const c=CFG.find(x=>x.k===xs.value)||CFG[1],d=D[ys.value];if(!d){svg.innerHTML='';return}
+ const X=P.map((_,i)=>c.f(i)),Y=d.values;
+ const pts=P.map((p,i)=>[X[i],Y[i],i]).filter(a=>a[0]!=null&&a[1]!=null);if(!pts.length){svg.innerHTML='';return}
+ const lx=v=>Math.log10(Math.max(v,1));
+ const x0=Math.min(...pts.map(a=>lx(a[0]))),x1=Math.max(...pts.map(a=>lx(a[0])));
+ const y0=Math.min(...pts.map(a=>a[1])),y1=Math.max(...pts.map(a=>a[1]));
+ const sx=v=>m.l+(lx(v)-x0)/((x1-x0)||1)*(W-m.l-m.r), sy=v=>H-m.b-(v-y0)/((y1-y0)||1)*(H-m.t-m.b);
+ const med=a=>{const s=[...a].sort((p,q)=>p-q);return s[Math.floor(s.length/2)]};
+ const mx=med(pts.map(a=>a[0])),my=med(pts.map(a=>a[1]));
+ const ticks=[];for(let e=Math.ceil(x0);e<=Math.floor(x1);e++)ticks.push(10**e);
+ const u=d.unit||'';
+ svg.innerHTML=`<rect x="${sx(mx)}" y="${sy(my)}" width="${W-m.r-sx(mx)}" height="${H-m.b-sy(my)}" fill="var(--c0)" rx="8"/>
+ <text x="${W-m.r-8}" y="${H-m.b-10}" text-anchor="end" font-size="13" font-weight="700" fill="var(--red)">使える人が多く、備えが薄い</text>
+ <line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" stroke="#c9d0d4"/>
+ <line x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${H-m.b}" stroke="#c9d0d4"/>
+ ${ticks.map(t=>`<text x="${sx(t)}" y="${H-m.b+18}" text-anchor="middle" font-size="12" fill="#6b7680">${esc(man(t))}</text>`).join('')}
+ <text x="${(W+m.l)/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="#6b7680">${esc(c.l)}の推定人数(対数目盛)</text>
+ ${[y0,(y0+y1)/2,y1].map(v=>`<text x="${m.l-6}" y="${sy(v)+4}" text-anchor="end" font-size="12" fill="#6b7680">${esc(num(v,0))}${esc(u)}</text>`).join('')}
+ <text x="14" y="${H/2}" transform="rotate(-90 14 ${H/2})" text-anchor="middle" font-size="12" fill="#6b7680">${esc(d.label)}</text>
+ ${pts.map(([x,y,i])=>{const hot=x>mx&&y<my;return `<g data-i="${i}" style="cursor:pointer"><circle cx="${sx(x)}" cy="${sy(y)}" r="${i===sel?7:5}" fill="${hot?'var(--red)':'var(--t2)'}" stroke="${i===sel?'#1f2933':'#fff'}" stroke-width="${i===sel?2:1}"><title>${esc(P[i])} ${esc(man(x))}人 / ${esc(num(y))}${esc(u)}</title></circle>${hot||i===sel?`<text x="${sx(x)>W-70?sx(x)-10:sx(x)+9}" text-anchor="${sx(x)>W-70?'end':'start'}" y="${sy(y)+4}" font-size="12" font-weight="700" fill="#1f2933">${esc(short(P[i]))}</text>`:''}</g>`}).join('')}`;
+ svg.querySelectorAll('g[data-i]').forEach(g=>g.onclick=()=>pick(+g.dataset.i));
+}
+let sortK='pop',sortDir=-1;
+function renderTable(){
+ const ks=prepKeys();
+ const cols=[['name','都道府県',i=>P[i],v=>esc(v)],['pop','人口',i=>pop[i],v=>esc(man(v))],['smart','スマホ利用%',i=>smart[i],v=>esc(num(v))],
+  ...CFG.map(x=>[x.k,x.l,i=>x.f(i),v=>esc(man(v))]),...ks.map(k=>[k,D[k].label,i=>D[k].values[i],v=>esc(num(v,D[k].unit==='%'?1:0))])];
+ const rows=[...P.keys()].sort((a,b)=>{if(sortK==='name')return sortDir*(a-b);const c=cols.find(c=>c[0]===sortK)||cols[1];return ((c[2](a)??-1e18)-(c[2](b)??-1e18))*sortDir});
+ $('tbl').innerHTML=`<thead><tr>${cols.map(c=>`<th data-k="${c[0]}" scope="col">${esc(c[1])}${sortK===c[0]?(sortDir<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead><tbody>${rows.map(i=>`<tr class="${i===sel?'sel':''}" data-i="${i}">${cols.map(c=>`<td>${c[3](c[2](i))}</td>`).join('')}</tr>`).join('')}</tbody>`;
+ $('tbl').querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sortK===k)sortDir*=-1;else{sortK=k;sortDir=k==='name'?1:-1}renderTable()});
+ $('tbl').querySelectorAll('tbody tr').forEach(tr=>tr.onclick=()=>pick(+tr.dataset.i));
+}
+function renderMethod(){
+ const items=[['歩行のみ','都道府県の人口 × スマートフォン利用率。'],['ARKit(iPhone)','上の人数 × iPhoneのシェア。'],['ARCore(Android)','上の人数 × (1 − iPhoneのシェア) × ARCore対応機の割合。'],['LiDAR(iPhone Pro)','ARKitの人数 × LiDAR付き機種(iPhone 12 Pro以降のPro/Pro Max)の割合。']];
+ $('methodBody').innerHTML=items.map(([a,b])=>`<div class="mrow"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')+
+ `<p class="note" style="margin-top:12px">端末の普及率は全国の値を全都道府県に当てはめています。都市部はiPhoneや新しい機種の割合が高い傾向があるため、地方では多めに、都市部では少なめに出ている可能性があります。耐震化率は都道府県ごとに算定年と方法が異なります。</p>`;
+ const all=[...Object.values(D),...Object.values(N)].filter(x=>x&&x.source);
+ const uniq=[];all.forEach(x=>{if(!uniq.some(u=>u.source===x.source&&u.year===x.year))uniq.push(x)});
+ $('srcList').innerHTML='<h3 style="margin:20px 0 6px;font-size:15px;color:#1f2933">出典</h3>'+uniq.map(x=>`<div>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a>`:esc(x.source)}${x.year?'・'+esc(x.year):''}${x.note?' — '+esc(x.note):''}</div>`).join('');
+}
+function showTab(t){tab=t;saveUI();document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!=='p-'+t);if(t==='cross')renderCross()}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+function render(){renderKPI();renderSankey();renderUsers();renderPrep();renderCross();renderTable()}
+renderSliders();renderNat();renderMethod();render();showTab(tab);
+new ResizeObserver(()=>renderCross()).observe($('scatter'));
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
