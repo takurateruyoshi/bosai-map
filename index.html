@@ -166,7 +166,7 @@ details>summary{cursor:pointer;font-weight:700;font-size:14px;margin-top:14px}
     <div class="date">2026.12 時点・推計</div>
   </div>
 
-<nav class="toc" role="tablist" aria-label="ページ"><button type="button" role="tab" data-t="focus">着眼点</button><button type="button" role="tab" data-t="flow">状況と選択肢</button><button type="button" role="tab" data-t="research">既存研究</button><button type="button" role="tab" data-t="target">対象となる人・企業</button><button type="button" role="tab" data-t="money">対象となるお金</button><button type="button" role="tab" data-t="plan-tab">提案するプラン</button><button type="button" role="tab" data-t="data">必要なデータ・処理・価値</button><button type="button" role="tab" data-t="spread">普及プランと想定人数</button></nav>
+<nav class="toc" role="tablist" aria-label="ページ"><button type="button" role="tab" data-t="focus">着眼点</button><button type="button" role="tab" data-t="flow">状況と選択肢</button><button type="button" role="tab" data-t="research">既存研究</button><button type="button" role="tab" data-t="experiment">実験計画</button><button type="button" role="tab" data-t="target">対象となる人・企業</button><button type="button" role="tab" data-t="money">対象となるお金</button><button type="button" role="tab" data-t="plan-tab">提案するプラン</button><button type="button" role="tab" data-t="data">必要なデータ・処理・価値</button><button type="button" role="tab" data-t="spread">普及プランと想定人数</button></nav>
 
 <section class="tab" id="focus">
   <section class="sec">
@@ -196,6 +196,7 @@ details>summary{cursor:pointer;font-weight:700;font-size:14px;margin-top:14px}
     </div>
     <div class="chips"><span class="chip"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18L12 4zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg>防災庁 2026年度設置</span><span class="chip"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>デジタル庁 防災DX調達支援</span><span class="chip"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5M9 12h.01M15 12h.01"/></svg>個別避難計画は努力義務・交付税措置</span><span class="chip"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>記録は必ず屋内で開始・位置は端末の外に出さない</span></div>
     <details><summary>更新履歴</summary><ul class="log">
+      <li><b>2026-12-25</b> 「実験計画」タブを追加(区間ごとの時間を正しく測れるかを確かめる最初の実験)</li>
       <li><b>2026-12-25</b> 論文データベースで先行研究を調べ直し、「集合住宅の実測が見つからない」という誤りを修正(カナダの実測例あり)</li>
       <li><b>2026-12-25</b> 「既存研究」タブを追加(避難経路の段階ごとに、足りていること・足りないことを図にした)</li>
       <li><b>2026-12-24</b> 出典の原文と照合して数字を修正(津波の死者 21.5万→9.4万人、感震ブレーカー 6.0%、備蓄を水・食料・トイレ別に、すぐ避難20%は国の仮定と明記)</li>
@@ -317,6 +318,77 @@ details>summary{cursor:pointer;font-weight:700;font-size:14px;margin-top:14px}
 3 建物の外へ：<a href="https://doi.org/10.1016/0379-7112(95)00023-m" target="_blank" rel="noopener">Proulx 1995</a>、<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8271586/" target="_blank" rel="noopener">Sensors 2021</a>(図面とWi-Fiを使用)<br>
 4 道路：<a href="https://www.gisa-japan.org/content/files/conferences/2016/papers/C23.pdf" target="_blank" rel="noopener">岸本ら 2016</a>、<a href="https://www.dpri.kyoto-u.ac.jp/nenpo/no61/ronbunA/a61a0p03.pdf" target="_blank" rel="noopener">逃げトレ(矢守 2018)</a><br>
 5 備えを直す：<a href="https://doi.org/10.5595/001c.11726" target="_blank" rel="noopener">個別訓練(孫ら 2014)</a>、<a href="https://icce-ojs-tamu.tdl.org/icce/article/view/12996" target="_blank" rel="noopener">Hanら(鎌倉市、43人)</a></p></details>
+  </section>
+</section>
+<section class="tab" id="experiment">
+  <section class="sec">
+    <h2>最初の実験の計画</h2>
+    <p class="lead">スマホだけで、<b>建物を出るまでの時間</b>を区間ごとに正しく測れるか</p>
+    <div class="chips"><span class="chip warn">計画段階：まだ実施していない</span><span class="chip">住宅とオフィスの2か所</span><span class="chip">1か所20回、合計40回</span></div>
+    <h3 class="h3">5つの地点で時刻を記録し、3つの状況で歩く</h3>
+    <div class="wrap"><svg viewBox="0 0 1000 428" class="dia" role="img" aria-label="出発の部屋、階段の上、階段の下、出口の外、ゴールの5地点を4区間に分け、通常10回、障害物5回、通行止め5回の3つの状況で歩く">
+<rect x="120" y="8" width="522" height="412" rx="14" fill="#f5f8f8"/><text x="136" y="32" text-anchor="start" font-size="14" font-weight="800" fill="#4b5563">建物の中</text><text x="660" y="32" text-anchor="start" font-size="14" font-weight="800" fill="#4b5563">建物の外</text>
+<circle cx="170" cy="66" r="15" fill="#1b6e5c"/><text x="170" y="71" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">1</text><text x="170" y="102" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2933">出発の部屋</text><path d="M170 114V400" stroke="#c9d0d4" stroke-width="1.5" stroke-dasharray="3 5"/>
+<circle cx="360" cy="66" r="15" fill="#1b6e5c"/><text x="360" y="71" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">2</text><text x="360" y="102" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2933">階段の上</text><path d="M360 114V400" stroke="#c9d0d4" stroke-width="1.5" stroke-dasharray="3 5"/>
+<circle cx="550" cy="66" r="15" fill="#1b6e5c"/><text x="550" y="71" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">3</text><text x="550" y="102" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2933">階段の下</text><path d="M550 114V400" stroke="#c9d0d4" stroke-width="1.5" stroke-dasharray="3 5"/>
+<circle cx="740" cy="66" r="15" fill="#1b6e5c"/><text x="740" y="71" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">4</text><text x="740" y="102" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2933">出口の外</text><path d="M740 114V400" stroke="#c9d0d4" stroke-width="1.5" stroke-dasharray="3 5"/>
+<circle cx="930" cy="66" r="15" fill="#1b6e5c"/><text x="930" y="71" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">5</text><text x="930" y="102" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2933">ゴール</text><path d="M930 114V400" stroke="#c9d0d4" stroke-width="1.5" stroke-dasharray="3 5"/>
+<path d="M190 66H340" stroke="#2fa58c" stroke-width="3"/><text x="265.0" y="56" text-anchor="middle" font-size="14" font-weight="800" fill="#1b6e5c">区間A</text>
+<path d="M380 66H530" stroke="#2fa58c" stroke-width="3"/><text x="455.0" y="56" text-anchor="middle" font-size="14" font-weight="800" fill="#1b6e5c">区間B</text>
+<path d="M570 66H720" stroke="#2fa58c" stroke-width="3"/><text x="645.0" y="56" text-anchor="middle" font-size="14" font-weight="800" fill="#1b6e5c">区間C</text>
+<path d="M760 66H910" stroke="#2fa58c" stroke-width="3"/><text x="835.0" y="56" text-anchor="middle" font-size="14" font-weight="800" fill="#1b6e5c">区間D</text>
+<text x="4" y="156" text-anchor="start" font-size="15" font-weight="800" fill="#1b6e5c">通常</text><text x="4" y="176" text-anchor="start" font-size="13" font-weight="700" fill="#4b5563">10回</text>
+<path d="M170 158H910" fill="none" stroke="#2fa58c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M914 145l22 13-22 13z" fill="#2fa58c"/>
+<text x="4" y="230" text-anchor="start" font-size="15" font-weight="800" fill="#9a5b00">障害物</text><text x="4" y="250" text-anchor="start" font-size="13" font-weight="700" fill="#4b5563">5回</text>
+<path d="M170 232H236" fill="none" stroke="#e8a33a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M294 232H910" fill="none" stroke="#e8a33a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M914 219l22 13-22 13z" fill="#e8a33a"/><rect x="250" y="216" width="30" height="30" rx="4" fill="#fff" stroke="#9a5b00" stroke-width="3"/><path d="M250 231h30M265 216v15" stroke="#9a5b00" stroke-width="3"/><text x="265" y="270" text-anchor="middle" font-size="14" font-weight="700" fill="#9a5b00">足止め＋通りにくさ</text>
+<text x="4" y="318" text-anchor="start" font-size="15" font-weight="800" fill="#c62828">通行止め</text><text x="4" y="338" text-anchor="start" font-size="13" font-weight="700" fill="#4b5563">5回</text>
+<path d="M170 320H290" fill="none" stroke="#c62828" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M352 320H905" fill="none" stroke="#c9d0d4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 14"/><circle cx="318" cy="320" r="16" fill="#fff" stroke="#c62828" stroke-width="4"/><path d="M308 330l20-20" stroke="#c62828" stroke-width="4"/><path d="M290 320V372H880V320H910" fill="none" stroke="#c62828" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M914 307l22 13-22 13z" fill="#c62828"/><text x="585" y="398" text-anchor="middle" font-size="14" font-weight="700" fill="#c62828">別の経路でゴールへ（足止め＋遠回り）</text>
+</svg></div>
+    <p class="cap">記録は必ず屋内で始める。階段の上と下では、立ち止まってから記録する。別の経路がなければ歩かず、「経路なし」と記録する。</p>
+    <h3 class="h3">1か所で歩く順番</h3>
+    <div class="wrap"><svg viewBox="0 0 1000 138" class="dia" role="img" aria-label="1か所20回の順番。通常5回、障害物5回、通行止め5回、通常5回">
+<text x="125" y="24" text-anchor="middle" font-size="15" font-weight="800" fill="#1b6e5c">通常 5回</text>
+<rect x="10" y="38" width="42" height="42" rx="8" fill="#2fa58c"/><text x="31" y="65" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">1</text>
+<rect x="56" y="38" width="42" height="42" rx="8" fill="#2fa58c"/><text x="77" y="65" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">2</text>
+<rect x="102" y="38" width="42" height="42" rx="8" fill="#2fa58c"/><text x="123" y="65" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">3</text>
+<rect x="148" y="38" width="42" height="42" rx="8" fill="#2fa58c"/><text x="169" y="65" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">4</text>
+<rect x="194" y="38" width="42" height="42" rx="8" fill="#2fa58c"/><text x="215" y="65" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">5</text>
+<text x="375" y="24" text-anchor="middle" font-size="15" font-weight="800" fill="#9a5b00">障害物 5回</text>
+<rect x="260" y="38" width="42" height="42" rx="8" fill="#e8a33a"/><text x="281" y="65" text-anchor="middle" font-size="15" font-weight="800" fill="#1f2933">6</text>
+<rect x="306" y="38" width="42" height="42" rx="8" fill="#e8a33a"/><text x="327" y="65" text-anchor="middle" font-size="15" font-weight="800" fill="#1f2933">7</text>
+<rect x="352" y="38" width="42" height="42" rx="8" fill="#e8a33a"/><text x="373" y="65" text-anchor="middle" font-size="15" font-weight="800" fill="#1f2933">8</text>
+<rect x="398" y="38" width="42" height="42" rx="8" fill="#e8a33a"/><text x="419" y="65" text-anchor="middle" font-size="15" font-weight="800" fill="#1f2933">9</text>
+<rect x="444" y="38" width="42" height="42" rx="8" fill="#e8a33a"/><text x="465" y="65" text-anchor="middle" font-size="15" font-weight="800" fill="#1f2933">10</text>
+<text x="625" y="24" text-anchor="middle" font-size="15" font-weight="800" fill="#c62828">通行止め 5回</text>
+<rect x="510" y="38" width="42" height="42" rx="8" fill="#c62828"/><text x="531" y="65" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">11</text>
+<rect x="556" y="38" width="42" height="42" rx="8" fill="#c62828"/><text x="577" y="65" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">12</text>
+<rect x="602" y="38" width="42" height="42" rx="8" fill="#c62828"/><text x="623" y="65" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">13</text>
+<rect x="648" y="38" width="42" height="42" rx="8" fill="#c62828"/><text x="669" y="65" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">14</text>
+<rect x="694" y="38" width="42" height="42" rx="8" fill="#c62828"/><text x="715" y="65" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">15</text>
+<text x="875" y="24" text-anchor="middle" font-size="15" font-weight="800" fill="#1b6e5c">通常 5回</text>
+<rect x="760" y="38" width="42" height="42" rx="8" fill="#2fa58c"/><text x="781" y="65" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">16</text>
+<rect x="806" y="38" width="42" height="42" rx="8" fill="#2fa58c"/><text x="827" y="65" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">17</text>
+<rect x="852" y="38" width="42" height="42" rx="8" fill="#2fa58c"/><text x="873" y="65" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">18</text>
+<rect x="898" y="38" width="42" height="42" rx="8" fill="#2fa58c"/><text x="919" y="65" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">19</text>
+<rect x="944" y="38" width="42" height="42" rx="8" fill="#2fa58c"/><text x="965" y="65" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">20</text>
+<path d="M125 90v14H875V90" fill="none" stroke="#1b6e5c" stroke-width="2.5"/><text x="500" y="128" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1b6e5c">最初と最後の「通常」を比べて、慣れの影響を確かめる</text>
+</svg></div>
+    <h3 class="h3">正しく測れたかの決め方(通常の10回で判定)</h3>
+    <div class="wrap"><svg viewBox="0 0 1000 214" class="dia" role="img" aria-label="動画から読んだ正解の時間とアプリの時間を区間ごとに比べ、誤差が1秒か10%の大きいほう以内の回が8割以上なら測れると判定する"><defs><marker id="exa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#4b5563"/></marker></defs>
+<rect x="8" y="10" width="220" height="84" rx="12" fill="#e9f5f1"/><text x="118.0" y="45.5" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2933">正解の時間</text><text x="118.0" y="68.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">同行者の動画をコマ送り</text><rect x="8" y="120" width="220" height="84" rx="12" fill="#fff8ec"/><text x="118.0" y="155.5" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2933">アプリの時間</text><text x="118.0" y="178.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">スマホの記録</text><path d="M232 52L290 92" stroke="#4b5563" stroke-width="2.5" marker-end="url(#exa)"/><path d="M232 162L290 122" stroke="#4b5563" stroke-width="2.5" marker-end="url(#exa)"/><rect x="296" y="62" width="170" height="90" rx="12" fill="#f5f8f8"/><text x="381.0" y="100.5" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2933">区間ごとの誤差</text><text x="381.0" y="123.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">アプリ − 正解</text><path d="M470 107L512 107" stroke="#4b5563" stroke-width="2.5" marker-end="url(#exa)"/><rect x="518" y="48" width="214" height="118" rx="12" fill="#fff" stroke="#4b5563" stroke-width="2.5"/><text x="625.0" y="89.0" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1f2933">誤差が1秒か10%の</text><text x="625.0" y="112.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">大きいほう以内の回が</text><text x="625.0" y="135.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f2933">8割以上か</text><path d="M736 84L784 58" stroke="#4b5563" stroke-width="2.5" marker-end="url(#exa)"/><path d="M736 130L784 156" stroke="#4b5563" stroke-width="2.5" marker-end="url(#exa)"/><text x="752" y="56" text-anchor="middle" font-size="14" font-weight="800" fill="#1b6e5c">はい</text><text x="762" y="184" text-anchor="middle" font-size="14" font-weight="800" fill="#c62828">いいえ</text><rect x="790" y="10" width="202" height="84" rx="12" fill="#1b6e5c"/><text x="891.0" y="45.5" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">その区間は測れる</text><text x="891.0" y="68.5" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">参加者を募る実験へ</text><rect x="790" y="120" width="202" height="84" rx="12" fill="#fdecea"/><text x="891.0" y="155.5" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2933">その区間は難しい</text><text x="891.0" y="178.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">測り方を直して再実験</text>
+</svg></div>
+    <p class="cap">合格の基準は仮の値。歩き始める前に決め、途中で変えない。</p>
+    <h3 class="h3">この実験で分かること・分からないこと</h3>
+    <div class="pcs">
+      <div class="po ok"><b>分かる</b>地点でボタンを押す方法の誤差</div>
+      <div class="po ok"><b>分かる</b>ボタンなしで、階段の時間を高さの変化から測れるか</div>
+      <div class="po ok"><b>分かる</b>障害物や通行止めで、時間がどれだけ延びるか</div>
+      <div class="po ng"><b>分からない</b>階段以外の区間を、ボタンなしで測れるか</div>
+      <div class="po ng"><b>分からない</b>突然ふさがれた時に迷う時間、災害時の実際の避難時間</div>
+      <div class="po ng"><b>分からない</b>ほかの人や建物でも同じ結果になるか</div>
+    </div>
+    <h3 class="h3">安全のための決まり</h3>
+    <div class="chips"><span class="chip">走らない</span><span class="chip">障害物は軽い箱を平らな通路にだけ置く</span><span class="chip">通行止めは紙を貼るだけで、扉や避難口はふさがない</span><span class="chip">避難はしごなどは使わない</span><span class="chip">管理者の許可を取る</span></div>
   </section>
 </section>
 <section class="tab" id="target">
