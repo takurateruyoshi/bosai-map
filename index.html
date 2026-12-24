@@ -114,12 +114,12 @@ const nv=k=>N[k]&&typeof N[k].value==='number'?N[k].value:null;
 const DEF={ios:nv('ios_share')??46,lidar:nv('lidar_share')??32,arcore:nv('arcore_share')??70,rho:50};
 const A={...DEF};try{Object.assign(A,JSON.parse(localStorage.getItem('tuA')||'{}'))}catch(e){}
 const smart=D.smartphone.values,smartNat=nv('smartphone_national')??74;
-const DEV=[{k:'walk',l:'全スマホ(歩行のみ)',p:()=>1},{k:'any',l:'間取り推定(iPhone+対応Android)',p:()=>A.ios/100+(1-A.ios/100)*A.arcore/100},{k:'arkit',l:'iPhoneのみ',p:()=>A.ios/100},{k:'lidar',l:'LiDAR(iPhone Pro)',p:()=>A.ios/100*A.lidar/100}];
+const DEV=[{k:'walk',l:'全スマホ(基本)',p:()=>1},{k:'any',l:'+間取り推定(iPhone・対応Android)',p:()=>A.ios/100+(1-A.ios/100)*A.arcore/100},{k:'arkit',l:'+間取り推定(iPhoneのみ)',p:()=>A.ios/100},{k:'lidar',l:'+精密計測(LiDAR付きiPhone)',p:()=>A.ios/100*A.lidar/100}];
 const TYPES=HH.types.map((l,j)=>({j,l:['持ち家の一戸建て','分譲マンション','賃貸の共同住宅','その他(借家の一戸建て・長屋など)'][j]}));
 const COND=[{k:'np_eq',l:'避難場所・経路を決めていない(地震)'},{k:'np_fl',l:'避難場所・経路を決めていない(風水害)'},{k:'old',l:'旧耐震(1980年以前)の住宅'},{k:'help',l:'家族に自力で避難するのが難しい人がいる'}];
-let st={dev:'any',area:'all',types:[0,1,2,3],cond:['np_eq']};
-try{Object.assign(st,JSON.parse(localStorage.getItem('tuS')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('tuS',JSON.stringify(st));localStorage.setItem('tuA',JSON.stringify(A))}catch(e){}};
+let st={dev:'walk',area:'all',types:[0,1,2,3],cond:['np_eq']};
+try{Object.assign(st,JSON.parse(localStorage.getItem('tuS2')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('tuS2',JSON.stringify(st));localStorage.setItem('tuA',JSON.stringify(A))}catch(e){}};
 const regOf={};for(const r in EV.region_prefs)EV.region_prefs[r].forEach(p=>regOf[p]=r);
 const areaIdx=()=>st.area==='all'?P.map((_,i)=>i):st.area.startsWith('r:')?EV.region_prefs[st.area.slice(2)].map(p=>P.indexOf(p)):[+st.area];
 const areaName=()=>st.area==='all'?'全国':st.area.startsWith('r:')?st.area.slice(2)+'地方':P[+st.area];
@@ -152,7 +152,7 @@ function drawSankey(steps,V){
  const tot=V[0][0],sc=(H-top-bot-90)/tot;
  const nodes=[];
  steps.forEach((s,c)=>{const v=V[c][0];const isLast=c===n-1;
-  nodes.push({c,x:X[c],y:top,h:Math.max(2,v*sc),v,ppl:V[c][1],l:s.k==='dev'?{walk:'スマホあり',any:'間取り推定\nできる端末あり',arkit:'iPhoneあり',lidar:'LiDAR付き\niPhoneあり'}[st.dev]:s.k==='type'?TYPES.filter(t=>st.types.includes(t.j)).map(t=>t.l.replace(/\(.*\)/,'')).join('\n'):LAB[s.k],col:c===0?'var(--slate)':isLast?'var(--tealD)':'var(--teal)',main:1,last:isLast});
+  nodes.push({c,x:X[c],y:top,h:Math.max(2,v*sc),v,ppl:V[c][1],l:s.k==='dev'?{walk:'スマホあり\n(対象ユーザー)',any:'間取り推定\nできる端末あり',arkit:'iPhoneあり',lidar:'LiDAR付き\niPhoneあり'}[st.dev]:s.k==='type'?TYPES.filter(t=>st.types.includes(t.j)).map(t=>t.l.replace(/\(.*\)/,'')).join('\n'):LAB[s.k],col:c===0?'var(--slate)':isLast?'var(--tealD)':'var(--teal)',main:1,last:isLast});
   if(c>0){const out=V[c-1][0]-v;nodes.push({c,x:X[c],y:top+Math.max(2,v*sc)+64,h:Math.max(out>0?2:0,out*sc),v:out,l:OUT[s.k],col:'var(--gray)',main:0})}});
  const main=c=>nodes.find(m=>m.c===c&&m.main),grey=c=>nodes.find(m=>m.c===c&&!m.main);
  let paths='';
