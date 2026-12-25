@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion Lab 推定ビューア</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* 設計図の紙: 左に操作と結果、右に図面。狭い画面では縦に積む */
+:root{
+  --paper:#f3f5f7; --sheet:#ffffff; --ink:#14212d; --sub:#5b6976; --line:#d5dce3;
+  --blue:#1f5fbf; --room:#dbe7f7; --unk:#eef1f4; --path:#1f5fbf;
+  --stair:#9a5a22; --elev:#7a4bc2; --pred:#d9661a; --mark:#11835a; --auto:#8a6b3c; --win:#2f8fd6;
+  --sans:"IBM Plex Sans JP","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0e151c; --sheet:#152029; --ink:#e6edf3; --sub:#9aabb9; --line:#2a3946;
+  --blue:#6ea4f2; --room:#1d3550; --unk:#1a252f; --path:#6ea4f2;
+  --stair:#d9965a; --elev:#b08cf0; --pred:#f39a52; --mark:#3cc98e; --auto:#c9a46b; --win:#5fb6f2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0e151c; --sheet:#152029; --ink:#e6edf3; --sub:#9aabb9; --line:#2a3946;
+  --blue:#6ea4f2; --room:#1d3550; --unk:#1a252f; --path:#6ea4f2;
+  --stair:#d9965a; --elev:#b08cf0; --pred:#f39a52; --mark:#3cc98e; --auto:#c9a46b; --win:#5fb6f2; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.6 var(--sans);margin:0}
+.wrap{max-width:1320px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:700 clamp(24px,3.6vw,34px)/1.2 var(--sans);margin:0 0 4px;text-wrap:balance}
+h2{font:700 17px/1.3 var(--sans);margin:0 0 10px}
+.lead{color:var(--sub);margin:0 0 18px;max-width:72ch}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:16px}
+.stack{display:flex;flex-direction:column;gap:16px}
+label.f{display:block;font-size:12px;letter-spacing:.06em;color:var(--sub);margin-bottom:6px}
+select,button,.filebtn{font:inherit;color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:6px 12px}
+select{width:100%}
+.filebtn{display:inline-flex;align-items:center;gap:6px;cursor:pointer;margin-top:8px}
+.filebtn input{position:absolute;opacity:0;width:1px;height:1px}
+.filebtn:focus-within,select:focus-visible,button:focus-visible,.chip input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13px;color:var(--sub)}
+.chip span i{width:10px;height:10px;border-radius:2px;background:var(--c);opacity:.35}
+.chip input:checked+span{color:var(--ink);border-color:var(--ink)}
+.chip input:checked+span i{opacity:1}
+.note{font-size:12.5px;color:var(--sub);margin:8px 0 0}
+.kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.kpi div{background:var(--sheet);padding:10px 12px}
+.kpi b{display:block;font:600 20px/1.2 var(--mono);font-variant-numeric:tabular-nums}
+.kpi small{color:var(--sub);font-size:12px}
+.view{background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.viewhead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.viewhead .t{font-weight:700}
+#plan{display:block;width:100%;height:auto}
+#plot3d{width:100%;height:min(72vh,640px)}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;color:var(--sub);font-weight:600}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+ol.steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+ul.log{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.below{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin-top:18px}
+.err{color:var(--pred);font-weight:600}
+svg text{font-family:var(--sans)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <h1>Motion Lab 推定ビューア</h1>
+  <p class="lead">記録したCSVから、階・階段・エレベーター・部屋を同じ手順で自動推定します。データと表示する項目を選べます。自分で開いたCSVはこのブラウザの中だけで処理され、どこにも送られません。</p>
+
+  <div class="grid">
+    <div class="stack">
+      <section class="panel">
+        <label class="f" for="ds">データ</label>
+        <select id="ds"></select>
+        <label class="filebtn"><input type="file" id="file" accept=".csv,text/csv">CSVを開く…</label>
+        <p class="note" id="dsnote"></p>
+      </section>
+
+      <section class="panel">
+        <label class="f">表示</label>
+        <div class="seg" id="mode">
+          <button type="button" data-v="plan" aria-pressed="true">平面図</button>
+          <button type="button" data-v="3d" aria-pressed="false">3D</button>
+        </div>
+        <label class="f" style="margin-top:14px">階</label>
+        <div class="seg" id="floors"></div>
+        <label class="f" style="margin-top:14px">表示する項目</label>
+        <div class="chips" id="layers"></div>
+      </section>
+
+      <section class="panel">
+        <h2>推定の結果</h2>
+        <div class="kpi" id="kpi"></div>
+      </section>
+    </div>
+
+    <section class="view">
+      <div class="viewhead"><span class="t" id="vtitle">平面図</span><span class="note" id="vnote" style="margin:0"></span></div>
+      <div id="planwrap"><svg id="plan" role="img" aria-label="推定した間取りの平面図"></svg></div>
+      <div id="plot3d" hidden></div>
+    </section>
+  </div>
+
+  <div class="below">
+    <section class="panel">
+      <h2>部屋</h2>
+      <div class="tbl"><table id="trooms"></table></div>
+    </section>
+    <section class="panel">
+      <h2>判定の根拠</h2>
+      <ul class="log" id="log"></ul>
+    </section>
+    <section class="panel">
+      <h2>アルゴリズムの手順</h2>
+      <ol class="steps">
+        <li><b>追跡の切れ目とエレベーター</b>: 気圧の高さが毎秒0.5m以上変わるのにARKitがほぼ止まっている区間をエレベーターとする。ARKitの位置が飛んだ区間も切れ目にする。</li>
+        <li><b>高さの補正</b>: 切れ目の前後でARKitと気圧の高さの変化がずれていたら、気圧に合わせる。</li>
+        <li><b>建物の向き</b>: 歩いた方向が直角にそろう角度を探し、壁が縦横になるよう回す。</li>
+        <li><b>階</b>: 3秒以上高さがほぼ一定だった高さをまとめ、4秒以上いた高さを階とする。</li>
+        <li><b>階段</b>: 階のあいだで高さが変わり続けている軌跡の範囲を階段室とする。長い辺に沿って向きを変えた回数から折り返し階段の階数を数え、階の高さを出す。</li>
+        <li><b>部屋</b>: 扉マークで軌跡を区切り、重なる区間をまとめて歩行範囲にする。全体を縦横の線で再帰的に分け、各部屋を歩いた範囲±0.8mに絞る。</li>
+      </ol>
+      <p class="note">公開用に向きを回しているため、部屋の広さは元の記録と最大1割ほど違うことがあります。推定は正解と照合していません。</p>
+    </section>
+  </div>
+</div>
+
+<script src="estimate.js"></script>
+<script>
+(function(){
+'use strict';
+const DATA=[{file:'data/home_1.csv',name:'住宅(2階建て・扉のボタン11回)'},{file:'data/office_1.csv',name:'オフィス 1(階段・エレベーター)'},{file:'data/office_2.csv',name:'オフィス 2(階段)'},{file:'data/office_3.csv',name:'オフィス 3(短い)'},{file:'data/office_4.csv',name:'オフィス 4(短い)'}];
+const LAYERS=[
+  ['path','軌跡','--path',true],['rooms','部屋','--blue',true],['unk','未確認の範囲','--sub',true],
+['marks','扉マーク(手動)','--mark',true],['auto','扉(自動検知)','--auto',false],
+  ['walls','壁・窓','--win',true],['stairs','階段','--stair',true],['elev','エレベーター','--elev',true],['dims','寸法','--sub',true],
+];
+const $=(id)=>document.getElementById(id);
+const css=(v)=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const store={get(k,d){try{const v=localStorage.getItem('ml.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem('ml.'+k,JSON.stringify(v));}catch(e){}}};
+let R=null, mode=store.get('mode','plan'), floor=null;
+const on=Object.fromEntries(LAYERS.map(l=>[l[0],store.get('L.'+l[0],l[3])]));
+
+// --- 操作 ---
+$('ds').innerHTML=DATA.map((d,i)=>`<option value="${i}">${d.name}</option>`).join('')+'<option value="file" hidden>開いたCSV</option>';
+$('layers').innerHTML=LAYERS.map(l=>`<label class="chip" style="--c:var(${l[2]})"><input type="checkbox" id="L-${l[0]}" ${on[l[0]]?'checked':''}><span><i></i>${l[1]}</span></label>`).join('');
+LAYERS.forEach(l=>$('L-'+l[0]).addEventListener('change',e=>{on[l[0]]=e.target.checked;store.set('L.'+l[0],on[l[0]]);draw();}));
+$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.v;store.set('mode',mode);draw();});
+$('ds').addEventListener('change',()=>{if($('ds').value!=='file'){store.set('ds',+$('ds').value);load(+$('ds').value);}});
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('ds').value='file';run(r.result,f.name);};r.readAsText(f);});
+
+async function load(i){
+  $('dsnote').textContent='読み込み中…';
+  try{const res=await fetch(DATA[i].file);if(!res.ok)throw new Error(res.status);run(await res.text(),DATA[i].name);}
+  catch(e){$('dsnote').innerHTML='<span class="err">このデータを読み込めませんでした。「CSVを開く」から選んでください。</span>';}
+}
+function run(text,name){
+  try{R=MotionEstimate.estimate(text);}catch(e){$('dsnote').innerHTML=`<span class="err">推定できませんでした: ${e.message}</span>`;return;}
+  $('dsnote').textContent=`${name} ・ ${R.duration.toFixed(0)}秒`+(R.meta.align==='gravityAndHeading'?' ・ 方角あり':' ・ 方角なし(向きは相対)');
+  floor=R.levels.find(l=>l.n===0)?.name||R.levels[0]?.name||null;
+  $('floors').innerHTML=R.levels.map(l=>`<button type="button" data-v="${l.name}" aria-pressed="false">${l.name}</button>`).join('');
+  $('floors').onclick=e=>{const b=e.target.closest('button');if(!b)return;floor=b.dataset.v;draw();};
+  summary();draw();
+}
+
+// --- 結果の表 ---
+function summary(){
+  const F=R.floors[floor]||{rooms:[],pred:[]};
+  const nRooms=Object.values(R.floors).reduce((s,f)=>s+f.rooms.length,0);
+  $('kpi').innerHTML=[
+    [R.levels.length,'見つかった階'],[R.FH.toFixed(2)+' m','階の高さ'],
+    [R.stairs.length,'階段'],[R.elevators.length,'エレベーター'],
+    [nRooms,'部屋(全階)'],[R.marks.length,'扉マーク'],
+  ].map(([v,k])=>`<div><b>${v}</b><small>${k}</small></div>`).join('')+`<div style="grid-column:1/-1"><small>階の高さの根拠: ${R.fhSrc}</small></div>`;
+  $('trooms').innerHTML='<tr><th>名前</th><th>種類</th><th>広さ m²</th><th>幅×奥行 m</th><th>歩いた m²</th><th>扉マーク</th></tr>'+
+    (F.rooms.map(r=>`<tr><td>${r.name}</td><td>${r.kind}</td><td class="n">${r.area.toFixed(1)}</td><td class="n">${(r.rect[2]-r.rect[0]).toFixed(1)}×${(r.rect[3]-r.rect[1]).toFixed(1)}</td><td class="n">${r.walked.toFixed(1)}</td><td>${r.marks.join(' ')||'-'}</td></tr>`).join('')||'<tr><td colspan="6">この階では部屋を推定できませんでした</td></tr>');
+  $('log').innerHTML=R.log.map(s=>`<li>${s}</li>`).join('');
+}
+
+function draw(){
+  if(!R)return;
+  [...$('mode').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===mode));
+  [...$('floors').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===floor));
+  summary();
+  $('planwrap').hidden=mode!=='plan';$('plot3d').hidden=mode!=='3d';
+  if(mode==='plan')plan();else need3();
+}
+
+// --- 平面図 ---
+function plan(){
+  const F=R.floors[floor]||{rooms:[],pred:[],bounds:null};
+  const lv=R.levels.find(l=>l.name===floor);
+  const pts=R.pts.filter(p=>p[4]===floor);
+  const marks=R.marks.filter(m=>m.fl===floor), autos=R.doors.filter(d=>d.fl===floor), walls=R.walls.filter(w=>w.fl===floor);
+  const onFloor=(h0,h1)=>lv&&lv.h>=h0-0.8&&lv.h<=h1+0.8;
+  const stairs=R.stairs.filter(s=>onFloor(s.h0,s.h1)), elev=R.elevators.filter(e=>onFloor(e.h0,e.h1));
+  const xs=[],ys=[];
+  const add=(x,y)=>{xs.push(x);ys.push(y);};
+  pts.forEach(p=>add(p[1],p[2]));F.rooms.forEach(r=>{add(r.leaf[0],r.leaf[1]);add(r.leaf[2],r.leaf[3]);});
+  stairs.forEach(s=>{add(s.x0,s.y0);add(s.x1,s.y1);});elev.forEach(e=>{add(e.x-1,e.y-1);add(e.x+1,e.y+1);});
+  marks.forEach(m=>add(m.x,m.y));walls.forEach(w=>add(w.x,w.y));
+  const svg=$('plan');
+  if(!xs.length){svg.setAttribute('viewBox','0 0 800 200');svg.innerHTML=`<text x="400" y="100" text-anchor="middle" fill="${css('--sub')}">この階のデータはありません</text>`;return;}
+  const x0=Math.min(...xs)-0.6,x1=Math.max(...xs)+0.6,y0=Math.min(...ys)-0.6,y1=Math.max(...ys)+0.6;
+  const W=1000,pad=46,k=(W-2*pad)/Math.max(x1-x0,1);let H=Math.round((y1-y0)*k+2*pad);
+  const maxH=1100; let kk=k; if(H>maxH){kk=(maxH-2*pad)/(y1-y0);H=maxH;}
+  const X=x=>pad+(x-x0)*kk, Y=y=>H-pad-(y-y0)*kk, S=v=>v*kk;
+  const c={ink:css('--ink'),sub:css('--sub'),line:css('--line'),room:css('--room'),unk:css('--unk'),blue:css('--blue'),path:css('--path'),stair:css('--stair'),elev:css('--elev'),pred:css('--pred'),mark:css('--mark'),auto:css('--auto'),win:css('--win'),sheet:css('--sheet')};
+  const o=[];
+  o.push(`<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="${c.line}" stroke-width="2"/></pattern></defs>`);
+  o.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="${c.sheet}"/>`);
+  // 1m格子
+  for(let gx=Math.ceil(x0);gx<=x1;gx++)o.push(`<line x1="${X(gx)}" y1="${pad/2}" x2="${X(gx)}" y2="${H-pad/2}" stroke="${c.line}" stroke-width="0.6"/>`);
+  for(let gy=Math.ceil(y0);gy<=y1;gy++)o.push(`<line x1="${pad/2}" y1="${Y(gy)}" x2="${W-pad/2}" y2="${Y(gy)}" stroke="${c.line}" stroke-width="0.6"/>`);
+  const rect=(r,attr)=>`<rect x="${X(r[0])}" y="${Y(r[3])}" width="${S(r[2]-r[0])}" height="${S(r[3]-r[1])}" ${attr}/>`;
+  if(on.unk)F.rooms.forEach(r=>o.push(rect(r.leaf,`fill="url(#hatch)" stroke="${c.sub}" stroke-dasharray="5 4" stroke-width="1"`)));
+  if(on.rooms){
+    F.rooms.forEach(r=>o.push(rect(r.rect,`fill="${c.room}" stroke="none"`)));
+    F.rooms.forEach(r=>{o.push(rect(r.rect,`fill="none" stroke="${c.ink}" stroke-width="3"`));
+      [[r.rect[0],r.rect[1]],[r.rect[2],r.rect[1]],[r.rect[0],r.rect[3]],[r.rect[2],r.rect[3]]].forEach(([a,b])=>o.push(`<rect x="${X(a)-3.5}" y="${Y(b)-3.5}" width="7" height="7" fill="${c.ink}"/>`));});
+  }
+  if(on.stairs)stairs.forEach(s=>{
+    o.push(rect([s.x0,s.y0,s.x1,s.y1],`fill="${c.stair}" fill-opacity=".12" stroke="${c.stair}" stroke-width="2.5"`));
+    // 2本の段と踊り場
+    const along=s.alongX, lo=along?s.x0:s.y0, hi=along?s.x1:s.y1, mid=along?(s.y0+s.y1)/2:(s.x0+s.x1)/2;
+    const land=0.8;
+    const t0=s.landingAtLo?lo+land:lo, t1=s.landingAtLo?hi:hi-land;
+    const u0=s.floors>1?lo+land:t0, u1=s.floors>1?hi-land:t1;
+    o.push(along?`<line x1="${X(u0)}" y1="${Y(mid)}" x2="${X(u1)}" y2="${Y(mid)}" stroke="${c.stair}" stroke-width="2"/>`:`<line x1="${X(mid)}" y1="${Y(u0)}" x2="${X(mid)}" y2="${Y(u1)}" stroke="${c.stair}" stroke-width="2"/>`);
+    for(let v=u0;v<=u1+1e-6;v+=0.22){o.push(along?`<line x1="${X(v)}" y1="${Y(s.y0)}" x2="${X(v)}" y2="${Y(s.y1)}" stroke="${c.stair}" stroke-width="1"/>`:`<line x1="${X(s.x0)}" y1="${Y(v)}" x2="${X(s.x1)}" y2="${Y(v)}" stroke="${c.stair}" stroke-width="1"/>`);}
+    o.push(`<text x="${X((s.x0+s.x1)/2)}" y="${Y(s.y1)-8}" text-anchor="middle" font-size="14" font-weight="700" fill="${c.stair}">階段(推定) ${s.w}×${s.d}m・約${s.floors}階分</text>`);
+  });
+  if(on.elev)elev.forEach(e=>{const h=e.size/2,r=[e.x-h,e.y-h,e.x+h,e.y+h];
+    o.push(rect(r,`fill="${c.elev}" fill-opacity=".15" stroke="${c.elev}" stroke-width="2.5"`));
+    o.push(`<line x1="${X(r[0])}" y1="${Y(r[1])}" x2="${X(r[2])}" y2="${Y(r[3])}" stroke="${c.elev}" stroke-width="1.5"/><line x1="${X(r[0])}" y1="${Y(r[3])}" x2="${X(r[2])}" y2="${Y(r[1])}" stroke="${c.elev}" stroke-width="1.5"/>`);
+    o.push(`<text x="${X(e.x)}" y="${Y(r[3])-8}" text-anchor="middle" font-size="14" font-weight="700" fill="${c.elev}">エレベーター(推定)</text>`);});
+  if(on.path&&pts.length){let d='',prev=null;pts.forEach(p=>{d+=(prev&&p[0]-prev[0]<1.5?'L':'M')+X(p[1]).toFixed(1)+' '+Y(p[2]).toFixed(1);prev=p;});
+    o.push(`<path d="${d}" fill="none" stroke="${c.path}" stroke-width="1.6" stroke-opacity=".75" stroke-linejoin="round"/>`);}
+  if(on.walls)walls.forEach(w=>{const a=[w.x-w.dx*w.w/2,w.y-w.dy*w.w/2],b=[w.x+w.dx*w.w/2,w.y+w.dy*w.w/2];const win=w.kind==='window';
+    o.push(`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" stroke="${win?c.win:c.ink}" stroke-width="${win?5:6}" stroke-linecap="butt"/>`);
+    o.push(`<text x="${X(w.x)+6}" y="${Y(w.y)-6}" font-size="12" fill="${win?c.win:c.sub}">${w.id}${win?' 窓':' 壁'} ${w.w}m</text>`);});
+  if(on.auto)autos.forEach(d=>{o.push(`<rect x="${X(d.x)-6}" y="${Y(d.y)-6}" width="12" height="12" fill="${c.auto}"/><text x="${X(d.x)+9}" y="${Y(d.y)+4}" font-size="12" fill="${c.auto}">${d.id} 自動 ${d.w}m</text>`);});
+  if(on.marks)marks.forEach(m=>{const x=X(m.x),y=Y(m.y);o.push(`<path d="M${x} ${y-7}L${x+7} ${y}L${x} ${y+7}L${x-7} ${y}Z" fill="${c.mark}"/><text x="${x+9}" y="${y-8}" font-size="12.5" font-weight="600" fill="${c.mark}">${m.label}</text>`);});
+  if(on.rooms)F.rooms.forEach(r=>{const cx=X((r.rect[0]+r.rect[2])/2),cy=Y((r.rect[1]+r.rect[3])/2);
+    o.push(`<text x="${cx}" y="${cy}" text-anchor="middle" font-size="15" font-weight="700" fill="${c.ink}">${r.name.split('-').pop()}</text><text x="${cx}" y="${cy+17}" text-anchor="middle" font-size="12.5" fill="${c.sub}" font-family="IBM Plex Mono,monospace">${r.area.toFixed(1)}m²</text>`);});
+  if(on.dims&&on.rooms)F.rooms.forEach(r=>{const w=(r.rect[2]-r.rect[0]).toFixed(1),h=(r.rect[3]-r.rect[1]).toFixed(1);
+    if(S(r.rect[2]-r.rect[0])>44)o.push(`<text x="${X((r.rect[0]+r.rect[2])/2)}" y="${Y(r.rect[3])+15}" text-anchor="middle" font-size="11.5" fill="${c.sub}" font-family="IBM Plex Mono,monospace">${w}m</text>`);
+    if(S(r.rect[3]-r.rect[1])>44)o.push(`<text transform="translate(${X(r.rect[0])+14} ${Y((r.rect[1]+r.rect[3])/2)}) rotate(-90)" text-anchor="middle" font-size="11.5" fill="${c.sub}" font-family="IBM Plex Mono,monospace">${h}m</text>`);});
+  // 縮尺と方角
+  o.push(`<line x1="${pad}" y1="${H-18}" x2="${pad+S(1)}" y2="${H-18}" stroke="${c.ink}" stroke-width="3"/><text x="${pad+S(1)+8}" y="${H-13}" font-size="12.5" fill="${c.ink}">1 m</text>`);
+  if(R.meta.align==='gravityAndHeading'){const a=-R.angle*Math.PI/180,cx=W-34,cy=34,dx=Math.sin(a)*16,dy=-Math.cos(a)*16;
+    o.push(`<line x1="${cx-dx}" y1="${cy-dy}" x2="${cx+dx}" y2="${cy+dy}" stroke="${c.ink}" stroke-width="2"/><circle cx="${cx+dx}" cy="${cy+dy}" r="3" fill="${c.ink}"/><text x="${cx+dx*1.7}" y="${cy+dy*1.7+4}" text-anchor="middle" font-size="12" font-weight="700" fill="${c.ink}">北</text>`);}
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o.join('');
+  $('vtitle').textContent=`平面図 ・ ${floor}`;
+  $('vnote').textContent=`格子1m ・ 建物の向きに${R.angle}°回転`;
+}
+
+function need3(){if(window.Plotly)return three();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js';$('vnote').textContent='3Dを読み込み中…';s.onload=()=>{if(mode==='3d')three()};s.onerror=()=>{$('vnote').textContent='3Dを読み込めませんでした'};document.head.append(s)}
+// --- 3D ---
+function three(){
+  const c=k=>css(k), T=[];
+  const PH=1.2; // 床からスマホまでの高さ
+  const lvH=n=>{const l=R.levels.find(q=>q.name===n);return l?l.h-PH:0;};
+  if(on.path){const byF={};R.pts.forEach(p=>{const k=p[4]||'移動中';(byF[k]=byF[k]||[]).push(p);});
+    Object.entries(byF).forEach(([k,ps])=>{const x=[],y=[],z=[];let prev=null;ps.forEach(p=>{if(prev&&p[0]-prev[0]>1.5){x.push(null);y.push(null);z.push(null);}x.push(p[1]);y.push(p[2]);z.push(p[3]);prev=p;});
+      T.push({type:'scatter3d',mode:'lines',x,y,z,name:'軌跡 '+k,line:{width:4,color:k==='移動中'?c('--sub'):c('--path')},hoverinfo:'skip'});});}
+  const boxLines=(x0,y0,x1,y1,z0,z1)=>{const X=[],Y=[],Z=[];const r=[[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]];
+    for(const z of [z0,z1]){r.forEach(p=>{X.push(p[0]);Y.push(p[1]);Z.push(z);});X.push(null);Y.push(null);Z.push(null);}
+    r.slice(0,4).forEach(p=>{X.push(p[0],p[0],null);Y.push(p[1],p[1],null);Z.push(z0,z1,null);});return{X,Y,Z};};
+  const boxMesh=(x0,y0,x1,y1,z0,z1,color,name)=>({type:'mesh3d',x:[x0,x1,x1,x0,x0,x1,x1,x0],y:[y0,y0,y1,y1,y0,y0,y1,y1],z:[z0,z0,z0,z0,z1,z1,z1,z1],
+    i:[7,0,0,0,4,4,6,6,4,0,3,2],j:[3,4,1,2,5,6,5,2,0,1,6,3],k:[0,7,2,3,6,7,1,1,5,5,7,6],color,opacity:.22,name,hoverinfo:'name',flatshading:true});
+  if(on.rooms||on.unk)Object.entries(R.floors).forEach(([fl,F])=>{const z=lvH(fl);const X=[],Y=[],Z=[];
+    F.rooms.forEach(r=>{const q=on.rooms?r.rect:r.leaf;[[q[0],q[1]],[q[2],q[1]],[q[2],q[3]],[q[0],q[3]],[q[0],q[1]]].forEach(p=>{X.push(p[0]);Y.push(p[1]);Z.push(z);});X.push(null);Y.push(null);Z.push(null);});
+    T.push({type:'scatter3d',mode:'lines',x:X,y:Y,z:Z,name:'部屋 '+fl,line:{width:5,color:c('--ink')},hoverinfo:'skip'});});
+  if(on.stairs)R.stairs.forEach(s=>{T.push(boxMesh(s.x0,s.y0,s.x1,s.y1,s.h0-PH-0.3,s.h1-PH+0.3,c('--stair'),'階段(推定)'));const b=boxLines(s.x0,s.y0,s.x1,s.y1,s.h0-PH-0.3,s.h1-PH+0.3);T.push({type:'scatter3d',mode:'lines',x:b.X,y:b.Y,z:b.Z,line:{color:c('--stair'),width:3},name:'階段(推定)',showlegend:false,hoverinfo:'skip'});});
+  if(on.elev)R.elevators.forEach(e=>{const h=e.size/2;T.push(boxMesh(e.x-h,e.y-h,e.x+h,e.y+h,e.h0-PH,e.h1-PH+2.5,c('--elev'),'エレベーター(推定)'));});
+  if(on.marks)T.push({type:'scatter3d',mode:'markers+text',x:R.marks.map(m=>m.x),y:R.marks.map(m=>m.y),z:R.marks.map(m=>m.h),text:R.marks.map(m=>m.label),textfont:{color:c('--mark'),size:11},marker:{size:4,color:c('--mark'),symbol:'diamond'},name:'扉マーク',hovertemplate:'%{text}<extra></extra>'});
+  if(on.auto&&R.doors.length)T.push({type:'scatter3d',mode:'markers+text',x:R.doors.map(d=>d.x),y:R.doors.map(d=>d.y),z:R.doors.map(d=>d.h),text:R.doors.map(d=>d.id),textfont:{color:c('--auto'),size:11},marker:{size:4,color:c('--auto'),symbol:'square'},name:'扉(自動検知)'});
+  if(on.walls&&R.walls.length){const X=[],Y=[],Z=[];R.walls.forEach(w=>{const a=[w.x-w.dx*w.w/2,w.y-w.dy*w.w/2],b=[w.x+w.dx*w.w/2,w.y+w.dy*w.w/2];const z0=w.h-w.hh/2,z1=w.h+w.hh/2;
+    X.push(a[0],b[0],b[0],a[0],a[0],null);Y.push(a[1],b[1],b[1],a[1],a[1],null);Z.push(z0,z0,z1,z1,z0,null);});
+    T.push({type:'scatter3d',mode:'lines',x:X,y:Y,z:Z,name:'壁・窓',line:{width:4,color:c('--win')},hoverinfo:'skip'});}
+  const ax={gridcolor:c('--line'),zerolinecolor:c('--line'),color:c('--sub'),backgroundcolor:'rgba(0,0,0,0)'};
+  Plotly.react('plot3d',T,{paper_bgcolor:c('--sheet'),font:{color:c('--ink'),family:'IBM Plex Sans JP, sans-serif'},margin:{l:0,r:0,t:0,b:0},
+    legend:{orientation:'h',y:0,bgcolor:'rgba(0,0,0,0)'},scene:{aspectmode:'data',xaxis:{...ax,title:'x (m)'},yaxis:{...ax,title:'y (m)'},zaxis:{...ax,title:'高さ (m)'}}},{responsive:true,displaylogo:false});
+  $('vtitle').textContent='3D ・ 全階';$('vnote').textContent='ドラッグで回転・スクロールで拡大';
+}
+
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+const i0=Math.min(DATA.length-1,Math.max(0,store.get('ds',0)|0));$('ds').value=i0;load(i0);
+})();
+</script>
+
+</body>
+</html>

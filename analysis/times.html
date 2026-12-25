@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>区間の時刻を読み取る</title>
+<style>
+body{font:15px/1.7 system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#1d2433;background:#fff}
+h1{font-size:22px}h2{font-size:16px;margin:22px 0 6px}video{width:100%;max-height:52vh;background:#111;border-radius:8px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #d9dee8;padding:4px 8px;text-align:left}td.n{font-variant-numeric:tabular-nums;text-align:right}
+button{font:inherit;padding:5px 12px;margin:2px;border:1px solid #9aa5b8;border-radius:6px;background:#f5f7fb;cursor:pointer}
+#now{font-size:20px;font-variant-numeric:tabular-nums}.note{color:#59647a;font-size:13px}#warn{color:#a83200}textarea{width:100%;height:52px;font:13px monospace}
+</style>
+<h1>区間の時刻を読み取る</h1>
+<p class="note">ファイルはこのパソコンの中だけで処理し、どこにも送りません。</p>
+<h2>1. 動画(正解の時刻)</h2>
+<input type="file" id="vf" accept="video/*,.mov"><video id="v" controls playsinline></video>
+<div><span id="now">0.00 秒</span> <button data-s="-1">−1秒</button><button data-s="-0.0333">−1コマ</button><button data-s="0.0333">+1コマ</button><button data-s="1">+1秒</button> <span class="note">← → で1コマ、Shiftを押しながらで1秒</span></div>
+<div id="bs"></div>
+<h2>2. アプリのCSV</h2><input type="file" id="cf" accept=".csv"><div id="warn"></div>
+<h2>3. 読み取った時刻(秒)</h2><table id="tb"></table>
+<h2>4. 記録表に貼る</h2>
+<p class="note">「記録」シートの、その回の行の「正解 出発」のセルを選んで貼り付けます。</p>
+<textarea id="out" readonly></textarea><button id="cp">コピー</button> <button id="clr">次の回へ(消す)</button>
+<script src="estimate.js"></script>
+<script>
+const B=['出発','階段の上','階段の下','出口の外','ゴール','足止め始','足止め終'];
+const $=i=>document.getElementById(i),v=$('v');let T=Array(7).fill(null),A=Array(7).fill(null),S=[null,null],bad=null;
+B.forEach((b,i)=>{const e=document.createElement('button');e.textContent=(i+1)+' '+b;e.onclick=()=>{T[i]=v.currentTime;draw()};$('bs').append(e)});
+const step=s=>{v.pause();v.currentTime=Math.max(0,v.currentTime+s)};
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>step(+b.dataset.s));
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey)return;const k=+e.key;if(k>=1&&k<=7){T[k-1]=v.currentTime;draw()}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step((e.key==='ArrowLeft'?-1:1)*(e.shiftKey?1:1/30))}},true);
+['timeupdate','seeked','loadedmetadata'].forEach(n=>v.addEventListener(n,()=>$('now').textContent=v.currentTime.toFixed(2)+' 秒'));
+$('vf').onchange=e=>{const f=e.target.files[0];if(f)v.src=URL.createObjectURL(f)};
+// 高さだけから階段の始まりと終わりを求める(出発階を離れた時刻と、最後の階に着いた時刻)
+function stairs(r){const p=r.pts.filter(q=>!q[5]);if(r.levels.length<2)return[null,null];
+ const lv=n=>r.levels.find(l=>l.name===n),a=lv('開始階'),fl=p.filter(q=>q[4]),z=fl.length&&lv(fl[fl.length-1][4]);
+ if(!a||!z||a===z)return[null,null];
+ const j=p.findIndex(q=>Math.abs(q[3]-z.h)<.25);if(j<0)return[null,null];
+ let i=j;while(i>0&&Math.abs(p[i][3]-a.h)>=.25)i--;return i?[p[i][0],p[j][0]]:[null,null]}
+function readCSV(t){A.fill(null);S=[null,null];bad=null;let n=0,b=0,m=[],d=[];
+ for(const l of t.split('\n')){const c=l.split(',');if(c[0]==='ar'){n++;if(c[12]!=='normal')b++}
+  if(c[0]==='mark'){const s=(c[16]||'').trim();(s[0]==='D'?d:m).push(+c[1])}}
+ const w=[];if(m.length===5)m.forEach((x,i)=>A[i]=x);else w.push('「マーク」が'+m.length+'回です(5回必要)。アプリの時刻は空欄にしました。');
+ if(d.length===2){A[5]=d[0];A[6]=d[1]}else if(d.length)w.push('「扉」が'+d.length+'回です(0回か2回)。足止めは空欄にしました。');
+ if(n)bad=b/n;try{S=stairs(MotionEstimate.estimate(t))}catch(e){w.push('階段の自動判定ができませんでした: '+e.message)}
+ if(S[0]==null)w.push('階段の自動判定は空欄です。');$('warn').textContent=w.join(' ')}
+$('cf').onchange=async e=>{const f=e.target.files[0];if(f){readCSV(await f.text());draw()}};
+const f2=x=>x==null?'':x.toFixed(2);
+function draw(){$('tb').innerHTML='<tr><th>地点<th>正解(動画)<th>アプリ(ボタン)</tr>'+B.map((b,i)=>`<tr><td>${b}<td class=n>${f2(T[i])}<td class=n>${f2(A[i])}</tr>`).join('')+
+ `<tr><td>階段の自動判定(始まり / 終わり)<td><td class=n>${f2(S[0])} / ${f2(S[1])}</tr><tr><td>追跡が不安定だった割合<td><td class=n>${bad==null?'':(bad*100).toFixed(1)+'%'}</tr>`;
+ $('out').value=[...T,...A,...S].map(f2).concat(bad==null?'':bad.toFixed(3)).join('\t')}
+$('cp').onclick=()=>{$('out').select();navigator.clipboard?.writeText($('out').value).catch(()=>document.execCommand('copy'))};
+$('clr').onclick=()=>{T.fill(null);A.fill(null);S=[null,null];bad=null;$('vf').value=$('cf').value='';v.removeAttribute('src');v.load();$('warn').textContent='';draw()};
+draw();
+</script></html>
