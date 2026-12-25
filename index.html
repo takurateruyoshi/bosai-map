@@ -221,6 +221,7 @@ a.ev{text-decoration:underline;text-decoration-color:var(--gray);text-underline-
   <div class="wrap"><svg id="flowSvg" viewBox="0 0 1000 560" class="dia" role="group" aria-label="災害の状況ごとの避難の選択肢"></svg></div>
   <div class="legend"><span><i style="background:#7db7f0;border-radius:9px"></i>始まり・避難先</span><span><i style="background:#1f4e8c;border-radius:9px"></i>在宅避難</span><span><i style="background:#ffd95a;transform:rotate(45deg) scale(.8)"></i>判断</span><span><i style="background:#93cf96"></i>行動</span><span><i style="background:linear-gradient(90deg,#2fa58c 40%,#f5c9c4 40%)"></i>備えている割合</span><span><b class="bd">1</b>アプリの機能</span></div></section>
   <section class="sec"><details><summary>更新履歴</summary><ul class="log">
+      <li><b>2026-12-25</b> お金の流れの図を追加した。どの組織がいくら出すか、公募か相談か、段階ごとに出るお金と足りないお金が分かる</li>
       <li><b>2026-12-25</b> 情報を減らした。冒頭の絵、備えの割合の棒、研究のまとめ、相談したいこと、売上、お金の比較、社会全体の効果、広げる段階を外し、「事業」のタブを、これから出すハッカソン・ビジコン・公募の流れに替えた</li>
       <li><b>2026-12-25</b> 数字のカードと文章の一覧をなくし、サイトの情報を「フロー図」と「人数が減っていく図」にまとめた。アプリの設計条件もフロー図の中に入れ、研究と事業もフロー図にした。詳しい内容と根拠は、図をタップすると出る</li>
       <li><b>2026-12-25</b> 判断の流れを公式の基準で作り直し、タップで基準・想定・アプリの設計(データ・応答時間・精度)が出るようにした。対象の人数は状況を足していけるようにし、重なりを世論調査の回答の関係から計算した。在宅避難の備え、取得した記録5件と分析画面を追加した</li>
@@ -245,7 +246,7 @@ a.ev{text-decoration:underline;text-decoration-color:var(--gray);text-underline-
     </ul></details></section>
 </section>
 <section class="tab" id="study"><section class="sec"><h2>研究の流れ</h2><p class="cap">図の中をタップすると、根拠と詳しい内容が出る。</p><div class="wrap"><svg id="stSvg" viewBox="0 0 1000 560" class="dia" role="group" aria-label="研究の流れ"></svg></div></section></section>
-<section class="tab" id="biz"><section class="sec"><h2>これから出す大会と公募</h2><p class="cap">図の中をタップすると、根拠と詳しい内容が出る。</p><div class="wrap"><svg id="bzSvg" viewBox="0 0 1000 560" class="dia" role="group" aria-label="大会と公募に応募する流れ"></svg></div></section></section>
+<section class="tab" id="biz"><section class="sec"><h2>これから出す大会と公募</h2><p class="cap">図の中をタップすると、根拠と詳しい内容が出る。</p><div class="wrap"><svg id="bzSvg" viewBox="0 0 1000 560" class="dia" role="group" aria-label="大会と公募に応募する流れ"></svg></div></section><section class="sec"><h2>お金の流れ</h2><p class="cap">左は出るお金か別の道、右は入るお金。【公募】は誰でも条件が合えば応募でき、【相談】は自分から連絡する。お金を出すと決まった所はまだない。</p><div class="wrap"><svg id="mnSvg" viewBox="0 0 1000 560" class="dia" role="group" aria-label="お金が入る先と出る先の流れ"></svg></div></section></section>
 <aside class="nodep" id="nodeP" aria-live="polite" hidden></aside>
 <div id="store" hidden><div id="D-research" class="det">
     <p class="lead">道路に出てからは研究が多く、<b>建物を出るまで</b>が手薄</p>
@@ -810,7 +811,51 @@ const MAPS={
   i:[1,7,'q','都内で起業する\n意思がある？'],
   i2:[2,7,'a','TOKYO STARTUP\nGATEWAY 未発表\n(前回7月14日締切)'],
   j:[1,8,'o','秋に最終審査\n(前回は9〜11月)']},
-  e:[['a','b'],['b0','b'],['b2','b'],['b','c'],['c','c2','はい'],['c','d','いいえ'],['c2','d','','t'],['d','d2','はい'],['d','f','いいえ'],['d2','f','','t'],['f','f2','はい'],['f','f0','いいえ'],['f2','g','','t'],['f0','g','','t'],['g','h'],['h','h2','はい'],['h','i','いいえ'],['h2','i','','t'],['i','i2','はい'],['i','j','いいえ'],['i2','j','','t']]}};
+  e:[['a','b'],['b0','b'],['b2','b'],['b','c'],['c','c2','はい'],['c','d','いいえ'],['c2','d','','t'],['d','d2','はい'],['d','f','いいえ'],['d2','f','','t'],['f','f2','はい'],['f','f0','いいえ'],['f2','g','','t'],['f0','g','','t'],['g','h'],['h','h2','はい'],['h','i','いいえ'],['h2','i','','t'],['i','i2','はい'],['i','j','いいえ'],['i2','j','','t']]},
+ mn:{n:{
+  a:[1,0,'s','今：自分のお金で\n実験1'],
+  a0:[0,0,'a','出るお金\n約1.6万円\n(2027年3月まで)'],
+  b:[1,1,'q','25歳以下の\n学生？'],
+  b2:[2,1,'a','【公募】クマ財団\n年120万円\n3月11日締切'],
+  c:[1,2,'a','開発の公募に出す\n(個人で応募できる)'],
+  c2:[2,2,'a','【公募】未踏(国)\n最大302万円か\n1,440万円'],
+  d:[1,3,'a','起業前の公募に\n出す'],
+  d2:[2,3,'a','【公募】NEDO\n最大300万円\n(前回の額)'],
+  e:[1,4,'q','どれか1つ\n採択された？'],
+  e0:[0,4,'a','人数と端末を\n減らし、自分の\nお金で続ける'],
+  f:[1,5,'a','参加者の実験と\n試作'],
+  f0:[0,5,'a','出るお金\n約50万円\n(2027年度)'],
+  g:[1,6,'q','消防か市が\n一緒に\n研究する？'],
+  g2:[2,6,'a','【公募】消防庁\n最大390万円\n(フェーズ1)'],
+  g0:[0,6,'a','【公募】大学から\n財団の助成\n100〜500万円'],
+  h:[1,7,'a','会社をつくり\n地域で実証'],
+  h0:[0,7,'a','出るお金\n約734万円\n(2028年度)'],
+  h2:[2,7,'a','【公募予定】\n防災庁の補助金\n金額は未発表'],
+  i:[1,8,'q','効果が\n確かめられた？'],
+  i0:[0,8,'a','会社を大きくせず\n研究に戻る'],
+  i2:[2,8,'a','【相談】企業の出資\n積水ハウス・\n東京海上など'],
+  j:[1,9,'a','最初の相手に売る'],
+  j2:[2,9,'a','【入札】市区町村\n1市 320万〜\n1,100万円'],
+  j0:[0,9,'a','【直接相談】\nマンションの\n管理組合・管理会社'],
+  k:[1,10,'o','入るお金と\n出るお金の差']},
+  e:[['a0','a'],['a','b'],['b','b2','はい'],['b','c','いいえ'],['b2','c','','t'],['c','c2'],['c','d'],['d','d2'],['d','e'],['e','e0','いいえ'],['e','f','はい'],['e0','f','','t'],['f0','f'],['f','g'],['g','g2','はい'],['g','g0','いいえ'],['g2','h','','t'],['g0','h','','t'],['h0','h'],['h2','h'],['h','i'],['i','i0','いいえ'],['i','i2','はい'],['i2','j','','t'],['j2','j'],['j0','j'],['j','k']]}};
+const NK='https://www.nikkei.com/article/',MIT='https://www.ipa.go.jp/jinzai/mitou/',OU='https://www.osaka-u.ac.jp/ja/researchinfo/info/';
+const MTD={
+ a0:['出るお金',[['同行者の時給 1,280円×10時間','12,800円'],['箱・テープ・張り紙','3,000円'],['合計','15,800円']],'スマホと同行者の動画は、手持ちの端末を使う。自分の作業時間は数えていない。',[['stat','公的統計','東京都の最低賃金 1,280円','https://jsite.mhlw.go.jp/tokyo-hellowork/list/kiba/minimum-wage-information_2026.html'],['asm','仮定','10時間・材料費']]],
+ b2:['公募',[['出す組織','公益財団法人クマ財団'],['金額','月10万円、年120万円。返さなくてよい'],['締切','2027年3月11日'],['条件','2027年4月1日に25歳以下で、大学・大学院などの学生。創作活動をしている人'],['人数','50名程度'],['紹介','いらない']],'前回は1,473名から50名(約3%)。創作活動の支援なので、作品として見せる工夫が要る。',[['pol','公式','応募要項 第11期','https://kuma-foundation.org/scholarship/guideline/'],['pol','公式','前回の採択結果','https://prtimes.jp/main/html/rd/p/000000083.000023769.html']]],
+ c2:['公募',[['出す組織','IPA(国の機関)'],['未踏IT','最大302.4万円。25歳未満、3月11日締切'],['未踏アドバンスト','最大1,440万円。年齢制限なし、3月24日締切'],['紹介','いらない']],'お金は活動の実績に応じて払われる。先にもらえるお金ではない。成果の権利は自分に残る。',[['pol','公式','未踏IT',MIT+'it/about.html'],['pol','公式','未踏アドバンスト',MIT+'advanced/about.html']]],
+ d2:['公募',[['出す組織','NEDO(国の機関)'],['制度','NEP 開拓コース'],['金額','月25万円、最大300万円(2026年度)'],['条件','起業前の個人かチーム。学生は優遇(2026年度)'],['2027年度','3月下旬に公募開始の予定(民間サイトの情報)'],['紹介','いらない']],'研究をもとにした技術が対象。2027年度の金額と条件はまだ出ていない。',[['pol','公式','2026年度の公募要領','https://www.nedo.go.jp/content/800038667.pdf'],['mkt','民間サイト','2027年度の予定','https://hojokin-kensaku.jp/subsidy/nedo-deeptech-nep-Se71a3af295']]],
+ e0:['採択されない時',[['記録用の端末','買わずに参加者のスマホか借り物を使う'],['参加者','30人を10人に減らす'],['謝礼と手伝いの人','約5.1万円'],['交通費・サーバー・登録','約8.5万円'],['予備 10%','約1.4万円'],['出るお金','約15万円']],'10人では効果を確かめられない。測り方の確認までにする。',[['asm','仮定','人数と金額']]],
+ f0:['出るお金',[['参加者の謝礼 30人×2時間×1,280円','76,800円'],['手伝いの人 60時間×1,280円','76,800円'],['記録用のiPhone 1台','200,000円'],['アプリ配布の登録 年99ドル','約15,000円'],['交通費 30人×1,000円','30,000円'],['サーバー 月5,000円','60,000円'],['予備 10%','45,860円'],['合計','504,460円']],'30人は予算を出すための仮の人数。必要な人数は先生に相談して決める。自分の人件費は入れていない。',[['stat','公的統計','最低賃金 1,280円','https://jsite.mhlw.go.jp/tokyo-hellowork/list/kiba/minimum-wage-information_2026.html'],['pol','公式','Apple 年99ドル','https://developer.apple.com/jp/programs/enroll/'],['asm','仮定','人数・時間・端末・サーバー']]],
+ g2:['公募',[['出す組織','総務省消防庁'],['金額','フェーズ1 最大390万円(1年)、フェーズ2 最大1,000万円、フェーズ3 最大1,500万円'],['今の締切','2027年1月15日 12時'],['条件','消防本部か、市や県の防災担当が1人以上加わる'],['紹介','応募は公募。ただし一緒に研究する消防か市は自分で見つける']],'今回の締切には協力先が間に合わない見込み。次の年度の公募を狙う。重点分野に合うかも確かめる。',[['pol','公式','消防庁の制度','https://www.fdma.go.jp/mission/develop/develop001.html'],['pol','大学の案内','令和9年度の金額と条件','https://research-miyacology.tmu.ac.jp/fundingdb/35425/']]],
+ g0:['公募(大学の研究者)',[['笹川科学研究助成','最大100万円(学部4年・修士)、150万円(博士以上)。35歳以下'],['JR西日本あんしん社会財団','年200万円まで。近畿の研究者'],['鹿島学術振興財団','最大500万円。防災・危機管理も対象'],['2027年度','3つとも10月に締切済み。次は2026年と同じなら秋'],['紹介','いらないが、大学への所属が要る。先生が代表になる場合もある']],'笹川は、大学院へ進む予定の学部4年生も応募できる。',[['pol','大学の案内','笹川',OU+'m6cn2f'],['pol','公式','JR西日本あんしん社会財団','https://www.jrw-relief-f.or.jp/aid/study/'],['pol','大学の案内','鹿島',OU+'viptny']]],
+ h0:['出るお金',[['人件費 2人×月20万円','480万円'],['合同会社の登記','6万円'],['法人住民税(赤字でもかかる分)','7万円'],['サーバー 月2万円','24万円'],['法律・安全性の確認','100万円'],['地域での実証','50万円'],['予備 10%','66.7万円'],['合計','733.7万円']],'消防庁の390万円が取れても、約344万円足りない。足りない分が埋まるまで会社はつくらない。',[['pol','国税庁','登記の税 6万円から','https://www.nta.go.jp/taxes/shiraberu/taxanswer/inshi/7191.htm'],['asm','仮定','登記の税のほかはすべて']]],
+ h2:['公募予定',[['出す組織','防災庁'],['制度','防災産業振興推進費(新設)'],['対象','52分野の技術や製品。開発から実装まで'],['1件の金額・条件','未発表'],['今の段階','2026年12月25日に閣議決定した予算案。国会で成立する前']],'民間の企業が対象なので、会社が要る見込み。52分野に「避難の時間を測る技術」が入るかは、まだ確かめていない。',[['mkt','報道','日本経済新聞 2026年12月25日',NK+'DGXZQOUD23A2N0T21C26A2000000/']]],
+ i2:['相談(公募ではない)',[['積水ハウス','50億円のファンド。防災のSpecteeに出資した。サイトに問い合わせ窓口があり、アイデアを募る催しもある'],['東京海上','スタートアップへの出資を続けている。出資ページに応募の窓口は見つからなかった'],['TIS・東芝デジタルソリューションズ・インパクト・キャピタル','2026年にSpecteeへ出資'],['紹介','必須と書いた所は見つからなかった。紹介があると話が早い見込み(仮定)']],'この企画への出資を約束した会社は、まだない。Specteeは累計38億円を集めた会社で、段階が大きく違う。出資は会社の株と引き換えになる。',[['pol','公式','積水ハウス イノコム','https://www.innocom.co.jp/'],['pol','公式','積水ハウスのファンド 50億円','https://digitalpr.jp/r/92536'],['mkt','報道','Specteeへの出資',NK+'DGXZQOUF3066W0Q6A130C2000000/'],['pol','公式','Spectee 2026年3月','https://spectee.co.jp/pr20260330/'],['pol','公式','Spectee 2026年6月','https://prtimes.jp/main/html/rd/p/000000334.000016808.html'],['pol','公式','東京海上','https://www.tokiomarinehd.com/cvc/']]],
+ j2:['入札(公募型プロポーザル)',[['浦安市 2026年','導入 最大1,100.1万円、その後 月4.95万円まで'],['長岡市 2023年度','導入 最大320万円'],['買われた物','個別避難計画をつくるシステム'],['紹介','いらないが、市が決めた参加の条件がある']],'金額は市が払う上限で、この企画の売上ではない。実績のない会社が1社で取るのは難しいので、すでに市と取引のある会社と組む形も考える。',[['pol','公式','浦安市 募集要項','https://www.city.urayasu.lg.jp/_res/projects/default_project/_page_/001/048/430/bosyuuyoukou0515.pdf'],['pol','公式','長岡市 実施要領','https://www.city.nagaoka.niigata.jp/sangyou/cate09/propo/file/r05propo20-02.pdf'],['own','自分の整理','難しさと組み方']]],
+ j0:['直接相談',[['払う人','管理組合(住む人の積立や管理費)'],['決め方','理事会や総会で決めるので時間がかかる'],['価格','1戸 年1,000円(仮定)。50戸で年5万円'],['紹介','知り合いの管理組合から始めるのが現実的(仮定)']],'防災アプリを公募しているマンション会社は、今回の検索では見つからなかった。1棟の金額が小さいので、最初は売上より実証の場として頼む。',[['asm','仮定','価格と進め方']]],
+ k:['収支',[['2026年度(3月まで)','出 1.6万円 / 入 0円 → 自分のお金'],['2027年度・採択なし','出 約15万円 / 入 0円 → 自分のお金'],['2027年度・クマ財団だけ','出 約50万円 / 入 120万円 → 約70万円残る'],['2028年度・消防庁だけ','出 約734万円 / 入 390万円 → 約344万円足りない'],['2029年度・1市に売る','出 約655万円 / 入 320万円 → 約335万円足りない'],['2029年度・3市に売る','出 約655万円 / 入 960万円 → 約306万円残る']],'2029年度の出るお金は、人件費480万円、サーバー48万円、営業60万円、法人住民税7万円に予備10%を足した額。1市の売上は長岡市の上限320万円と同じと置いた。導入のお金は最初の年だけなので、毎年新しい市が要る。もらうお金にかかる税金は入れていない。',[['calc','推計','自分の計算'],['asm','仮定','売れる市の数と価格。どれも決まったお金ではない']]]};
+const mtHTML=c=>`${c[1].map(([a,b])=>`<div class="kv"><span>${a}</span><b>${b}</b></div>`).join('')}<h4>気をつけること</h4><p>${c[2]}</p><div class="evs">${c[3].map(([k,l,t,u])=>u?`<a class="ev ${k}" href="${esc(u)}" target="_blank" rel="noopener"><b>${l}</b>${t}</a>`:`<span class="ev ${k}"><b>${l}</b>${t}</span>`).join('')}</div><p class="cap">2026年12月25日に確認。応募の前に公式ページで確かめる。</p>`;
 const CTD={
  c2:['ビジコン',[['募集','1次 1月4日〜22日、2次 2月8日〜26日'],['最終発表','3月20日(会場かオンライン)'],['条件','4年制大学か大学院の在学生'],['賞','賞金なし。90分の相談か講演']],'日本語で事業案を発表する練習になる',['主催者の募集ページ','https://ko-cg.com/social/university-student-support/business-model-competition/summary-2027/']],
  d2:['ビジコン',[['締切','1月31日'],['決勝','3月13日 東京'],['条件','18歳以上の学生部門、18歳未満、一般の3部門'],['賞','学生部門 1,000米ドル(約15万円)'],['言葉','提出物も発表も英語']],'試作品の構想が評価される。アプリと記録を見せられる',['ABS Business Open 2027','https://anniversary-aoba-bbt.com/abs-open/ja/index.html']],
@@ -820,7 +865,7 @@ const CTD={
  h2:['ハッカソン',[['2027年','未発表'],['前回の締切','2026年7月3日'],['前回の最終選考','2026年10月17日(ぼうさいこくたい)'],['前回の条件','自治体、学術機関、民間事業者など'],['前回の賞','防災担当大臣賞']],'防災アプリの提案が対象。国の災害情報の使い方が課題だった',['防災庁 SOBO-WEBハッカソン2026','https://www.bousai.go.jp/kyoiku/hackathon/hackathon_r8.html']],
  i2:['ビジコン',[['2027年','未発表'],['前回の締切','2026年7月14日'],['前回の決勝','2026年11月29日'],['前回の条件','15歳以上40歳未満。都内で起業する意思'],['前回の賞','最優秀賞 300万円']],'最初の応募は400字のアイデアだけだった',['東京都の発表','https://www.metro.tokyo.lg.jp/information/press/2026/05/2026051902']]};
 const ctHTML=c=>`${c[1].map(([a,b])=>`<div class="kv"><span>${a}</span><b>${b}</b></div>`).join('')}<h4>この企画との相性</h4><p>${c[2]}</p><div class="evs"><a class="ev pol" href="${c[3][1]}" target="_blank" rel="noopener"><b>公式</b>${c[3][0]}</a><span class="ev own"><b>自分の整理</b>相性</span></div><p class="cap">2026年12月25日に確認。応募の前に公式ページで確かめる。</p>`;
-const HASH={focus1:['why','fl','e','ts'],target:['why'],flow:['why'],research:['study','st','b'],experiment:['study','st','d'],analysis:['study','st','d2'],status:['study'],data:['biz','bz','b0'],'plan-tab':['biz','bz','b2'],money:['biz'],spread:['biz']};
+const HASH={focus1:['why','fl','e','ts'],target:['why'],flow:['why'],research:['study','st','b'],experiment:['study','st','d'],analysis:['study','st','d2'],status:['study'],data:['biz','bz','b0'],'plan-tab':['biz','bz','b2'],money:['biz','mn','k'],spread:['biz']};
 let fk='eq',fApp=true,PS=null,held=null;
 try{fApp=localStorage.getItem('tuApp2')!=='0'}catch(e){}
 const srcL=k=>`<a class="ev pol" href="${esc(URLS[k][1])}" target="_blank" rel="noopener"><b>出典</b>${esc(URLS[k][0])}</a>`;
@@ -838,7 +883,7 @@ function pick(own,k){if(PS&&PS.own===own&&PS.k===k)return closeP();PS={own,k};pa
 function showP(){if(!PS)return;const {own,k}=PS;
  if(own==='sk')return showCol(k);
  const F=own==='fl'?FL[fk]:MAPS[own],[c,,ty,tx,ap,pr,cr,sr,as,d]=F.n[k],app=ap||[],go=own==='fl'?goOf(tx)||(ty==='h'&&fk!=='hm'?'hm':''):'';
- fillP(own==='st'&&ty==='o'?'次へ':own==='bz'&&CTD[k]?CTD[k][0]:KIND[ty],ty,tx.replace(/\n/g,ty==='q'?'':' '),own!=='fl'?(own==='st'&&k==='h'?'<button type="button" class="btn" id="npB">大会の図を開く</button>':own==='bz'&&CTD[k]?ctHTML(CTD[k]):''):
+ fillP(own==='st'&&ty==='o'?'次へ':own==='mn'&&MTD[k]?MTD[k][0]:own==='bz'&&CTD[k]?CTD[k][0]:KIND[ty],ty,tx.replace(/\n/g,ty==='q'?'':' '),own!=='fl'?(own==='st'&&k==='h'?'<button type="button" class="btn" id="npB">大会の図を開く</button>':own==='mn'&&MTD[k]?mtHTML(MTD[k]):own==='bz'&&CTD[k]?ctHTML(CTD[k]):''):
  `${cr?`<h4>${ty==='q'?'判断の基準':'公式の内容'}</h4><p>${esc(cr)}</p><div class="evs">${sr.map(srcL).join('')}</div>`:ty==='q'||ty==='a'?'<p class="cap">公式の基準ではなく、自分の整理</p>':''}${as?`<h4>必要な想定</h4><p>${esc(as)}</p>`:''}${pr?prepHTML(pr):''}${app.length?`<h4>アプリの設計</h4>${fApp?'<p class="cap">応答時間と精度は目標(多くは仮定)。記録の回数とGPSの誤差は実測</p>'+app.map(specHTML).join(''):'<button type="button" class="btn" id="npA">アプリの設計を表示</button>'}`:'<p class="cap">ここではアプリを使わない</p>'}${go?`<button type="button" class="btn" id="npG" style="margin-top:12px">${esc(FL[go].l)}の図を開く</button>`:''}`,d,c>=2&&own==='fl');
  if($('npA'))$('npA').onclick=()=>setApp(true);
  if($('npB'))$('npB').onclick=()=>{closeP();location.hash='biz'};
@@ -863,7 +908,7 @@ function graph(sv,F,own,app){
  const ST={s:['#7db7f0','#111827'],o:['#7db7f0','#111827'],h:['#1f4e8c','#fff'],a:['#93cf96','#111827'],q:['#ffd95a','#111827']};
  for(const k in F.n){const[,,ty,tx,bd,pr]=F.n[k],P=pos[k],[f,tc]=ST[ty],x=P.cx-P.w/2,y=P.cy-P.h/2,sel=PS&&PS.own===own&&PS.k===k,go=own==='fl'&&goOf(tx);
   const at=`fill="${f}" stroke="${sel?'#c2410c':go?'#1f4e8c':'none'}" stroke-width="${sel?4:2.5}"`;
-  const can=own==='fl'||F.n[k][9]||own==='st'&&k==='h'||own==='bz'&&CTD[k];g+=(can?`<g class="nd" data-k="${k}" tabindex="0" role="button" aria-label="${esc(tx.replace(/\n/g,''))}の詳しい内容">`:'<g>')+(ty==='q'?`<path d="M${P.cx} ${y}L${P.cx+P.w/2} ${P.cy}L${P.cx} ${y+P.h}L${x} ${P.cy}Z" ${at} stroke-linejoin="round"/>`:`<rect x="${x}" y="${y}" width="${P.w}" height="${P.h}" rx="${ty==='a'?3:36}" ${at}/>`);
+  const can=own==='fl'||F.n[k][9]||own==='st'&&k==='h'||own==='bz'&&CTD[k]||own==='mn'&&MTD[k];g+=(can?`<g class="nd" data-k="${k}" tabindex="0" role="button" aria-label="${esc(tx.replace(/\n/g,''))}の詳しい内容">`:'<g>')+(ty==='q'?`<path d="M${P.cx} ${y}L${P.cx+P.w/2} ${P.cy}L${P.cx} ${y+P.h}L${x} ${P.cy}Z" ${at} stroke-linejoin="round"/>`:`<rect x="${x}" y="${y}" width="${P.w}" height="${P.h}" rx="${ty==='a'?3:36}" ${at}/>`);
   const L=tx.split('\n');L.forEach((ln,i)=>g+=`<text x="${P.cx}" y="${P.cy+(i-(L.length-1)/2)*17+5}" text-anchor="middle" font-size="13" font-weight="700" fill="${tc}">${esc(ln)}</text>`);
   g+='</g>';
   if(app&&bd)bd.forEach((n,i)=>{const cx=ty==='q'?P.cx+42+i*25:P.cx+P.w/2-14-i*25,cy=ty==='q'?y+12:y;
@@ -874,7 +919,7 @@ function graph(sv,F,own,app){
  sv.querySelectorAll('.nd').forEach(e=>{const go=()=>pick(own,e.dataset.k);e.onclick=go;e.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();go()}}});
 }
 function paint(){
- graph($('flowSvg'),FL[fk],'fl',fApp);graph($('stSvg'),MAPS.st,'st');graph($('bzSvg'),MAPS.bz,'bz');
+ graph($('flowSvg'),FL[fk],'fl',fApp);graph($('stSvg'),MAPS.st,'st');graph($('bzSvg'),MAPS.bz,'bz');graph($('mnSvg'),MAPS.mn,'mn');
  $('flowSel').innerHTML=Object.keys(FL).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===fk}">${FL[k].l}</button>`).join('');
  $('flowSel').querySelectorAll('button').forEach(b=>b.onclick=()=>{fk=b.dataset.k;if(PS)closeP();else paint()});
  $('appT').setAttribute('aria-pressed',fApp);$('appT').textContent=fApp?'アプリの設計を隠す':'アプリの設計を表示';$('appT').onclick=()=>setApp(!fApp);
@@ -896,7 +941,7 @@ let lastPpl=0;
 const TABS=[...document.querySelectorAll('.toc [data-t]')];
 function showTab(id){TABS.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('on',e.id===id))}
 const goHash=()=>{const h=location.hash.slice(1),q=HASH[h];if(PS)closeP();if(q&&q[3])fk=q[3];showTab(q?q[0]:['why','study','biz'].includes(h)?h:'why');paint();
- if(q&&q[1]){pick(q[1],q[2]);const e=$({fl:'flowSvg',st:'stSvg',bz:'bzSvg'}[q[1]]).querySelector(`.nd[data-k=${q[2]}]`);if(e)window.scrollTo({top:e.getBoundingClientRect().top+scrollY-(innerWidth>640?90:40),behavior:'instant'})}
+ if(q&&q[1]){pick(q[1],q[2]);const e=$({fl:'flowSvg',st:'stSvg',bz:'bzSvg',mn:'mnSvg'}[q[1]]).querySelector(`.nd[data-k=${q[2]}]`);if(e)window.scrollTo({top:e.getBoundingClientRect().top+scrollY-(innerWidth>640?90:40),behavior:'instant'})}
  else if(q&&$(h))$(h).scrollIntoView({behavior:'instant',block:'start'});else window.scrollTo({top:0,behavior:'instant'})};
 TABS.forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.t);goHash()});
 renderSliders();update();goHash();addEventListener('hashchange',goHash);
