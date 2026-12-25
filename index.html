@@ -167,17 +167,12 @@ a.ev{text-decoration:underline;text-decoration-color:var(--gray);text-underline-
 .kpis.rev{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)}@media(max-width:720px){.kpis.rev{grid-template-columns:minmax(0,1fr)}#rChart{min-width:520px}}
 .rt.who td{vertical-align:top}.tile a{color:var(--tealD)}
 @media(max-width:640px){.road{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 8px}.road:before{display:none}}
-.facts{display:grid;gap:16px;margin-top:8px}.fgt{font-size:13px;font-weight:800;color:var(--gc);border-bottom:2px solid var(--gc);padding-bottom:4px;margin-bottom:10px}.fg{--gc:#1b6e5c}.fg.g2{--gc:#9a5b00}.fg.g3{--gc:#4b5563}
-.fgr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
-.fact{border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;grid-template-columns:46px 1fr;column-gap:14px;align-content:start;text-decoration:none;color:var(--ink)}.fact:hover{border-color:var(--gc)}.fact svg{grid-row:1/5;color:var(--gc)}.fact>:not(svg){grid-column:2}
-.fl{font-size:13px;font-weight:700}.fv{font-size:32px;line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums}.fv small{font-size:.5em;margin:0 4px;color:#4b5563}.fs{font-size:12.5px;color:#4b5563}.fact .ev{justify-self:start;margin-top:8px}
 .cbar{display:flex;gap:14px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:14px}.cbar .lab{font-size:13px;font-weight:800;color:var(--tealD);margin-bottom:8px}.cch{display:flex;flex-wrap:wrap;gap:8px}
 .cchip{display:inline-flex;align-items:center;background:var(--tealS);color:#14594a;border-radius:999px;font-size:13px;font-weight:700;padding:2px 2px 2px 12px}.cchip.tm{background:#e3e9f7;color:#27406f}.cchip button{font:inherit;font-size:17px;width:32px;height:32px;border:0;background:none;color:inherit;cursor:pointer;border-radius:50%}.cchip button:hover{background:#fff}
 .cadd{font:inherit;font-size:14px;font-weight:800;background:var(--tealD);color:#fff;border:0;border-radius:14px;padding:10px 16px;min-height:48px;cursor:pointer;display:flex;align-items:center;gap:8px;flex:none}.cadd b{font-size:22px;line-height:1}
 @media(max-width:560px){.cbar{align-items:flex-start}.cadd{flex-direction:column;gap:0;font-size:12px;padding:8px 10px}}
 .cmenu{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px;box-shadow:0 8px 24px rgba(16,40,32,.1)}.cmenu[hidden]{display:none}.cmenu h4{margin:0 0 6px;font-size:13px}
 .mi{font:inherit;font-size:13.5px;display:flex;gap:8px;align-items:center;width:100%;min-height:40px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;color:var(--ink);padding:6px 2px}.mi span{flex:1}.mi b{color:var(--tealD);font-size:17px}.mi em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;color:#4b5563}.mi:hover{background:var(--soft)}.mi:disabled{opacity:.55;cursor:default}
-.cprob{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:12px}.cprob div{display:flex;gap:8px;align-items:baseline;font-size:13px}.cprob b{font-size:18px;color:var(--tealD);font-variant-numeric:tabular-nums}.cprob b.sub{font-size:15px;color:#4b5563}
 .fbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:8px 0}a.btn{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none}.apb[aria-pressed=true]{background:#9a3412;border-color:#9a3412;color:#fff}
 .nd{cursor:pointer}.nd:focus{outline:none}.nd:focus-visible rect,.nd:focus-visible path{stroke:#111827;stroke-width:4}.bdg{pointer-events:none}
 .nodep{position:fixed;right:max(16px,calc(50vw - 610px));bottom:16px;width:min(380px,calc(100vw - 32px));max-height:min(72vh,620px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(16,40,32,.24);padding:14px 16px;z-index:20;font-size:14px}.nodep[hidden]{display:none}.nodep h4{margin:12px 0 2px;font-size:13px;color:var(--tealD)}.nodep p{margin:0}
@@ -189,6 +184,9 @@ a.ev{text-decoration:underline;text-decoration-color:var(--gray);text-underline-
 .hmr{display:flex;flex-wrap:wrap;gap:10px 28px;margin:12px 0}.hmr label{font-size:14px;flex:1 1 220px}.hmr input{width:100%;height:28px;accent-color:var(--tealD)}
 .dt{width:100%;min-width:640px;border-collapse:collapse;font-size:14px}.dt th,.dt td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}.dt th{font-size:12.5px;color:#4b5563}.dt a{color:var(--tealD);font-weight:700}
 .anf{width:100%;height:860px;border:1px solid var(--line);border-radius:16px;margin-top:14px;background:#fff}
+.nodep.wide{left:50%;right:auto;transform:translateX(-50%);width:min(940px,calc(100vw - 32px));max-height:70vh}.nodep.wide .h3{color:var(--ink)}.cl{cursor:pointer}.cl:hover{fill:rgba(47,165,140,.07)}.cl:focus{outline:none}.cl:focus-visible{stroke:#111827;stroke-width:3}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.kv b{text-align:right;font-variant-numeric:tabular-nums}.nodep .po{margin-top:6px}
+@media(max-width:640px){.nodep.wide{left:0;right:0;transform:none;width:auto;max-height:70vh}}
 </style>
 </head>
 <body>
@@ -207,9 +205,7 @@ a.ev{text-decoration:underline;text-decoration-color:var(--gray);text-underline-
 <nav class="toc" role="tablist" aria-label="ページ"><button type="button" role="tab" data-t="why">なぜ必要か</button><button type="button" role="tab" data-t="study">研究</button><button type="button" role="tab" data-t="biz">事業</button></nav>
 
 <section class="tab" id="why">
-<div class="part" id="focus">
-  <section class="sec">
-    <p class="lead">家の中から避難場所まで、<b>何分で・どこを通って</b>逃げるかを1軒ごとに測る</p>
+  <section class="sec"><p class="lead">家の中から避難場所まで、<b>何分で・どこを通って</b>逃げるかを1軒ごとに測る</p>
     <div class="wrap"><svg viewBox="0 0 1000 210" class="dia" role="img" aria-label="家の中から出口、避難場所までを測る流れ">
  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#17785f"/></marker></defs>
  <g fill="none" stroke="#14594a" stroke-width="3" stroke-linejoin="round"><path d="M40 170V80L150 20l110 60v90z"/><path d="M40 125h220"/><path d="M190 170v-35M190 125l-30 0v-45"/></g>
@@ -223,31 +219,8 @@ a.ev{text-decoration:underline;text-decoration-color:var(--gray);text-underline-
   <text x="150" y="200">家の中(階・部屋・階段)</text><text x="244" y="112">出口</text>
   <text x="400" y="200">出口まで ◯分</text><text x="560" y="62" fill="#c62828">詰まる所</text>
   <text x="720" y="200">避難場所まで ◯分</text><text x="935" y="200">一時避難場所</text></g>
-</svg></div>
-    <h3 class="h3">この企画の数字</h3>
-    <div class="facts"><div class="fg g1"><div class="fgt">なぜ必要か</div><div class="fgr"><a class="fact" href="#focus1"><svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true"><path d="M29 5a4 4 0 1 0 .1 0M12 20l9-6 9 4 3 8 8 2M26 18l-6 12 9 5 2 9M20 30l-4 7-9 2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fl">津波の死者(南海トラフ)</span><b class="fv">21.5<small>→</small>9.4<small>万人</small></b><span class="fs">すぐ避難する人が20%→70%の場合</span><span class="ev est"><b>国・県の試算</b></span></a><a class="fact" href="#target"><svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true"><path d="M6 12l12-4 12 4 12-4v28l-12 4-12-4-12 4zM18 8v28M30 12v28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fl">避難場所・経路を決めている人</span><b class="fv">37.0<small>%</small></b><span class="fs">地震への備え。63%は決めていない</span><span class="ev stat"><b>公的統計</b></span></a><a class="fact" href="#flow"><svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true"><path d="M16 4h16v9H16zM24 13v6M24 19l10 8-10 8-10-8zM24 35v8M34 27h9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fl">災害ごとの判断の流れ</span><b class="fv">5<small>種類</small></b><span class="fs">地震・津波・大雨・噴火・停電</span><span class="ev own"><b>自分の調査・計画</b></span></a></div></div><div class="fg g2"><div class="fgt">研究</div><div class="fgr"><a class="fact" href="#research"><svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true"><path d="M11 5h18l8 8v30H11zM29 5v8h8M17 21h14M17 28h14M17 35h9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fl">先行研究を調べた論文データベース</span><b class="fv">6<small>つ</small></b><span class="fs">家の中の時間を測った研究は少ない</span><span class="ev own"><b>自分の調査・計画</b></span></a><a class="fact" href="#experiment"><svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true"><path d="M14 4h20v40H14zM21 38h6M20 24l4-6 4 6v6h-8z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fl">スマホの精度を確かめる歩行</span><b class="fv">60<small>回</small></b><span class="fs">計画。まだ始めていない</span><span class="ev own"><b>自分の調査・計画</b></span></a></div></div><div class="fg g3"><div class="fgt">事業</div><div class="fgr"><a class="fact" href="#data"><svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true"><path d="M17 6a4 4 0 1 0 .1 0M35 10a3 3 0 1 0 .1 0M17 17v14l-4 12M17 31l5 12M17 21l9 5 9-4M35 19v13l-3 11M35 32l4 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fl">個別避難計画を作成済みの人</span><b class="fv">15.1<small>%</small></b><span class="fs">手助けが要る人のうち</span><span class="ev stat"><b>公的統計</b></span></a><a class="fact" href="#money"><svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true"><path d="M24 5a19 19 0 1 0 .1 0M16 14l8 11 8-11M24 25v12M17 27h14M17 32h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fl">5年目の売上の見込み</span><b class="fv">3.7<small>億円/年</small></b><span class="fs">導入率などの仮定を含む</span><span class="ev calc"><b>推計</b></span></a></div></div></div>
-    <p class="cap">どの数字にも、根拠の種類を付けた。「仮定」は裏付けがまだない数字で、研究と実証で確かめて置き換える。</p>
-  </section>
-  <section class="sec" id="focus1">
-    <h2>早く逃げれば、助かる人が増える</h2>
-    <div class="stats3 two">
-      <div class="st"><div class="lab">全国：南海トラフの津波の死者</div><div class="hb"><span>20%が避難</span><i style="width:100%;background:#c62828"></i><b>21.5万人</b></div><div class="hb"><span>70%が避難</span><i style="width:43.7%;background:var(--teal)"></i><b>9.4万人</b></div>
-        <div class="evs"><a class="ev est" href="https://scienceportal.jst.go.jp/stories/20250401_e01/" target="_blank" rel="noopener"><b>国・県の試算</b>国の被害想定 2025年</a></div></div>
-      <div class="st"><div class="lab">宮崎県：南海トラフの死者</div><div class="hb"><span>20%が避難</span><i style="width:100%;background:#c62828"></i><b>約2.1万人</b></div><div class="hb"><span>70%が避難</span><i style="width:25.7%;background:var(--teal)"></i><b>約5,400人</b></div>
-        <div class="evs"><a class="ev est" href="https://www.pref.miyazaki.lg.jp/documents/106883/106883_20260330104518-1.pdf" target="_blank" rel="noopener"><b>国・県の試算</b>宮崎県の被害想定 2026年</a></div></div>
-    </div>
-    <p class="cap">「すぐ避難する人」が20%の場合と70%の場合。20%や70%は計算のために置かれた値で、実際に測った割合ではない。</p>
-  </section>
-</div>
-<div class="part" id="target">
-  <section class="sec">
-    <h2>多くの家が逃げ方を決めていない</h2>
-    <div class="stats3 two">
-      <div class="st"><div class="lab">避難場所・経路を決めていない(地震)</div><div class="dn"><svg viewBox="0 0 140 140" width="120" height="120" aria-hidden="true"><circle cx="70" cy="70" r="54" fill="none" stroke="#e9f5f1" stroke-width="18"/><circle cx="70" cy="70" r="54" fill="none" stroke="#c62828" stroke-width="18" stroke-dasharray="213.8 339.3" transform="rotate(-90 70 70)"/><text x="70" y="78" text-anchor="middle" font-size="26" font-weight="800" fill="#111827">63%</text></svg></div><div class="evs"><a class="ev stat" href="https://survey.gov-online.go.jp/public_safety/202510/r07/r07-bousai/index.html" target="_blank" rel="noopener"><b>公的統計</b>内閣府 世論調査 R7(決めている 37.0%)</a></div></div>
-      <div class="st"><div class="lab">手助けが要る人の個別避難計画</div><div class="big">15.1<span class="u">%</span></div><div class="pg"><i style="width:15.1%"></i></div><div class="cap">作成済み 101万人 / 対象 670万人</div><div class="evs"><a class="ev stat" href="https://www.bousai.go.jp/taisaku/hisaisyagyousei/pdf/r8chosa1.pdf" target="_blank" rel="noopener"><b>公的統計</b>内閣府・消防庁 R8</a></div></div>
-    </div>
-    <h3 class="h3">対象になる人は、どこにどれだけいるか</h3>
-    <div class="evs"><span class="ev calc"><b>推計</b>世帯数(国の統計)× 決めていない割合(世論調査)× スマホ利用率</span></div>
+</svg></div></section>
+  <section class="sec" id="target"><h2>対象になる人は、どこにどれだけいるか</h2>
   <section class="filters" aria-label="条件">
     <div class="f"><div class="lab">ユーザーの幅(端末)</div><div class="opt" id="fDev" role="group" aria-label="端末"></div></div>
     <div class="f"><div class="lab">エリア</div><select id="fArea" aria-label="エリア"></select></div>
@@ -255,53 +228,15 @@ a.ev{text-decoration:underline;text-decoration-color:var(--gray);text-underline-
   </section>
   <section class="cbar" aria-label="想定する状況"><div class="cbl"><div class="lab">想定する状況</div><div class="cch" id="fCond"></div></div><button type="button" class="cadd" id="cAdd" aria-expanded="false" aria-controls="cMenu"><b>＋</b>状況を追加</button></section>
   <div class="cmenu" id="cMenu" hidden></div>
-  <div class="cprob" id="cProb" aria-live="polite"></div>
-
-  <section class="kpis" aria-live="polite">
-    <div class="kpi"><div class="lab">対象の世帯</div><div class="val" id="kH"></div><div class="note" id="kHs"></div></div>
-    <div class="kpi"><div class="lab">対象の人(世帯の人数)</div><div class="val" id="kP"></div><div class="note" id="kPs"></div></div>
-    <div class="kpi"><div class="lab">エリアの全世帯に対する割合</div><div class="val" id="kR"></div><div class="note" id="kRs"></div></div>
-  </section>
-
-  <div class="wrap"><svg id="sankey" viewBox="0 0 1000 440" role="img" aria-label="全世帯から対象ユーザーまでの絞り込み"></svg></div>
-    <details>
-    <summary>推計の仮定(調整できます)</summary>
-    <div id="sliders"></div>
-  </details>
-    <details>
-    <summary>推計の方法と出典</summary>
-    <div class="src" id="method"></div>
-  </details>
-  </section>
-</div>
-<div class="part" id="flow">
-  <section class="sec">
-    <h2>決めるには「自分の家の値」が要る</h2>
-    <div class="evs"><a class="ev pol" href="https://www.bousai.go.jp/oukyu/hinanjouhou/r3_hinanjouhou_guideline/pdf/hinan_guideline_r8_1.pdf" target="_blank" rel="noopener"><b>制度</b>避難行動判定フロー・警戒レベル(内閣府)</a><span class="ev own"><b>自分の調査・計画</b>左の資料をもとに簡略化・追加。専門家の確認はまだ</span></div>
-    <div class="fbar"><div class="opt" id="flowSel"></div><button type="button" class="btn apb" id="appT" aria-pressed="false">アプリの設計を表示</button></div>
-    <p class="cap">図の中をタップすると、公式の基準・必要な想定・備え・アプリの設計が出る。</p>
-    <div class="wrap"><svg id="flowSvg" viewBox="0 0 1000 560" class="dia" role="group" aria-label="災害の状況ごとの避難の選択肢"></svg></div>
-    <aside class="nodep" id="nodeP" aria-live="polite" hidden></aside>
-    <div class="legend"><span><i style="background:#7db7f0;border-radius:9px"></i>始まり・避難先</span><span><i style="background:#1f4e8c;border-radius:9px"></i>在宅避難</span><span><i style="background:#ffd95a;transform:rotate(45deg) scale(.8)"></i>判断</span><span><i style="background:#93cf96"></i>行動</span><span><i style="background:linear-gradient(90deg,#2fa58c 40%,#f5c9c4 40%)"></i>備えている割合</span><span><b class="bd">1</b>アプリの機能(設計を表示した時)</span></div>
-    <details class="crit"><summary>この図の判断基準と出典の一覧</summary><ul id="critL"></ul></details>
-    <h3 class="h3">在宅避難は、状況で必要な備えが変わる</h3>
-    <div class="opt" id="hmS" role="group" aria-label="在宅避難の状況"></div>
-    <div class="hmr"><label>人数 <b id="hmPv"></b><input type="range" id="hmP" min="1" max="8" value="3"></label><label>日数 <b id="hmDv"></b><input type="range" id="hmD" min="1" max="14" value="3"></label></div>
-    <div class="pcs" id="hmN"></div>
-    <h3 class="h3">必要な備えは、どのくらいの速さで変わるか</h3>
-    <div class="pcs"><div class="pc"><div class="pt">数年ごと：品目と制度</div><div class="cap">基本の品目はあまり変わらない。制度は変わる(2021年の法改正で避難情報の出し方が変わった)</div></div><div class="pc"><div class="pt">季節・家族ごと：量と種類</div><div class="cap">人数、赤ちゃんや介護、薬、暑さ・寒さ、期限。本人の入力で見直す</div></div><div class="pc"><div class="pt">災害中：優先する順番</div><div class="cap">停電・断水・浸水・降灰の情報で、先に使う物や移る判断がすぐ変わる</div></div></div>
-    <div class="evs"><a class="ev pol" href="https://www.bousai.go.jp/oukyu/hinanjouhou/r3_hinanjouhou_guideline/pdf/hinan_guideline_r8_1.pdf" target="_blank" rel="noopener"><b>制度</b>2021年の法改正(内閣府)</a><span class="ev own"><b>自分の整理</b>3つの速さの分け方</span></div>
-    <h3 class="h3">備えていた場合・いなかった場合</h3>
-    <p class="cap">割合の根拠は各カードの下。</p>
-    <div class="pcs" id="prepCards"></div>
-    <h3 class="h3">アプリの設計条件(データ・応答時間・精度)</h3>
-    <p class="cap">応答時間と精度は目標で、多くは自分で置いた仮定。記録の頻度とGPSの誤差は、試しに取った記録の実測。番号を押すと、図の中の使う所が目立つ。</p>
-    <div class="evs"><span class="ev asm"><b>仮定</b>応答時間・精度の目標</span><span class="ev own"><b>自分の調査・計画</b>記録5件の実測</span></div>
-    <div class="vals" id="flowVals"></div>
-    <p class="so">番号の付いた所は、一般的な防災情報だけでは答えが出ない。特に、家の中から避難場所までの時間(1・3・4・6)は家ごとに違う。</p>
-  </section>
-  <section class="sec">
-    <details><summary>更新履歴</summary><ul class="log">
+  <p class="cap">図の中をタップすると、根拠と詳しい内容が出る。</p>
+  <div class="wrap"><svg id="sankey" viewBox="0 0 1000 440" role="group" aria-label="全世帯から対象ユーザーまでの絞り込み"></svg></div></section>
+  <section class="sec" id="flow"><h2>災害の時、どう判断するか</h2>
+  <div class="fbar"><div class="opt" id="flowSel"></div><button type="button" class="btn apb" id="appT" aria-pressed="true">アプリの設計を隠す</button></div>
+  <p class="cap">図の中をタップすると、根拠と詳しい内容が出る。</p>
+  <div class="wrap"><svg id="flowSvg" viewBox="0 0 1000 560" class="dia" role="group" aria-label="災害の状況ごとの避難の選択肢"></svg></div>
+  <div class="legend"><span><i style="background:#7db7f0;border-radius:9px"></i>始まり・避難先</span><span><i style="background:#1f4e8c;border-radius:9px"></i>在宅避難</span><span><i style="background:#ffd95a;transform:rotate(45deg) scale(.8)"></i>判断</span><span><i style="background:#93cf96"></i>行動</span><span><i style="background:linear-gradient(90deg,#2fa58c 40%,#f5c9c4 40%)"></i>備えている割合</span><span><b class="bd">1</b>アプリの機能</span></div></section>
+  <section class="sec"><details><summary>更新履歴</summary><ul class="log">
+      <li><b>2026-12-25</b> 数字のカードと文章の一覧をなくし、サイトの情報を「フロー図」と「人数が減っていく図」にまとめた。アプリの設計条件もフロー図の中に入れ、研究と事業もフロー図にした。詳しい内容と根拠は、図をタップすると出る</li>
       <li><b>2026-12-25</b> 判断の流れを公式の基準で作り直し、タップで基準・想定・アプリの設計(データ・応答時間・精度)が出るようにした。対象の人数は状況を足していけるようにし、重なりを世論調査の回答の関係から計算した。在宅避難の備え、取得した記録5件と分析画面を追加した</li>
       <li><b>2026-12-25</b> 実験の回数を計算して見直した。通常を1か所10回から20回に増やし、全体は40回から60回にした</li>
       <li><b>2026-12-25</b> 仮定の数字を実例と論文で確かめ、見直した。売上は年25.7億円から約3.7億円へ、社会全体の効果は年291億円から約87億円へ下げた。根拠のない売上は0円にした</li>
@@ -321,15 +256,14 @@ a.ev{text-decoration:underline;text-decoration-color:var(--gray);text-underline-
       <li><b>2026-12-24</b> 内閣府 防災に関する世論調査の確報値に更新(避難場所・経路 37.0%など)</li>
       <li><b>2026-12-24</b> 住宅・土地統計調査(令和5年)の世帯と住宅の種類、旧耐震の割合を追加</li>
       <li><b>2026-12-23</b> 都道府県別の端末の推計人数と防災指標のサイトを作成</li>
-    </ul></details>
-  </section>
-</div>
+    </ul></details></section>
 </section>
-<section class="tab" id="study">
-  <section class="sec">
-    <h2>研究のまとめ</h2>
+<section class="tab" id="study"><section class="sec"><h2>研究の流れ</h2><p class="cap">図の中をタップすると、根拠と詳しい内容が出る。</p><div class="wrap"><svg id="stSvg" viewBox="0 0 1000 560" class="dia" role="group" aria-label="研究の流れ"></svg></div></section></section>
+<section class="tab" id="biz"><section class="sec"><h2>届けて続ける流れ</h2><p class="cap">図の中をタップすると、根拠と詳しい内容が出る。</p><div class="wrap"><svg id="bzSvg" viewBox="0 0 1000 560" class="dia" role="group" aria-label="事業の流れ"></svg></div></section></section>
+<aside class="nodep" id="nodeP" aria-live="polite" hidden></aside>
+<div id="store" hidden><div id="D-sum" class="det">
     <p class="lead">家の中から避難場所までの<b>避難経路をスマホで一続きに測り</b>、どの区間で時間がかかるかを本人に示せるか</p>
-    <p class="cap" style="font-size:14px">このページだけで研究の全体が分かるようにまとめた。図の箱を押すと、その話の根拠へ移る。</p>
+    <p class="cap" style="font-size:14px">図の箱を押すと、その話の根拠へ移る。</p>
     <h3 class="h3">なぜこの研究か</h3>
     <div class="wrap"><svg viewBox="0 0 1000 128" class="dia" role="img" aria-label="被害、判断、既存研究、実験の順に話がつながる">
 <defs><marker id="sta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#4b5563"/></marker></defs>
@@ -341,10 +275,8 @@ a.ev{text-decoration:underline;text-decoration-color:var(--gray);text-underline-
 <path d="M724 64h28" stroke="#4b5563" stroke-width="2.5" marker-end="url(#sta)"/>
 <a href="#experiment"><rect x="760" y="8" width="210" height="112" rx="14" fill="#1b6e5c"/><text x="865" y="40" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">5 実験</text><text x="865" y="70" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">スマホで正しく</text><text x="865" y="94" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">測れるか確かめる</text></a>
 </svg></div>
-  </section>
-<div class="part" id="research">
-  <section class="sec">
-    <h2>家の中の時間は、あまり測られていない</h2>
+  </div>
+<div id="D-research" class="det">
     <p class="lead">道路に出てからは研究が多く、<b>建物を出るまで</b>が手薄</p>
     <div class="wrap"><svg viewBox="0 0 1000 408" class="dia" role="img" aria-label="避難の流れ5段階ごとの既存研究の厚みと、足りていること・足りないこと。玄関までと建物の外へ出るまでの2段階が薄い">
 <rect x="263" y="4" width="365" height="400" rx="14" fill="#fff8ec" stroke="#e8a33a" stroke-width="2.5" stroke-dasharray="8 6"/>
@@ -431,9 +363,8 @@ a.ev{text-decoration:underline;text-decoration-color:var(--gray);text-underline-
     <details><summary>段階ごとの主な研究(表)</summary><div class="wrap"><table class="rt" style="min-width:640px"><tr><th>段階</th><th>分かっていること</th><th>主な研究</th></tr><tr><td style="white-space:nowrap"><b>1 決める</b></td><td>避難を始めるまでの時間と避難する人の割合が、死者数を大きく左右する</td><td><a href="https://nhess.copernicus.org/articles/23/733/2023/" target="_blank" rel="noopener">Chenら 2023</a>、<a href="https://arxiv.org/abs/2412.05795" target="_blank" rel="noopener">能登の位置データ分析</a></td></tr><tr><td style="white-space:nowrap"><b>2 玄関まで</b></td><td>訓練では平均2.7〜4.4分。高齢の人ほど長い</td><td><a href="https://kaken.nii.ac.jp/file/KAKENHI-PROJECT-16K01344/16K01344seika.pdf" target="_blank" rel="noopener">照本 2019</a>、<a href="https://www.hro.or.jp/upload/23007/379.pdf" target="_blank" rel="noopener">北海道立総合研究機構 2017</a></td></tr><tr><td style="white-space:nowrap"><b>2 玄関まで</b></td><td>準備時間を実際より短く見積もる人が56.3%(要旨のみ確認)</td><td><a href="https://doi.org/10.1016/j.ijdrr.2025.105767" target="_blank" rel="noopener">米国沿岸の家庭内訓練 2025</a></td></tr><tr><td style="white-space:nowrap"><b>2 玄関まで</b></td><td>部屋ごとに屋外までの時間を計算できる。例の住宅では、震度6弱で平常時の3倍以上かかる</td><td><a href="https://doi.org/10.3130/aijs.68.83_1" target="_blank" rel="noopener">岡田・黒田 2003</a></td></tr><tr><td style="white-space:nowrap"><b>2 玄関まで</b></td><td>家具が散らばると避難が遅れる(計算)</td><td><a href="https://confit-sfs.atlas.jp/customer/jsces30/abstract/D-05-01.pdf" target="_blank" rel="noopener">山崎・磯部 2025</a></td></tr><tr><td style="white-space:nowrap"><b>3 建物の外へ</b></td><td>カナダの集合住宅4棟の訓練で、住戸を出るまで平均2分30秒〜9分42秒、そこから外まで平均1分5秒〜1分17秒</td><td><a href="https://doi.org/10.1016/0379-7112(95)00023-m" target="_blank" rel="noopener">Proulx 1995</a></td></tr><tr><td style="white-space:nowrap"><b>3 建物の外へ</b></td><td>スマホで階を99%以上当てられる。ただしオフィスで、図面とWi-Fiを使う</td><td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8271586/" target="_blank" rel="noopener">Sensors 2021</a></td></tr><tr><td style="white-space:nowrap"><b>4 道路</b></td><td>建物の倒壊による道路閉塞を入れ、東京都全域で避難の難しさを計算できる</td><td><a href="https://www.gisa-japan.org/content/files/conferences/2016/papers/C23.pdf" target="_blank" rel="noopener">岸本ら 2016</a></td></tr><tr><td style="white-space:nowrap"><b>4 道路</b></td><td>GPSで避難の軌跡と津波の浸水を重ねて見られる。避難を始めるまでの時間は手で入力する</td><td><a href="https://www.dpri.kyoto-u.ac.jp/nenpo/no61/ronbunA/a61a0p03.pdf" target="_blank" rel="noopener">逃げトレ(矢守 2018)</a></td></tr><tr><td style="white-space:nowrap"><b>5 備えを直す</b></td><td>1人ずつ自宅から避難する「個別訓練」を記録し、動画にして本人に返した例がある</td><td><a href="https://doi.org/10.5595/001c.11726" target="_blank" rel="noopener">孫ら 2014</a></td></tr><tr><td style="white-space:nowrap"><b>5 備えを直す</b></td><td>案内アプリを使うと、避難場所に着いた人が70%から85%に増えた(43人、屋外)</td><td><a href="https://icce-ojs-tamu.tdl.org/icce/article/view/12996" target="_blank" rel="noopener">Hanら(鎌倉市)</a></td></tr></table></div></details>
     <details><summary>検索の範囲と限界</summary><ul class="open"><li>OpenAlex、Crossref、PubMed、arXiv、CiNii Research、J-STAGEを2026年12月25日に検索し、中核の論文の引用関係もたどった。重複を除いた約4,870件を語で絞り、題名を約970件読み、近いものだけ要旨か本文を確認した</li><li>Scopus、Web of Science、IEEE Xplore、Google Scholarは検索していない</li><li>各検索式の上位だけを集めたため、見落としの可能性が残る</li><li>日本の超高層集合住宅の訓練調査(水野・野竹・吉野 2018『火災』68巻1号、野竹 2024『建築防災』4月号)は本文を確認できておらず、図書館で入手して確かめる必要がある</li><li>平常時に歩いた時間は、災害時の時間とは違う。家具の転倒や停電の影響は、別の評価と組み合わせる必要がある</li></ul></details>
     <p class="so">建物を出るまでの区間が、研究で狙う所になる。4つの課題に分けて確かめる。</p>
-  </section>
-  <section class="sec">
-    <h2>4つの研究課題</h2>
+  </div>
+<div id="D-kadai" class="det">
     <h3 class="h3">なぜこの4つか</h3>
     <div class="tiles t4">
       <div class="tile"><div class="tn">1 計測</div><div class="tc">建物を出るまでは、調査員や固定カメラが要り、家ごとに測れていない</div><a class="tc" href="#research">根拠：4 既存研究</a></div>
@@ -479,11 +410,8 @@ a.ev{text-decoration:underline;text-decoration-color:var(--gray);text-underline-
 <circle cx="875" cy="40" r="22" fill="#fff" stroke="#2fa58c" stroke-width="4"/><text x="875" y="46" text-anchor="middle" font-size="17" font-weight="800" fill="#1b6e5c">4</text><text x="875" y="90" text-anchor="middle" font-size="15.5" font-weight="800" fill="#1f2933">普及</text><text x="875" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">効果を確かめてから</text><text x="875" y="138" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2933">個別避難計画などへ</text>
 <text x="160" y="20" text-anchor="start" font-size="14" font-weight="800" fill="#9a5b00">いまここ（準備中）</text>
 </svg></div>
-  </section>
-</div>
-<div class="part" id="experiment">
-  <section class="sec">
-    <h2>スマホで測れるか、実験で確かめる</h2>
+  </div>
+<div id="D-experiment" class="det">
     <p class="lead">スマホだけで、<b>建物を出るまでの時間</b>を区間ごとに正しく測れるか</p>
     <div class="chips"><span class="chip warn">計画段階：まだ実施していない</span><span class="chip">住宅とオフィスの2か所</span><span class="chip">1か所30回、合計60回</span></div>
     <h3 class="h3">5つの地点で時刻を記録し、3つの状況で歩く</h3>
@@ -562,18 +490,15 @@ a.ev{text-decoration:underline;text-decoration-color:var(--gray);text-underline-
     <h3 class="h3">安全のための決まり</h3>
     <div class="chips"><span class="chip">走らない</span><span class="chip">障害物は軽い箱を平らな通路にだけ置く</span><span class="chip">通行止めは紙を貼るだけで、扉や避難口はふさがない</span><span class="chip">避難はしごなどは使わない</span><span class="chip">管理者の許可を取る</span></div>
     <p class="so">この実験で測れると分かれば、参加者を募る実験(課題2・3)へ進む。測れなければ、測り方を直す。</p>
-  </section>
-</div>
-  <section class="sec" id="analysis">
-    <h2>取得したデータと分析画面</h2>
+  </div>
+<div id="D-analysis" class="det">
     <p class="cap">アプリを試しに動かして取った屋内の記録5件。精度を確かめる60回の実験はまだ。位置・方位・日付を外し、向きも回してある。場所が分かる情報は入れていない。</p>
     <div class="wrap"><table class="dt"><thead><tr><th>記録</th><th>長さ</th><th>見つけた階</th><th>階段(推定)</th><th>エレベーター(推定)</th><th>データ</th></tr></thead><tbody><tr><td><b>住宅</b></td><td>2分11秒</td><td>2</td><td>1</td><td>なし</td><td><a href="analysis/data/home_1.csv" download>CSV</a></td></tr><tr><td><b>オフィス 1</b></td><td>5分10秒</td><td>2</td><td>1</td><td>1</td><td><a href="analysis/data/office_1.csv" download>CSV</a></td></tr><tr><td><b>オフィス 2</b></td><td>5分5秒</td><td>1</td><td>1</td><td>なし</td><td><a href="analysis/data/office_2.csv" download>CSV</a></td></tr><tr><td><b>オフィス 3</b></td><td>35秒</td><td>1</td><td>なし</td><td>なし</td><td><a href="analysis/data/office_3.csv" download>CSV</a></td></tr><tr><td><b>オフィス 4</b></td><td>42秒</td><td>1</td><td>なし</td><td>なし</td><td><a href="analysis/data/office_4.csv" download>CSV</a></td></tr></tbody></table></div>
     <div class="evs"><span class="ev own"><b>自分の調査・計画</b>推定は正解と照合していない</span></div>
     <iframe class="anf" src="analysis/index.html" title="記録から階・階段・部屋を推定する分析画面" loading="lazy"></iframe>
     <div class="fbar"><a class="btn" href="analysis/index.html" target="_blank" rel="noopener">分析画面を大きく開く</a><a class="btn" href="analysis/times.html" target="_blank" rel="noopener">時刻の読み取り画面を開く</a></div>
-  </section>
-  <section class="sec" id="status">
-    <h2>現在の状況と相談したいこと</h2>
+  </div>
+<div id="D-status" class="det">
     <h3 class="h3">現在の状況</h3>
     <div class="pcs">
       <div class="po ok"><b>ある</b>iPhoneの記録アプリと、階・階段・部屋を推定する試作プログラム</div>
@@ -593,11 +518,8 @@ a.ev{text-decoration:underline;text-decoration-color:var(--gray);text-underline-
       <div class="pc"><div class="pt">6 協力先</div><div class="pn">協力をお願いできる自治体、マンション、防災の専門家はいるか</div></div>
     </div>
     <p class="cap">測った結果を誰にどう届けるかは、<a href="#biz">事業</a>にまとめた。</p>
-  </section>
-</section>
-<section class="tab" id="biz">
-<div class="part" id="data">
-  <section class="sec">
+  </div>
+<div id="D-data" class="det">
     <p class="lead">研究で測れると分かった値を、<b>必要な人に届けて続ける</b></p>
     <h2>測った値を、必要な人に届ける</h2>
     <div class="wrap"><svg viewBox="0 0 1000 560" class="dia" role="img" aria-label="データ、処理、提供する価値の流れ">
@@ -630,48 +552,15 @@ a.ev{text-decoration:underline;text-decoration-color:var(--gray);text-underline-
 </svg></div>
     <div class="chips"><span class="chip"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>点線の中(端末)から位置は出さない</span><span class="chip">濃い色＝本人だけが見る</span></div>
     <div class="evs"><span class="ev own"><b>自分の調査・計画</b>処理の一部は試作済み(階・階段・部屋)。避難の計算と集計はこれから</span></div>
-  </section>
-</div>
-<div class="part" id="plan-tab">
-  <section class="sec">
+  </div>
+<div id="D-plan" class="det">
     <h3 class="h3">誰に、何を、いくらで</h3>
-    <div class="wrap"><table class="rt who"><thead><tr><th>相手</th><th>数と根拠</th><th>届ける値</th><th>価格と根拠</th></tr></thead><tbody><tr><td><b>本人・家族</b></td><td><b>3,102万世帯</b><div class="evs"><a class="ev calc" href="#target"><b>推計</b>2の推計</a></div></td><td>出口・避難場所までの時間、詰まる所</td><td><b>0円 / 月300円</b><div class="evs"><a class="ev mkt" href="https://www.watch.impress.co.jp/docs/news/1622563.html" target="_blank" rel="noopener"><b>実例</b>NERV防災アプリは月250円・480円</a></div></td></tr><tr><td><b>市区町村</b></td><td><b>1,741団体<br>要支援者 670万人</b><div class="evs"><a class="ev stat" href="https://www.bousai.go.jp/taisaku/hisaisyagyousei/pdf/r8chosa1.pdf" target="_blank" rel="noopener"><b>公的統計</b>内閣府・消防庁 R8</a><a class="ev pol" href="https://www.bousai.go.jp/kaigirep/hakusho/r07/honbun/1b_1s_02_04.html" target="_blank" rel="noopener"><b>制度</b>計画の作成は努力義務・交付税措置</a></div></td><td>個別避難計画に付ける、家からの時間と手助けが要る区間</td><td><b>1団体 年120万円</b><div class="evs"><span class="ev asm"><b>仮定</b>大阪市の防災アプリの運用費(2016年度)を参考。原文は公開終了</span><a class="ev stat" href="https://www.city.sendai.jp/kekaku/kurashi/anzen/saigaitaisaku/youhairyosya/documents/04_fukushijigyosyo.pdf" target="_blank" rel="noopener"><b>公的統計</b>参考：計画1件の謝礼は7,000円(仙台市)</a></div></td></tr><tr><td><b>マンション</b></td><td><b>分譲 723.6万戸</b><div class="evs"><a class="ev stat" href="https://www.mlit.go.jp/jutakukentiku/house/content/002027585.pdf" target="_blank" rel="noopener"><b>公的統計</b>国交省 R7年末</a></div></td><td>建物全体の流れ、混む階段</td><td><b>1戸 年1,000円</b><div class="evs"><a class="ev mkt" href="https://www.watch.impress.co.jp/docs/news/1263136.html" target="_blank" rel="noopener"><b>実例</b>KURASELは1棟 月3.5万円〜(50戸なら1戸 年8,400円)</a><a class="ev pol" href="https://www.metro.tokyo.lg.jp/information/press/2025/05/2025050710" target="_blank" rel="noopener"><b>制度</b>参考：東京都の防災備蓄の補助 上限100万円</a></div></td></tr><tr><td><b>都道府県・国</b></td><td><b>47+国</b><div class="evs"><a class="ev est" href="https://scienceportal.jst.go.jp/stories/20250401_e01/" target="_blank" rel="noopener"><b>国・県の試算</b>被害想定は「すぐ避難20%」の仮定を使う</a></div></td><td>避難にかかる時間の分布(集計だけ)</td><td><b>1件 年500万円</b><div class="evs"><span class="ev asm"><b>仮定</b>根拠なし。売上に入れていない</span></div></td></tr><tr><td><b>保険・不動産・通信</b></td><td><b>未調査</b><div class="evs"><span class="ev asm"><b>仮定</b>需要はまだ確かめていない</span></div></td><td>備えの集計、物件の説明、配布の窓口</td><td><b>未定</b><div class="evs"><span class="ev asm"><b>仮定</b>価格</span></div></td></tr></tbody></table></div>
+    <div class="wrap"><table class="rt who"><thead><tr><th>相手</th><th>数と根拠</th><th>届ける値</th><th>価格と根拠</th></tr></thead><tbody><tr><td><b>本人・家族</b></td><td><b>3,102万世帯</b><div class="evs"><a class="ev calc" href="#target"><b>推計</b>人数の図の推計</a></div></td><td>出口・避難場所までの時間、詰まる所</td><td><b>0円 / 月300円</b><div class="evs"><a class="ev mkt" href="https://www.watch.impress.co.jp/docs/news/1622563.html" target="_blank" rel="noopener"><b>実例</b>NERV防災アプリは月250円・480円</a></div></td></tr><tr><td><b>市区町村</b></td><td><b>1,741団体<br>要支援者 670万人</b><div class="evs"><a class="ev stat" href="https://www.bousai.go.jp/taisaku/hisaisyagyousei/pdf/r8chosa1.pdf" target="_blank" rel="noopener"><b>公的統計</b>内閣府・消防庁 R8</a><a class="ev pol" href="https://www.bousai.go.jp/kaigirep/hakusho/r07/honbun/1b_1s_02_04.html" target="_blank" rel="noopener"><b>制度</b>計画の作成は努力義務・交付税措置</a></div></td><td>個別避難計画に付ける、家からの時間と手助けが要る区間</td><td><b>1団体 年120万円</b><div class="evs"><span class="ev asm"><b>仮定</b>大阪市の防災アプリの運用費(2016年度)を参考。原文は公開終了</span><a class="ev stat" href="https://www.city.sendai.jp/kekaku/kurashi/anzen/saigaitaisaku/youhairyosya/documents/04_fukushijigyosyo.pdf" target="_blank" rel="noopener"><b>公的統計</b>参考：計画1件の謝礼は7,000円(仙台市)</a></div></td></tr><tr><td><b>マンション</b></td><td><b>分譲 723.6万戸</b><div class="evs"><a class="ev stat" href="https://www.mlit.go.jp/jutakukentiku/house/content/002027585.pdf" target="_blank" rel="noopener"><b>公的統計</b>国交省 R7年末</a></div></td><td>建物全体の流れ、混む階段</td><td><b>1戸 年1,000円</b><div class="evs"><a class="ev mkt" href="https://www.watch.impress.co.jp/docs/news/1263136.html" target="_blank" rel="noopener"><b>実例</b>KURASELは1棟 月3.5万円〜(50戸なら1戸 年8,400円)</a><a class="ev pol" href="https://www.metro.tokyo.lg.jp/information/press/2025/05/2025050710" target="_blank" rel="noopener"><b>制度</b>参考：東京都の防災備蓄の補助 上限100万円</a></div></td></tr><tr><td><b>都道府県・国</b></td><td><b>47+国</b><div class="evs"><a class="ev est" href="https://scienceportal.jst.go.jp/stories/20250401_e01/" target="_blank" rel="noopener"><b>国・県の試算</b>被害想定は「すぐ避難20%」の仮定を使う</a></div></td><td>避難にかかる時間の分布(集計だけ)</td><td><b>1件 年500万円</b><div class="evs"><span class="ev asm"><b>仮定</b>根拠なし。売上に入れていない</span></div></td></tr><tr><td><b>保険・不動産・通信</b></td><td><b>未調査</b><div class="evs"><span class="ev asm"><b>仮定</b>需要はまだ確かめていない</span></div></td><td>備えの集計、物件の説明、配布の窓口</td><td><b>未定</b><div class="evs"><span class="ev asm"><b>仮定</b>価格</span></div></td></tr></tbody></table></div>
     <h3 class="h3">いま始める理由</h3>
     <div class="evs"><a class="ev pol" href="https://www.bousai.go.jp/juyou/hossokushiki.html" target="_blank" rel="noopener"><b>制度</b>防災庁が2026年11月2日に発足</a><a class="ev pol" href="https://www.digital.go.jp/policies/disaster_prevention/disaster-apps-and-services" target="_blank" rel="noopener"><b>制度</b>デジタル庁が自治体の防災アプリ調達を後押し</a><a class="ev stat" href="https://www.bousai.go.jp/taisaku/hisaisyagyousei/pdf/r8chosa1.pdf" target="_blank" rel="noopener"><b>公的統計</b>個別避難計画は直近1年で19.8万件</a></div>
     <p class="so">最初の相手は、計画づくりが制度で決まっている市区町村と、建物ごとにまとめて使えるマンションにする。</p>
-  </section>
-</div>
-<div class="part" id="money">
-  <section class="sec">
-    <h2>続けられる収入にする</h2>
-    <div class="evs"><span class="ev calc"><b>推計</b>相手の数(根拠は上の表)× 価格 × 導入率</span><a class="ev mkt" href="https://www.zaikei.co.jp/releases/2103037/" target="_blank" rel="noopener"><b>実例</b>市町村10%：VACANは約3年で210以上の自治体</a><a class="ev mkt" href="https://www.watch.impress.co.jp/docs/news/1263136.html" target="_blank" rel="noopener"><b>実例</b>マンション2%：KURASELの目標は約4年で3,000組合</a><a class="ev mkt" href="https://www.watch.impress.co.jp/docs/news/1622563.html" target="_blank" rel="noopener"><b>実例</b>有料0.24%：NERVは620万ダウンロードで1.5万人</a></div>
-    <div class="kpis rev">
-      <div class="kpi"><div class="lab">年の売上</div><div class="val" id="rTotal"></div><div class="note" id="rTotalS"></div><div id="rBar" class="rbar" aria-hidden="true"></div><div id="rLeg" style="display:none"></div></div>
-      <div class="kpi"><div class="wrap" style="margin-top:0"><svg id="rChart" viewBox="0 0 700 250" class="dia" role="img" aria-label="売る相手ごとの年の売上"></svg></div></div>
-    </div>
-    <details><summary>価格と導入率を変える</summary><div class="wrap"><table class="rt" id="rTable"></table></div></details>
-    <p class="cap">根拠が見つからない2つ(計画づくりの受託、県・国へのデータ提供)は0円にした。3つの導入率は、うまくいった例や目標の値なので、これより少ないこともある。</p>
-    <h3 class="h3">お金の大きさを比べる</h3>
-    <div class="wrap"><svg viewBox="0 0 1000 235" class="dia" role="img" aria-label="金額の大きさの比較(対数目盛)"><text x="250" y="30" text-anchor="end" font-size="14" fill="#374151">南海トラフ 経済被害</text><rect x="262" y="14" width="559" height="24" rx="4" fill="#c62828"/><text x="829" y="31" font-size="14" font-weight="800" fill="#111827">292兆円</text><text x="250" y="74" text-anchor="end" font-size="14" fill="#374151">首都直下 経済被害</text><rect x="262" y="58" width="512" height="24" rx="4" fill="#c62828"/><text x="782" y="75" font-size="14" font-weight="800" fill="#111827">83兆円</text><text x="250" y="118" text-anchor="end" font-size="14" fill="#374151">残りの個別避難計画(1件7,000円)</text><rect x="262" y="102" width="225" height="24" rx="4" fill="var(--teal)"/><text x="495" y="119" font-size="14" font-weight="800" fill="#111827">約400億円</text><text x="250" y="162" text-anchor="end" font-size="14" fill="#374151">防災情報システム市場/年</text><rect x="262" y="146" width="196" height="24" rx="4" fill="var(--teal)"/><text x="466" y="163" font-size="14" font-weight="800" fill="#111827">184億円</text><text x="250" y="206" text-anchor="end" font-size="14" fill="#374151">このサービスの売上/年(初期値)</text><rect x="262" y="190" width="49" height="24" rx="4" fill="var(--tealD)"/><text x="319" y="207" font-size="14" font-weight="800" fill="#111827">約3.7億円</text></svg></div>
-    <div class="evs"><a class="ev est" href="https://www.nippon.com/ja/japan-data/h02873/" target="_blank" rel="noopener"><b>国・県の試算</b>被害額 292兆円・83兆円(国の想定)</a><a class="ev mkt" href="https://www.yano.co.jp/press-release/show/press_id/3909" target="_blank" rel="noopener"><b>民間調査</b>市場 184億円(矢野経済研究所 2024年)</a><span class="ev calc"><b>推計</b>残りの計画 約568万人 × 7,000円</span></div>
-    <p class="cap">対数目盛。</p>
-    <h3 class="h3">社会全体の効果</h3>
-    <div class="eq">
-      <div class="eb"><div class="lab">助かる人/回</div><div class="val" id="eLives"></div></div><div class="op">×</div>
-      <div class="eb"><div class="lab">1人の命の価値</div><div class="val" id="eVsl"></div></div><div class="op">=</div>
-      <div class="eb"><div class="lab">1回の地震あたり</div><div class="val" id="eEvent"></div></div><div class="op">×</div>
-      <div class="eb"><div class="lab">年に起きる確率</div><div class="val" id="eProb"></div></div><div class="op">=</div>
-      <div class="eb hl"><div class="lab">1年あたりの期待値</div><div class="val" id="eYear"></div></div>
-    </div>
-    <span id="eEventS" hidden></span><span id="eYearS" hidden></span>
-    <details><summary>前提を変える</summary><div class="cols3" id="eCtrl"></div></details>
-    <div class="evs"><a class="ev est" href="https://scienceportal.jst.go.jp/stories/20250401_e01/" target="_blank" rel="noopener"><b>国・県の試算</b>減らせる死者 最大 約12.1万人(1と同じ試算)</a><span class="ev asm"><b>仮定</b>アプリの貢献 0.3%(0.1〜0.6%)</span><a class="ev pol" href="https://www.nilim.go.jp/lab/peg/img/file2300.pdf" target="_blank" rel="noopener"><b>制度</b>命の価値 6.01億円(国の公共事業の評価)</a><span class="ev asm"><b>仮定</b>年4%(30年で70%に相当)</span></div>
-    <p class="cap">貢献の割合を0.1〜0.6%で動かすと、効果は年 約40〜160億円になる。0.3%は、利用者が人口の約1.4%で、早く逃げる人が利用者の中で10ポイント増えると置いた値。この増え方に裏付けはまだない。研究課題3の結果で置き換える。南海トラフ地震の30年以内の確率は、国の評価で「60〜90%程度以上」と「20〜50%」の2つがある(<a href="https://www.jishin.go.jp/evaluation/long_term_evaluation/summary_nankai/" target="_blank" rel="noopener">地震調査研究推進本部</a>)。</p>
-  </section>
-</div>
-<div class="part" id="spread">
-  <section class="sec">
-    <h2>研究の結果に合わせて広げる</h2>
+  </div>
+<div id="D-spread" class="det">
     <div class="road"><div class="rd"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5M9 12h.01M15 12h.01"/></svg><div class="sl">0〜1年目</div><div class="sn">検証</div><div class="cap">研究の実験1・2</div><div class="sv">助成・実証の予算</div><div class="cap">次へ進む条件：測れると分かる、決める人が増える</div></div><div class="rd"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><div class="sl">1〜2年目</div><div class="sn">市町村と数棟で実証</div><div class="cap">訓練・防災週間に合わせる</div><div class="sv">約1,000万円</div><div class="cap">次へ進む条件：実証先が続けて使う</div></div><div class="rd"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V3h10v18M15 9h4v12M8 7h4M8 11h4M8 15h4M3 21h18"/></svg><div class="sl">2〜4年目</div><div class="sn">管理会社で一括導入</div><div class="cap">自治体の年額利用</div><div class="sv">約1〜2億円</div><div class="cap">次へ進む条件：解約が少ない</div></div><div class="rd"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10v11M8 21h8M7.5 6.5a6 6 0 0 1 9 0M5 4a9.5 9.5 0 0 1 14 0"/><circle cx="12" cy="9" r="1.5"/></svg><div class="sl">4年目〜</div><div class="sn">通信・保険の特典</div><div class="cap">集計データの提供</div><div class="sv">約3.7億円</div><div class="cap">次へ進む条件：本人の同意と匿名の集計</div></div></div>
     <div class="evs"><span class="ev asm"><b>仮定</b>時期と売上の目安</span></div>
     <h3 class="h3">増えると想定する人数</h3>
@@ -684,9 +573,37 @@ a.ev{text-decoration:underline;text-decoration-color:var(--gray);text-underline-
     <div class="wrap" style="margin-top:14px"><svg id="spreadChart" viewBox="0 0 1000 330" role="img" aria-label="年ごとの想定利用者数" style="width:100%;height:auto;display:block;min-width:600px"></svg></div>
     <details><summary>経路ごとの数を変える(初期値は仮定)</summary><div class="wrap"><table class="rt" id="sTable"></table></div></details>
     <p class="so"><b>最重要の未決</b>結果を見た人の「決める率」が何ポイント上がるか。これが分かるまで、効果と売上は仮定のまま。<a href="#research">研究課題3へ戻る</a></p>
-  </section>
-</div>
-</section>
+  </div>
+<div id="D-money" class="det">
+    <div class="evs"><span class="ev calc"><b>推計</b>相手の数(根拠は相手の箱)× 価格 × 導入率</span><a class="ev mkt" href="https://www.zaikei.co.jp/releases/2103037/" target="_blank" rel="noopener"><b>実例</b>市町村10%：VACANは約3年で210以上の自治体</a><a class="ev mkt" href="https://www.watch.impress.co.jp/docs/news/1263136.html" target="_blank" rel="noopener"><b>実例</b>マンション2%：KURASELの目標は約4年で3,000組合</a><a class="ev mkt" href="https://www.watch.impress.co.jp/docs/news/1622563.html" target="_blank" rel="noopener"><b>実例</b>有料0.24%：NERVは620万ダウンロードで1.5万人</a></div>
+    <div class="kpis rev">
+      <div class="kpi"><div class="lab">年の売上</div><div class="val" id="rTotal"></div><div class="note" id="rTotalS"></div><div id="rBar" class="rbar" aria-hidden="true"></div><div id="rLeg" style="display:none"></div></div>
+      <div class="kpi"><div class="wrap" style="margin-top:0"><svg id="rChart" viewBox="0 0 700 250" class="dia" role="img" aria-label="売る相手ごとの年の売上"></svg></div></div>
+    </div>
+    <details><summary>価格と導入率を変える</summary><div class="wrap"><table class="rt" id="rTable"></table></div></details>
+    <p class="cap">根拠が見つからない2つ(計画づくりの受託、県・国へのデータ提供)は0円にした。3つの導入率は、うまくいった例や目標の値なので、これより少ないこともある。</p>
+    </div>
+<div id="D-compare" class="det"><h3 class="h3">お金の大きさを比べる</h3>
+    <div class="wrap"><svg viewBox="0 0 1000 235" class="dia" role="img" aria-label="金額の大きさの比較(対数目盛)"><text x="250" y="30" text-anchor="end" font-size="14" fill="#374151">南海トラフ 経済被害</text><rect x="262" y="14" width="559" height="24" rx="4" fill="#c62828"/><text x="829" y="31" font-size="14" font-weight="800" fill="#111827">292兆円</text><text x="250" y="74" text-anchor="end" font-size="14" fill="#374151">首都直下 経済被害</text><rect x="262" y="58" width="512" height="24" rx="4" fill="#c62828"/><text x="782" y="75" font-size="14" font-weight="800" fill="#111827">83兆円</text><text x="250" y="118" text-anchor="end" font-size="14" fill="#374151">残りの個別避難計画(1件7,000円)</text><rect x="262" y="102" width="225" height="24" rx="4" fill="var(--teal)"/><text x="495" y="119" font-size="14" font-weight="800" fill="#111827">約400億円</text><text x="250" y="162" text-anchor="end" font-size="14" fill="#374151">防災情報システム市場/年</text><rect x="262" y="146" width="196" height="24" rx="4" fill="var(--teal)"/><text x="466" y="163" font-size="14" font-weight="800" fill="#111827">184億円</text><text x="250" y="206" text-anchor="end" font-size="14" fill="#374151">このサービスの売上/年(初期値)</text><rect x="262" y="190" width="49" height="24" rx="4" fill="var(--tealD)"/><text x="319" y="207" font-size="14" font-weight="800" fill="#111827">約3.7億円</text></svg></div>
+    <div class="evs"><a class="ev est" href="https://www.nippon.com/ja/japan-data/h02873/" target="_blank" rel="noopener"><b>国・県の試算</b>被害額 292兆円・83兆円(国の想定)</a><a class="ev mkt" href="https://www.yano.co.jp/press-release/show/press_id/3909" target="_blank" rel="noopener"><b>民間調査</b>市場 184億円(矢野経済研究所 2024年)</a><span class="ev calc"><b>推計</b>残りの計画 約568万人 × 7,000円</span></div>
+    <p class="cap">対数目盛。</p>
+    </div>
+<div id="D-effect" class="det"><h3 class="h3">社会全体の効果</h3>
+    <div class="eq">
+      <div class="eb"><div class="lab">助かる人/回</div><div class="val" id="eLives"></div></div><div class="op">×</div>
+      <div class="eb"><div class="lab">1人の命の価値</div><div class="val" id="eVsl"></div></div><div class="op">=</div>
+      <div class="eb"><div class="lab">1回の地震あたり</div><div class="val" id="eEvent"></div></div><div class="op">×</div>
+      <div class="eb"><div class="lab">年に起きる確率</div><div class="val" id="eProb"></div></div><div class="op">=</div>
+      <div class="eb hl"><div class="lab">1年あたりの期待値</div><div class="val" id="eYear"></div></div>
+    </div>
+    <span id="eEventS" hidden></span><span id="eYearS" hidden></span>
+    <details><summary>前提を変える</summary><div class="cols3" id="eCtrl"></div></details>
+    <div class="evs"><a class="ev est" href="https://scienceportal.jst.go.jp/stories/20250401_e01/" target="_blank" rel="noopener"><b>国・県の試算</b>減らせる死者 最大 約12.1万人(津波の図と同じ試算)</a><span class="ev asm"><b>仮定</b>アプリの貢献 0.3%(0.1〜0.6%)</span><a class="ev pol" href="https://www.nilim.go.jp/lab/peg/img/file2300.pdf" target="_blank" rel="noopener"><b>制度</b>命の価値 6.01億円(国の公共事業の評価)</a><span class="ev asm"><b>仮定</b>年4%(30年で70%に相当)</span></div>
+    <p class="cap">貢献の割合を0.1〜0.6%で動かすと、効果は年 約40〜160億円になる。0.3%は、利用者が人口の約1.4%で、早く逃げる人が利用者の中で10ポイント増えると置いた値。この増え方に裏付けはまだない。研究課題3の結果で置き換える。南海トラフ地震の30年以内の確率は、国の評価で「60〜90%程度以上」と「20〜50%」の2つがある(<a href="https://www.jishin.go.jp/evaluation/long_term_evaluation/summary_nankai/" target="_blank" rel="noopener">地震調査研究推進本部</a>)。</p>
+  </div>
+<div id="d-water" class="det"><h4>必要な量</h4><div class="hmr"><label>人数 <b id="hmPv"></b><input type="range" id="hmP" min="1" max="8" value="3"></label><label>日数 <b id="hmDv"></b><input type="range" id="hmD" min="1" max="14" value="3"></label></div><p><b id="hmO"></b></p></div>
+<div id="d-dev" class="det"><h4>推計の仮定(調整できます)</h4><div id="sliders"></div></div>
+<div id="d-method" class="det"><h4>推計の方法と出典</h4><div class="src" id="method"></div></div></div>
 </main>
 
 <script>window.EV={"source":"内閣府 防災に関する世論調査(令和7年8月調査・確報) 集計表4・7・16","year":"2025年8〜9月(確報 2025年12月24日)","url":"https://survey.gov-online.go.jp/public_safety/202510/r07/r07-bousai/index.html","n":1707,"national":{"evac_eq":37.0,"evac_flood":34.6,"danger_check":30.5,"safety_confirm":15.1,"drill_joined":40.4,"drill_unknown":14.5,"nothing_eq":13.5,"needs_help_family":22.7},"labels":{"evac_eq":"避難場所・経路を決めている(地震)","evac_flood":"避難場所・経路を決めている(風水害)","danger_check":"浸水しやすい場所など危険な場所を確認","safety_confirm":"家族の安否確認の方法を決めている","drill_joined":"防災訓練に参加したことがある","drill_unknown":"防災訓練があることを知らなかった","nothing_eq":"大地震への対策を特に取っていない","needs_help_family":"家族に自力での避難が難しい人がいる"},"region":{"北海道":{"n":73,"evac_eq":32.9,"evac_flood":31.5,"drill_joined":21.9},"東北":{"n":119,"evac_eq":44.5,"evac_flood":38.7,"drill_joined":42.0},"関東":{"n":599,"evac_eq":35.1,"evac_flood":33.6,"drill_joined":40.1},"北陸":{"n":86,"evac_eq":38.4,"evac_flood":33.7,"drill_joined":48.8},"東山":{"n":61,"evac_eq":34.4,"evac_flood":37.7,"drill_joined":57.4},"東海":{"n":163,"evac_eq":47.2,"evac_flood":39.3,"drill_joined":52.1},"近畿":{"n":264,"evac_eq":36.7,"evac_flood":35.2,"drill_joined":43.6},"中国":{"n":98,"evac_eq":27.6,"evac_flood":30.6,"drill_joined":34.7},"四国":{"n":52,"evac_eq":32.7,"evac_flood":38.5,"drill_joined":36.5},"九州":{"n":192,"evac_eq":38.0,"evac_flood":31.8,"drill_joined":28.1}},"housing":[{"label":"持ち家の一戸建て","n":1073,"evac_eq":37.9,"evac_flood":37.1,"drill_joined":45.4},{"label":"持ち家の共同住宅","n":182,"evac_eq":35.7,"evac_flood":26.9,"drill_joined":42.3},{"label":"賃貸の共同住宅","n":398,"evac_eq":36.7,"evac_flood":31.9,"drill_joined":28.1},{"label":"賃貸の一戸建て・その他","n":47,"evac_eq":19.1,"evac_flood":25.5,"drill_joined":25.5}],"region_prefs":{"北海道":["北海道"],"東北":["青森県","岩手県","宮城県","秋田県","山形県","福島県"],"関東":["茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県"],"北陸":["新潟県","富山県","石川県","福井県"],"東山":["山梨県","長野県","岐阜県"],"東海":["静岡県","愛知県","三重県"],"近畿":["滋賀県","京都府","大阪府","兵庫県","奈良県","和歌山県"],"中国":["鳥取県","島根県","岡山県","広島県","山口県"],"四国":["徳島県","香川県","愛媛県","高知県"],"九州":["福岡県","佐賀県","長崎県","熊本県","大分県","宮崎県","鹿児島県","沖縄県"]},"note":"18歳以上の個人への郵送調査(有効回答1,707)。地方ブロックごとの回答数は52〜599と少なく、誤差は四国・東山で±13ポイント程度。賃貸の一戸建て・その他は賃貸の一戸建て(28人)とその他(19人)の合算。"}</script>
@@ -758,27 +675,28 @@ const condP=(k,i,j)=>{const r=HH.prefs[i],c=CB[k];
 const devProb=(i,j,p,solo)=>{const r=HH.prefs[i],h=r.hh[j];if(!h)return 0;const s=(smart[i]??smartNat)/100;if(solo)return Math.min(1,s*.64*p);const k=r.ppl[j]/h,ke=1+(k-1)*(1-A.rho/100);return 1-Math.pow(1-s*p,ke)};
 function compute(){
  const idx=areaIdx(),p=DEV.find(d=>d.k===st.dev).p(),cs=st.cond,solo=cs.includes('solo');
- const steps=[{k:'all'}];if(st.types.length<4)steps.push({k:'type'});cs.forEach(k=>steps.push({k}));steps.push({k:'dev'});
- const V=steps.map(()=>[0,0]),X={ind:0,lo:0,hi:0,p:0};const off=steps.length-1-cs.length,cop=cs.filter(k=>k!=='hi');
+ const steps=[{k:'all'}];if(st.types.length<4)steps.push({k:'type'});cs.forEach(k=>steps.push({k}));steps.push({k:'dev'});const dv=steps.length-1;st.time.forEach(k=>steps.push({k,tm:1}));
+ const V=steps.map(()=>[0,0]),X={ind:0,lo:0,hi:0,p:0};const off=dv-cs.length,cop=cs.filter(k=>k!=='hi');
  idx.forEach(i=>{const r=HH.prefs[i];r.hh.forEach((h,j)=>{if(!h)return;const inT=st.types.includes(j)?1:0,sz=r.ppl[j]/h;
   const add=(si,v,one)=>{V[si][0]+=v;V[si][1]+=v*(one?1:sz)};add(0,h);if(st.types.length<4)add(1,h*inT);if(!inT)return;
   const ps=cop.map(k=>condP(k,i,j)),J=cop.length?joint(cop,ps):[],H=cs.includes('hi')?condP('hi',i,j):1;
   let c=0,f=1,hs=0;cs.forEach((k,n)=>{if(k==='hi')hs=1;else c++;f=(c?J[c-1]:1)*(hs?H:1);add(off+n,h*f,cs.slice(0,n+1).includes('solo'))});
-  add(steps.length-1,h*f*devProb(i,j,p,solo),solo);
+  add(dv,h*f*devProb(i,j,p,solo),solo);
   X.p+=h*f;X.ind+=h*H*ps.reduce((a,b)=>a*b,1);X.hi+=h*H*(ps.length?Math.min(...ps):1);X.lo+=h*H*Math.max(0,ps.reduce((a,b)=>a+b,0)-(ps.length-1))})});
- return{steps,V,X};
+ for(let i=dv+1;i<steps.length;i++){const p=TIME.find(t=>t.k===steps[i].k).p/100;V[i]=V[i-1].map(v=>v*p)}
+ return{steps,V,X,dv};
 }
-const LAB={all:'全世帯',type:'住宅の種類',dev:'対象ユーザー'};COND.forEach(c=>LAB[c.k]=c.f);
-const OUT={type:'他の住宅',dev:'端末なし'};COND.forEach(c=>OUT[c.k]=c.o);
+const LAB={all:'全世帯',type:'住宅の種類',dev:'対象ユーザー'};COND.forEach(c=>LAB[c.k]=c.f);Object.assign(LAB,{sleep:'寝ている時間に\n起きる見込み',winter:'冬に起きる\n見込み',summer:'真夏に起きる\n見込み'});
+const OUT={type:'他の住宅',dev:'端末なし'};COND.forEach(c=>OUT[c.k]=c.o);Object.assign(OUT,{sleep:'起きている時間',winter:'ほかの季節',summer:'ほかの季節'});
 const HS='M6 24L24 9l18 15M11 21v19h26V21';
-const ICO={all:HS+'M20 40V29h8v11',type:'M8 40V14h15v26M23 40V22h17v18M4 40h40M13 20h5M13 27h5M29 28h5M29 34h5',dev:'M15 5h18v38H15zM21 38h6M20 14l4-4 4 4M24 10v14',map:'M6 12l12-4 12 4 12-4v28l-12 4-12-4-12 4zM18 8v28M30 12v28',rain:'M13 24a8 8 0 1 1 2-15 10 10 0 0 1 19 4 6 6 0 0 1 0 11zM15 30l-3 8M25 30l-3 8M35 30l-3 8',warn:'M24 7L43 40H5zM24 19v10M24 34v1',shelf:'M12 42L6 10l22-4 6 32zM9 21l22-4M11 31l22-4M38 14l5-2M40 22h5',bolt:'M27 5L12 27h11l-3 16 16-23H25z',water:'M19 5h10v6l4 6v26H15V17l4-6zM15 25h18',toilet:'M12 6h9v16M9 22h30c0 9-6 13-12 13H17c-5 0-8-6-8-13zM18 35v7h12v-7',call:'M12 6l7 9-4 5c2 6 7 11 13 13l5-4 9 7c-2 5-7 7-12 6C18 39 8 29 6 17c0-5 2-9 6-11z',talk:'M5 8h24v17H15l-6 6v-6H5zM33 17h10v16h-4v6l-6-6H21v-4',crack:HS+'M25 13l-4 9 6 4-4 14',tower:'M13 43V5h22v38M8 43h32M19 12h3M27 12h3M19 19h3M27 19h3M19 26h3M27 26h3M19 33h3M27 33h3',help:'M19 6a3 3 0 1 0 .1 0M19 15v13h12l5 11M19 20h10M14 22a11 11 0 1 0 16 14',solo:'M22 5a4 4 0 1 0 .1 0M22 16c-7 2-8 9-8 14h5l1 13M22 16c5 2 7 5 8 10M26 30v13M34 24v19M34 24h-4'};
+const ICO={sleep:'M30 6a18 18 0 1 0 12 27A15 15 0 0 1 30 6zM33 12h8l-8 9h8',winter:'M24 5v38M8 14l32 20M40 14L8 34M19 8l5 5 5-5M19 40l5-5 5 5',summer:'M24 15a9 9 0 1 0 .1 0M24 4v5M24 39v5M4 24h5M39 24h5M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4',all:HS+'M20 40V29h8v11',type:'M8 40V14h15v26M23 40V22h17v18M4 40h40M13 20h5M13 27h5M29 28h5M29 34h5',dev:'M15 5h18v38H15zM21 38h6M20 14l4-4 4 4M24 10v14',map:'M6 12l12-4 12 4 12-4v28l-12 4-12-4-12 4zM18 8v28M30 12v28',rain:'M13 24a8 8 0 1 1 2-15 10 10 0 0 1 19 4 6 6 0 0 1 0 11zM15 30l-3 8M25 30l-3 8M35 30l-3 8',warn:'M24 7L43 40H5zM24 19v10M24 34v1',shelf:'M12 42L6 10l22-4 6 32zM9 21l22-4M11 31l22-4M38 14l5-2M40 22h5',bolt:'M27 5L12 27h11l-3 16 16-23H25z',water:'M19 5h10v6l4 6v26H15V17l4-6zM15 25h18',toilet:'M12 6h9v16M9 22h30c0 9-6 13-12 13H17c-5 0-8-6-8-13zM18 35v7h12v-7',call:'M12 6l7 9-4 5c2 6 7 11 13 13l5-4 9 7c-2 5-7 7-12 6C18 39 8 29 6 17c0-5 2-9 6-11z',talk:'M5 8h24v17H15l-6 6v-6H5zM33 17h10v16h-4v6l-6-6H21v-4',crack:HS+'M25 13l-4 9 6 4-4 14',tower:'M13 43V5h22v38M8 43h32M19 12h3M27 12h3M19 19h3M27 19h3M19 26h3M27 26h3M19 33h3M27 33h3',help:'M19 6a3 3 0 1 0 .1 0M19 15v13h12l5 11M19 20h10M14 22a11 11 0 1 0 16 14',solo:'M22 5a4 4 0 1 0 .1 0M22 16c-7 2-8 9-8 14h5l1 13M22 16c5 2 7 5 8 10M26 30v13M34 24v19M34 24h-4'};
 const iconOf=k=>ICO[k]||ICO[(CB[k]||{}).i]||ICO.all;
 function drawSankey(steps,V){
  const n=steps.length,W=Math.max(1000,330+(n-1)*158),H=548,top=152,bot=10,nw=26,svg=$('sankey');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.minWidth=Math.round(W*.72)+'px';
  const x0=110,x1=W-200,X=steps.map((_,c)=>n===1?x0:x0+(x1-x0)*c/(n-1));
  const tot=V[0][0],sc=(H-top-bot-90)/tot;
  const nodes=[];
- steps.forEach((s,c)=>{const v=V[c][0];const isLast=c===n-1;
+ steps.forEach((s,c)=>{const v=V[c][0];const isLast=s.k==='dev';
   nodes.push({c,x:X[c],y:top,h:Math.max(2,v*sc),v,ppl:V[c][1],l:s.k==='dev'?{walk:'スマホあり\n(対象ユーザー)',any:'間取り推定\nできる端末あり',arkit:'iPhoneあり',lidar:'LiDAR付き\niPhoneあり'}[st.dev]:s.k==='type'?TYPES.filter(t=>st.types.includes(t.j)).map(t=>t.l.replace(/\(.*\)/,'')).join('\n'):LAB[s.k],col:c===0?'var(--slate)':isLast?'var(--tealD)':'var(--teal)',main:1,last:isLast});
   if(c>0){const out=V[c-1][0]-v;nodes.push({c,x:X[c],y:top+Math.max(2,v*sc)+64,h:Math.max(out>0?2:0,out*sc),v:out,l:OUT[s.k],col:'var(--gray)',main:0})}});
  const main=c=>nodes.find(m=>m.c===c&&m.main),grey=c=>nodes.find(m=>m.c===c&&!m.main);
@@ -792,8 +710,9 @@ function drawSankey(steps,V){
   if(!m.main&&m.v<=0)return'';
   return `<rect x="${m.x}" y="${m.y}" width="${nw}" height="${m.h}" rx="2" fill="${m.col}"><title>${esc(m.l.replace('\n',''))} ${esc(man(m.v))}世帯</title></rect>
   ${m.main?`<text x="${m.x+nw/2}" y="${m.y-9}" text-anchor="middle" font-size="${m.last?17:15}" font-weight="800" fill="${m.c===0?'#1f2933':'#1b6e5c'}">${pct(m.v)}</text><path d="${iconOf(steps[m.c].k)}" transform="translate(${m.x+nw/2-26} 8) scale(1.09)" fill="none" stroke="${m.c===0?'#4b5563':'#1b6e5c'}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>${tenP(m.x+nw/2,76,m.v/tot)}`:''}
-  <text x="${lx}" y="${cy-(lines.length-1)*8+(m.main?2:4)}" text-anchor="${anc}" font-size="${m.main?13:12}" font-weight="${m.main?700:500}" fill="${m.main?'#1f2933':'#6b7680'}">${lines.map((t,k)=>`<tspan x="${lx}" dy="${k?15:0}">${esc(t)}</tspan>`).join('')}<tspan x="${lx}" dy="15" font-size="12" font-weight="${m.last?800:500}" fill="${m.last?'#1b6e5c':'#6b7680'}">${esc(man(m.v))}世帯${m.main?'':'・'+pct(m.v)}</tspan></text>`}).join('');
- svg.innerHTML=paths+rects;
+  <text x="${lx}" y="${cy-(lines.length-1)*8+(m.main?2:4)}" text-anchor="${anc}" font-size="${m.main?13:12}" font-weight="${m.main?700:500}" fill="${m.main?'#1f2933':'#6b7680'}">${lines.map((t,k)=>`<tspan x="${lx}" dy="${k?15:0}">${esc(t)}</tspan>`).join('')}<tspan x="${lx}" dy="15" font-size="12" font-weight="${m.last?800:500}" fill="${m.last?'#1b6e5c':'#6b7680'}">${esc(man(m.v))}世帯${m.main?'':'・'+pct(m.v)}</tspan>${m.main?`<tspan x="${lx}" dy="15" font-size="12" font-weight="${m.last?800:500}" fill="${m.last?'#1b6e5c':'#4b5563'}">${esc(man(m.ppl))}人</tspan>`:''}</text>`}).join('');
+ svg.innerHTML=paths+rects+steps.map((s,c)=>`<rect class="cl" data-k="${s.k}" x="${X[c]+nw/2-56}" y="2" width="${c===n-1?200:150}" height="${H-6}" rx="10" fill="transparent" tabindex="0" role="button" aria-label="${esc((LAB[s.k]||'').replace(/\n/g,''))}の詳しい内容"/>`).join('');
+ svg.querySelectorAll('.cl').forEach(e=>{const go=()=>pick('sk',e.dataset.k);e.onclick=go;e.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();go()}}});
 }
 function renderControls(){
  $('fDev').innerHTML=DEV.map(d=>`<button type="button" data-k="${d.k}" aria-pressed="${d.k===st.dev}">${esc(d.l)}</button>`).join('');
@@ -810,14 +729,8 @@ function renderControls(){
 }
 function update(){
  save();renderControls();
- const {steps,V,X}=compute(),last=V[V.length-1],tot=V[0];
- const nC=st.cond.length,pc=v=>num(v/tot[0]*100,1)+'%',tp=st.time.reduce((a,k)=>a*TIME.find(t=>t.k===k).p/100,1);
- $('cProb').innerHTML=(nC?`<div><span>条件が${nC>1?'すべて':''}当てはまる世帯</span><b>${pc(X.p)}</b></div>`:'')+(nC>1?`<div><span>関係なしと考えて掛けた場合</span><b class="sub">${pc(X.ind)}</b></div><div><span>理屈の上でありうる幅</span><b class="sub">${pc(X.lo)}〜${pc(X.hi)}</b></div>`:'')+(st.time.length?`<div><span>災害が「${st.time.map(k=>TIME.find(t=>t.k===k).l).join('・')}」に起きる確率</span><b>${num(tp*100,1)}%</b></div><div><span>両方が重なる見込み(1世帯あたり)</span><b>${num(X.p/tot[0]*tp*100,2)}%</b></div>`:'');
- $('kH').innerHTML=manHTML(last[0],'世帯');$('kP').innerHTML=manHTML(last[1],'人');
- $('kR').innerHTML=`${num(last[0]/tot[0]*100,1)}<span class="u">%</span>`;
- $('kHs').textContent=`${areaName()}・${DEV.find(d=>d.k===st.dev).l}`;
- $('kPs').textContent='対象世帯に住む人の合計(家族を含む)';
- $('kRs').textContent=`${areaName()}の全${man(tot[0])}世帯のうち`;
+ const {steps,V,X,dv}=compute(),last=V[dv];SK={steps,V,X};
+ if(PS&&PS.own==='sk'&&!steps.some(q=>q.k===PS.k))closeP();
  drawSankey(steps,V);
  lastHH=last[0];lastPpl=last[1];if(typeof renderSpread==='function'&&$('sTable'))renderSpread();if(typeof renderRevenue==='function'&&$('rTable'))renderRevenue();
 }
@@ -890,7 +803,7 @@ const VAL=[
  {n:7,t:'在宅避難者の把握(自治体)',d:'本人が同意した「在宅/避難中」の状態',s:'add',sl:'追加が必要',get:'本人のボタン操作。送るのは粗い区画だけ',rt:'操作は1秒。送信は通信が戻ってからでよい',ac:'本人の申告どおり。古い情報には時刻を付ける',why:'災害直後は通信が止まる前提で作る',now:'未着手。自治体との取り決めが先'},
  {n:8,t:'警報・避難情報の受け取り',d:'緊急地震速報、津波警報、警戒レベル、噴火警戒レベル',s:'ext',sl:'公開データ',get:'気象庁・市町村の発表。スマホでは測れない',rt:'警報そのものは携帯の緊急速報に任せる。アプリは開いて1秒以内に行動を出す',ac:'発表どおりに出す。アプリ独自の警報は出さない',why:'数秒〜数十秒を争う通知を自作すると、遅れや誤報が命に関わる',now:'未着手'},
  {n:9,t:'暑さ・火山灰など外の情報',d:'暑さ指数、降灰量',s:'ext',sl:'公開データ',get:'環境省の暑さ指数、気象庁の降灰予報。室温や灰の厚さはスマホで測れない',rt:'1時間ごとに更新。通信がなければ最後の値と時刻を出す',ac:'基準をまたぐ時は危ない側に倒す(暑さ指数31、灰3cm・30cm)',why:'公開データは地域の値で、部屋の中とは違う',now:'未着手'}];
-const SPECT={1:['1秒','1秒か10%'],2:['1秒','±1.5m'],3:['5秒','10%'],4:['1秒','危ない側へ'],5:['1秒','1日単位'],6:['平時','見落とし0'],7:['後で可','申告どおり'],8:['1秒','発表どおり'],9:['1時間','危ない側へ']};
+const SPECT={1:['1秒','1秒か10%','動き・歩数'],2:['1秒','±1.5m','気圧・地図'],3:['5秒','10%','GPS・歩数'],4:['1秒','危ない側へ','到達時間'],5:['1秒','1日単位','本人の入力'],6:['平時に計算','見落とし0','高さの変化'],7:['後で可','申告どおり','本人の操作'],8:['1秒','発表どおり','気象庁など'],9:['1時間','危ない側へ','公開データ']};
 // [列,行,種類,文字,アプリの番号,備え,基準(公式の内容),出典,想定]
 const FL={
  eq:{l:'地震',n:{
@@ -936,7 +849,7 @@ const FL={
   e:[1,4,'a','立ち退き避難の\n準備をする',[3],'routeF','避難にかかる時間を見込み、災害が起きる前に着くように動く',['G'],'持ち出し品、ペット、薬'],
   l:[1,5,'q','レベル5か、\n外へ出る方が\n危険？',[8],,'レベル5は災害が発生・切迫した状況。レベル4までに必ず避難する',['G'],'夜、道路の冠水、風で物が飛ぶ'],
   l2:[2,5,'a','緊急安全確保\n上の階・崖の反対側',[1],,'少しでも安全な所へ。行っても身の安全を確保できるとは限らない',['G'],'最後の手段'],
-  f:[1,6,'q','避難に時間が\nかかる人が\nいる？',[6],,'高齢者、障害のある人、妊産婦、乳幼児連れと、支援する人はレベル3で避難する',['GF','G'],'介助する人が不在の時間帯'],
+  f:[1,6,'q','避難に時間が\nかかる人が\nいる？',[6],'plan','高齢者、障害のある人、妊産婦、乳幼児連れと、支援する人はレベル3で避難する',['GF','G'],'介助する人が不在の時間帯'],
   g:[0,6,'a','レベル3で避難\n(高齢者等避難)',[3,6],,'レベル3で危険な場所から高齢者等は避難',['G'],'早いほど道は安全'],
   g2:[2,6,'a','レベル4で避難\n(避難指示)',[3],,'レベル4で危険な場所から全員避難',['G'],'自分の家の避難時間を見込んで早めに出る'],
   k:[1,7,'q','安全な所に\n身を寄せられる\n親戚・知人は？',[],,'いれば親戚・知人宅、いなければ指定緊急避難場所へ',['GF'],'日ごろから相談しておく'],
@@ -976,6 +889,7 @@ const FL={
   z:[1,8,'a','家を離れる時は\nブレーカーを切る',[],'kan','避難する時は、時間に余裕があれば分電盤のブレーカーを切る',['CA'],'冷蔵庫や医療機器の電源も切れる']},
   e:[['a','b'],['b','c'],['c','d','はい'],['c','g','いいえ'],['d','e','はい'],['d','f','いいえ'],['g','o','はい'],['g','h','いいえ'],['h','o2','いいえ'],['h','i','はい'],['i','k'],['k','k2','はい'],['k','z','いいえ'],['k2','z','','t']]}};
 const PREP={
+ plan:{sn:'個別避難計画',n:'個別避難計画を作成済み(手助けが要る人)',p:15.1,s:[['内閣府・消防庁 R8','https://www.bousai.go.jp/taisaku/hisaisyagyousei/pdf/r8chosa1.pdf']],x:'作成済み 101万人 / 対象 670万人',ok:'誰と、どこへ、どう逃げるかが先に決まっている',ng:'その場で助ける人を探すことになる'},
  furn:{sn:'家具を固定',n:'家具・家電を固定',p:37.6,s:[['内閣府 世論調査 R7','https://survey.gov-online.go.jp/public_safety/202510/r07/r07-bousai/index.html'],['負傷の原因：内閣府 教訓情報資料集','https://www.bousai.go.jp/kyoiku/kyokun/hanshin_awaji/data/detail/1-1-2.html']],ok:'下敷きになる、出口がふさがるのを防ぐ',ng:'阪神・淡路のけがの多くは、家具の転倒、家屋の倒壊、落下物など'},
  seis:{sn:'耐震性あり',n:'住宅が耐震性あり',p:90,s:[['国交省 2023年推計','https://www.mlit.go.jp/policy/shingikai/content/001885273.pdf'],['死因：国交省(警察庁調べ)','https://www.mlit.go.jp/jutakukentiku/build/taishin/01higai.pdf']],ok:'倒れず、在宅避難の候補になる',ng:'耐震性不十分は約570万戸。阪神・淡路の死者の約88%が家屋・家具の倒壊による圧迫死'},
  kan:{sn:'感震ブレーカー',n:'感震ブレーカーを設置',p:6.0,s:[['内閣府 世論調査 R7','https://survey.gov-online.go.jp/public_safety/202510/r07/r07-bousai/index.html'],['火災：内閣官房の資料','https://www.cas.go.jp/jp/seisaku/suisinkaigi/joukyou_dai16/shiryou6.pdf']],ok:'揺れで電気を止め、通電火災を防ぐ',ng:'電気が原因の火災は、阪神・淡路で約6割、東日本で5割強'},
@@ -985,84 +899,125 @@ const PREP={
  haz:{sn:'危険箇所を確認',n:'危ない場所(浸水など)を確認',p:30.5,s:[['内閣府 世論調査 R7','https://survey.gov-online.go.jp/public_safety/202510/r07/r07-bousai/index.html']],ok:'自宅が区域かどうかで迷わず判断できる',ng:'区域内と気づかず、逃げ遅れる'},
  early:{sn:'国の仮定:すぐ避難',n:'国の仮定：すぐ避難',p:20,as:1,s:[['国の想定 2025年','https://scienceportal.jst.go.jp/stories/20250401_e01/'],['宮崎県 2026年','https://www.pref.miyazaki.lg.jp/documents/106883/106883_20260330104518-1.pdf']],x:'計算のために置かれた値で、実際に備えている人の割合ではない',ok:'国の試算で津波の死者 9.4万人。宮崎県の試算で死者 約5,400人',ng:'国の試算で津波の死者 21.5万人。宮崎県の試算で死者 約2.1万人'},
  routeF:{sn:'経路を決めた',n:'避難場所・経路を決めた(風水害)',p:34.6,s:[['内閣府 世論調査 R7','https://survey.gov-online.go.jp/public_safety/202510/r07/r07-bousai/index.html']],ok:'早めに立ち退ける',ng:'暗くなってから・水が来てから動くことになる'}};
-let fk='eq',fHi=0,fApp=false,fSel=null;
-try{fApp=localStorage.getItem('tuApp')==='1'}catch(e){}
+FL.hm={l:'在宅避難',n:{
+  a:[1,0,'s','自宅で過ごすと\n決めた'],
+  b:[1,1,'a','水・食料を\n3日分以上',[5],,'飲料水は1人1日3リットルを3日分、食料も3日分',['K'],'人数で量が変わる','d-water'],
+  c:[1,2,'q','停電する？',[5]],c2:[2,2,'a','明かり・予備電池\n発電機は屋外だけ',[5],,'発電機は屋内・車内・テント内では絶対に使わない',['CA'],'明かりと予備電池は自分の整理'],
+  d:[1,3,'q','断水・下水が\n使えない？',[5]],d2:[2,3,'a','携帯トイレ',[5],'stock','携帯トイレを備蓄しておきたい物に挙げている',['K'],'人数と日数で数が変わる'],
+  e:[1,4,'q','浸水で\n孤立する？',[2]],e2:[2,4,'a','水が引くまでの分を\n上の階に置く',[2,5],,'水が引くまで我慢でき、水・食料などの備えが十分にあること',['GF'],'浸水が続く日数はハザードマップで確かめる'],
+  f:[1,5,'q','高い階で\nエレベーターが\n止まる？',[2]],f2:[2,5,'a','水を階段で運ぶ\n容器と袋',[6],,'',[],'小分けにして背負う。手助けが要る人は先に相談'],
+  g:[1,6,'q','火山灰が降る？',[9]],g2:[2,6,'a','マスク・すき間を\nふさぐテープ',[5],,'窓やドアを閉め、すき間や通気口をふさぐ。外ではマスク',['AL'],'配送が滞り、物が買えない'],
+  h:[1,7,'q','暑い・寒い\n時期？',[9]],h2:[2,7,'a','涼しい所を決める\n防寒具を置く',[3,5],,'暑さ指数31以上は危険。涼しい室内へ移る',['WB'],'エアコンが使えない。寒さの公式の数値は確認できていない'],
+  i:[1,8,'q','医療機器・薬が\n必要？',[5]],i2:[2,8,'a','予備電源・薬・\n連絡先',[5],,'外部バッテリー、車からの電源などで備える',['ME'],'電池の残り時間'],
+  j:[1,9,'q','家族・季節・\n災害の情報が\n変わった？',[5,9],,'',[],'品目と制度は数年ごと、量と種類は季節や家族、使う順番は災害中にすぐ変わる(自分の整理)'],
+  j2:[2,9,'a','量と順番を\n見直す',[5],,'',[],'期限切れもここで確かめる'],
+  k:[1,10,'h','在宅避難を続ける',[7],'anpi']},
+ e:[['a','b'],['b','c'],...['cd','de','ef','fg','gh','hi','ij'].flatMap(([x,y])=>[[x,x+'2','はい'],[x,y,'いいえ'],[x+'2',y,'','t']]),['j','j2','はい'],['j','k','いいえ'],['j2','k','','t']]};
+const MAPS={
+ st:{n:{
+  a:[1,0,'s','避難に何分\nかかるか知りたい',,,,,,'D-sum'],
+  b:[1,1,'q','家の中の時間を\n測った研究は\n十分ある？',,,,,,'D-research'],
+  b2:[2,1,'a','ある部分は使う\n(訓練・屋外)',,,,,,'D-research'],
+  c:[1,2,'a','4つの課題に\n分ける',,,,,,'D-kadai'],
+  d:[1,3,'a','実験1：60回歩く\n(まだ)',,,,,,'D-experiment'],
+  d2:[2,3,'a','今ある記録5件と\n分析画面',,,,,,'D-analysis'],
+  d0:[0,3,'a','現在の状況と\n相談したいこと',,,,,,'D-status'],
+  e:[1,4,'q','20回中16回以上、\n1秒か10%以内で\n測れた？',,,,,,'D-experiment'],
+  e2:[2,4,'a','測り方を直して\nもう一度',,,,,,'D-experiment'],
+  f:[1,5,'a','参加者を募り、\n判断と行動を調べる',,,,,,'D-kadai'],
+  g:[1,6,'a','地域で実証する',,,,,,'D-kadai'],
+  h:[1,7,'o','必要な人に届ける\n(事業へ)']},
+  e:[['a','b'],['b','b2','ある'],['b','c','足りない'],['c','d'],['d2','d'],['d0','d'],['d','e'],['e','e2','いいえ'],['e2','d','','u'],['e','f','はい'],['f','g'],['g','h']]},
+ bz:{n:{
+  a:[1,0,'s','家ごとに\n測った値',,,,,,'D-data'],
+  b:[1,1,'a','本人・家族に返す\n0円 / 月300円',,,,,,'D-plan'],
+  c:[1,2,'q','本人が同意した？',,,,,,'D-data'],
+  c2:[2,2,'h','スマホの中だけで\n使う',,,,,,'D-data'],
+  d:[1,3,'a','粗い区画で\nまとめる',,,,,,'D-data'],
+  e:[1,4,'q','計画づくりが\n制度で決まって\nいる相手？',,,,,,'D-plan'],
+  e2:[2,4,'o','市区町村\n1団体 年120万円',,,,,,'D-plan'],
+  f:[1,5,'q','建物ごとに\nまとめて\n使える？',,,,,,'D-plan'],
+  f2:[2,5,'o','マンション\n1戸 年1,000円',,,,,,'D-plan'],
+  g:[1,6,'a','県・国・保険など\n(需要は未確認)',,,,,,'D-plan'],
+  h:[1,7,'a','研究に合わせて\n段階で広げる',,,,,,'D-spread'],
+  i:[1,8,'q','続けられる\n収入になる？\n(年 約3.7億円)',,,,,,'D-money'],
+  i2:[2,8,'a','価格と導入率を\n見直す',,,,,,'D-money'],
+  j:[1,9,'o','社会全体の効果\n年 約87億円',,,,,,'D-effect'],
+  j0:[0,9,'a','ほかのお金と\n大きさを比べる',,,,,,'D-compare']},
+  e:[['a','b'],['b','c'],['c','c2','いいえ'],['c','d','はい'],['d','e'],['e','e2','はい'],['e','f','いいえ'],['f','f2','はい'],['f','g','いいえ'],['g','h'],['h','i'],['i','i2','いいえ'],['i','j','はい'],['j','j0']]}};
+const HASH={focus1:['why','fl','e','ts'],target:['why'],flow:['why'],research:['study','st','b'],experiment:['study','st','d'],analysis:['study','st','d2'],status:['study','st','d0'],data:['biz','bz','a'],'plan-tab':['biz','bz','e'],money:['biz','bz','i'],spread:['biz','bz','h']};
+let fk='eq',fApp=true,PS=null,held=null;
+try{fApp=localStorage.getItem('tuApp2')!=='0'}catch(e){}
 const srcL=k=>`<a class="ev pol" href="${esc(URLS[k][1])}" target="_blank" rel="noopener"><b>出典</b>${esc(URLS[k][0])}</a>`;
 const goOf=t=>{const m=/(津波|停電|地震)の流れ/.exec(t);return m?{津波:'ts',停電:'po',地震:'eq'}[m[1]]:''};
 const specHTML=n=>{const v=VAL[n-1];return `<div class="ap"><div class="apt"><b class="bd">${n}</b>${esc(v.t)}</div><dl><dt>取れるデータ</dt><dd>${esc(v.get)}</dd><dt>応答時間</dt><dd><b>${esc(v.rt)}</b></dd><dt>必要な精度</dt><dd><b>${esc(v.ac)}</b></dd><dt>理由</dt><dd>${esc(v.why)}</dd><dt>今の状況</dt><dd>${esc(v.now)}</dd></dl></div>`};
-function showNode(k){
- const p=$('nodeP');fSel=k;if(!k){p.hidden=true;return}
- const [,,ty,tx,ap,pr,cr,sr,as]=FL[fk].n[k],q=pr&&PREP[pr],go=goOf(tx),app=ap||[];
- p.innerHTML=`<div class="nph"><span class="npk ${ty}">${{s:'始まり',q:'判断',a:'行動',o:'避難先・次へ',h:'在宅避難'}[ty]}</span><b>${esc(tx.replace(/\n/g,ty==='q'?'':' '))}</b><button type="button" class="npx" aria-label="閉じる">×</button></div>
- ${cr?`<h4>${ty==='q'?'判断の基準':'公式の内容'}</h4><p>${esc(cr)}</p><div class="evs">${sr.map(srcL).join('')}</div>`:ty==='q'||ty==='a'?'<p class="cap">公式の基準は確認できていない(自分の整理)</p>':''}
- ${as?`<h4>必要な想定</h4><p>${esc(as)}</p>`:''}
- ${q?`<h4>備え</h4><p>${esc(q.n)} <b>${q.p}%</b>${q.as?'(計算上の仮定)':''}</p>`:''}
- ${app.length?`<h4>アプリの設計</h4>${fApp?app.map(specHTML).join(''):`<button type="button" class="btn" id="npA">アプリの設計を表示</button>`}`:'<p class="cap">ここではアプリを使わない(本人や専門家が判断する)</p>'}
- ${go?`<button type="button" class="btn" id="npG">${esc(FL[go].l)}の図を開く</button>`:''}`;
- p.hidden=false;p.scrollTop=0;p.classList.toggle('lf',FL[fk].n[k][0]>=2);
- p.querySelector('.npx').onclick=()=>{fSel=null;drawFlow()};
+const prepHTML=k=>{const q=PREP[k];return `<h4>備え</h4><p>${esc(q.n)} <b>${q.p}%</b>${q.as?'':` ／ 備えていない ${num(100-q.p,1)}%`}</p>${q.x?`<p class="cap">${esc(q.x)}</p>`:''}<div class="po ok"><b>${q.as?'すぐ避難が70%の場合':'備えていた'}</b>${esc(q.ok)}</div><div class="po ng"><b>${q.as?'すぐ避難が20%の場合':'いなかった'}</b>${esc(q.ng)}</div><div class="evs">${q.s.map(([l,u])=>`<a class="ev" href="${esc(u)}" target="_blank" rel="noopener"><b>根拠</b>${esc(l)}</a>`).join('')}</div>`};
+const KIND={s:'始まり',q:'判断',a:'行動',o:'行き先',h:'在宅避難'};
+function putBack(){if(held){$('store').append(held);held=null}}
+function fillP(kind,ty,title,html,d,left){const p=$('nodeP');putBack();
+ p.innerHTML=`<div class="nph"><span class="npk ${ty}">${esc(kind)}</span><b>${esc(title)}</b><button type="button" class="npx" aria-label="閉じる">×</button></div>${html}`;
+ const e=d&&$(d);if(e){p.append(e);held=e}
+ p.className='nodep'+(d&&d[0]==='D'?' wide':'')+(left?' lf':'');p.hidden=false;p.scrollTop=0;document.body.style.paddingBottom='70vh';p.querySelector('.npx').onclick=closeP}
+function closeP(){putBack();$('nodeP').hidden=true;document.body.style.paddingBottom='';PS=null;paint()}
+function pick(own,k){if(PS&&PS.own===own&&PS.k===k)return closeP();PS={own,k};paint();showP()}
+function showP(){if(!PS)return;const {own,k}=PS;
+ if(own==='sk')return showCol(k);
+ const F=own==='fl'?FL[fk]:MAPS[own],[c,,ty,tx,ap,pr,cr,sr,as,d]=F.n[k],app=ap||[],go=own==='fl'?goOf(tx)||(ty==='h'&&fk!=='hm'?'hm':''):'';
+ fillP(own==='st'&&ty==='o'?'次へ':own==='bz'&&ty==='h'?'本人だけ':KIND[ty],ty,tx.replace(/\n/g,ty==='q'?'':' '),own!=='fl'?(own==='st'&&k==='h'?'<button type="button" class="btn" id="npB">事業の図を開く</button>':''):
+ `${cr?`<h4>${ty==='q'?'判断の基準':'公式の内容'}</h4><p>${esc(cr)}</p><div class="evs">${sr.map(srcL).join('')}</div>`:ty==='q'||ty==='a'?'<p class="cap">公式の基準ではなく、自分の整理</p>':''}${as?`<h4>必要な想定</h4><p>${esc(as)}</p>`:''}${pr?prepHTML(pr):''}${app.length?`<h4>アプリの設計</h4>${fApp?'<p class="cap">応答時間と精度は目標(多くは仮定)。記録の回数とGPSの誤差は実測</p>'+app.map(specHTML).join(''):'<button type="button" class="btn" id="npA">アプリの設計を表示</button>'}`:'<p class="cap">ここではアプリを使わない</p>'}${go?`<button type="button" class="btn" id="npG" style="margin-top:12px">${esc(FL[go].l)}の図を開く</button>`:''}`,d,c>=2&&own==='fl');
  if($('npA'))$('npA').onclick=()=>setApp(true);
- if($('npG'))$('npG').onclick=()=>{fk=go;fSel=null;drawFlow();$('flowSel').scrollIntoView({block:'start'})};
+ if($('npB'))$('npB').onclick=()=>{closeP();location.hash='biz'};
+ if($('npG'))$('npG').onclick=()=>{fk=go;closeP();$('flowSel').scrollIntoView({block:'start'})};
 }
-function setApp(v){fApp=v;try{localStorage.setItem('tuApp',v?'1':'0')}catch(e){}drawFlow()}
-function drawFlow(){
- const F=FL[fk],CW=246,RH=164,box=t=>t==='q'?[208,124]:[164,72],pos={};let mc=0,mr=0;const c0=Math.min(...Object.values(F.n).map(n=>n[0]));
+function setApp(v){fApp=v;try{localStorage.setItem('tuApp2',v?'1':'0')}catch(e){}paint();showP()}
+function graph(sv,F,own,app){
+ const CW=246,RH=app?180:164,box=t=>t==='q'?[208,124]:[164,72],pos={};let mc=0,mr=0;const c0=Math.min(...Object.values(F.n).map(n=>n[0]));
  for(const k in F.n){const[c,r,t]=F.n[k],[w,h]=box(t);pos[k]={cx:150+(c-c0)*CW,cy:76+r*RH,w,h};mc=Math.max(mc,c-c0);mr=Math.max(mr,r)}
- const W=150+mc*CW+150,H=76+mr*RH+104,sv=$('flowSvg');
- sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.style.width='100%';sv.style.maxWidth=W+'px';sv.style.minWidth=Math.round(W*.72)+'px';sv.style.margin='0 auto';
- let lab='',g='<defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4b5563"/></marker></defs>';
+ const W=150+mc*CW+150,H=76+mr*RH+(app?104:66);
+ sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.style.cssText=`width:100%;max-width:${W}px;min-width:${Math.round(W*.72)}px;margin:0 auto`;
+ const mid='fa'+own;let lab='',g=`<defs><marker id="${mid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4b5563"/></marker></defs>`;
  F.e.forEach(([a,b,l,m])=>{const A=pos[a],B=pos[b];let d,lx,ly;const dir=B.cx>A.cx?1:-1;
   if(m==='l'){const x=Math.min(A.cx-A.w/2,B.cx-B.w/2)-36;d=`M${A.cx-A.w/2} ${A.cy}H${x}V${B.cy}H${B.cx-B.w/2-3}`;lx=x-6;ly=A.cy-8}
   else if(m==='t'){const y=B.cy-B.h/2-14;d=`M${A.cx} ${A.cy+A.h/2}V${y}H${B.cx}V${B.cy-B.h/2-3}`}
+  else if(m==='u'){const x=A.cx+A.w/2+26,y=B.cy-B.h/2-20;d=`M${A.cx+A.w/2} ${A.cy}H${x}V${y}H${B.cx}V${B.cy-B.h/2-3}`}
   else if(A.cx===B.cx){d=`M${A.cx} ${A.cy+A.h/2}V${B.cy-B.h/2-3}`;lx=A.cx+8;ly=A.cy+A.h/2+18}
   else if(A.cy===B.cy){d=`M${A.cx+dir*A.w/2} ${A.cy}H${B.cx-dir*(B.w/2+3)}`;lx=A.cx+dir*(A.w/2+6);ly=A.cy-8}
   else{d=`M${A.cx+dir*A.w/2} ${A.cy}H${B.cx}V${B.cy-B.h/2-3}`;lx=A.cx+dir*(A.w/2+6);ly=A.cy-8}
-  g+=`<path d="${d}" fill="none" stroke="#4b5563" stroke-width="2" stroke-linejoin="round" marker-end="url(#fa)"/>`;
+  g+=`<path d="${d}" fill="none" stroke="#4b5563" stroke-width="2" stroke-linejoin="round" marker-end="url(#${mid})"/>`;
   if(l)lab+=`<text x="${lx}" y="${ly}" text-anchor="${m==='l'||A.cx!==B.cx&&dir<0?'end':'start'}" font-size="13" paint-order="stroke" stroke="#fff" stroke-width="4" font-weight="800" fill="#374151">${esc(l)}</text>`});
  const ST={s:['#7db7f0','#111827'],o:['#7db7f0','#111827'],h:['#1f4e8c','#fff'],a:['#93cf96','#111827'],q:['#ffd95a','#111827']};
- const used=new Set(),usedP=[];
- for(const k in F.n){const[,,ty,tx,bd,pr]=F.n[k],P=pos[k],[f,tc]=ST[ty],x=P.cx-P.w/2,y=P.cy-P.h/2,sel=fSel===k,go=goOf(tx),hot=fHi&&(bd||[]).includes(fHi);
-  const sk=sel||hot?'#c2410c':go?'#1f4e8c':'none',at=`fill="${f}" stroke="${sk}" stroke-width="${sel||hot?4:2.5}"`;
+ for(const k in F.n){const[,,ty,tx,bd,pr]=F.n[k],P=pos[k],[f,tc]=ST[ty],x=P.cx-P.w/2,y=P.cy-P.h/2,sel=PS&&PS.own===own&&PS.k===k,go=own==='fl'&&goOf(tx);
+  const at=`fill="${f}" stroke="${sel?'#c2410c':go?'#1f4e8c':'none'}" stroke-width="${sel?4:2.5}"`;
   g+=`<g class="nd" data-k="${k}" tabindex="0" role="button" aria-label="${esc(tx.replace(/\n/g,''))}の詳しい内容">`+(ty==='q'?`<path d="M${P.cx} ${y}L${P.cx+P.w/2} ${P.cy}L${P.cx} ${y+P.h}L${x} ${P.cy}Z" ${at} stroke-linejoin="round"/>`:`<rect x="${x}" y="${y}" width="${P.w}" height="${P.h}" rx="${ty==='a'?3:36}" ${at}/>`);
   const L=tx.split('\n');L.forEach((ln,i)=>g+=`<text x="${P.cx}" y="${P.cy+(i-(L.length-1)/2)*17+5}" text-anchor="middle" font-size="13" font-weight="700" fill="${tc}">${esc(ln)}</text>`);
   g+='</g>';
-  if(pr){const q=PREP[pr],yy=y+P.h+6,bx=P.cx-124;if(!usedP.includes(pr))usedP.push(pr);
-   g+=`<g class="pb"><rect x="${bx}" y="${yy}" width="112" height="7" rx="3.5" fill="${q.as?'#e5e7eb':'#f5c9c4'}"/><rect x="${bx}" y="${yy}" width="${(1.12*q.p).toFixed(1)}" height="7" rx="3.5" fill="${q.as?'#6b7280':'#2fa58c'}"/><text x="${bx}" y="${yy+20}" font-size="11" font-weight="700" fill="#374151" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(q.sn)} <tspan font-weight="800" fill="#17785f">${q.p}%</tspan></text></g>`}
-  (bd||[]).forEach((n,i)=>{used.add(n);const cx=ty==='q'?P.cx+42+i*25:P.cx+P.w/2-14-i*25,cy=ty==='q'?P.cy-P.h/2+12:y;
-   if(fApp)g+=`<g class="bdg" data-n="${n}"><circle cx="${cx}" cy="${cy}" r="11" fill="#c2410c" stroke="#fff" stroke-width="2"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${n}</text></g>`;
-   if(fApp&&i===0){const s=SPECT[n];g+=`<text x="${P.cx+14}" y="${y+P.h+(ty==='q'?6:14)}" font-size="11" font-weight="700" fill="#9a3412" paint-order="stroke" stroke="#fff" stroke-width="3"><tspan x="${P.cx+(ty==='q'?54:46)}">応答 ${esc(s[0])}</tspan><tspan x="${P.cx+(ty==='q'?54:46)}" dy="14">精度 ${esc(s[1])}</tspan></text>`}})}
+  if(pr){const q=PREP[pr],yy=y+P.h+6,bx=P.cx-124;
+   g+=`<g><rect x="${bx}" y="${yy}" width="112" height="7" rx="3.5" fill="${q.as?'#e5e7eb':'#f5c9c4'}"/><rect x="${bx}" y="${yy}" width="${(1.12*q.p).toFixed(1)}" height="7" rx="3.5" fill="${q.as?'#6b7280':'#2fa58c'}"/><text x="${bx}" y="${yy+20}" font-size="11" font-weight="700" fill="#374151" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(q.sn)} <tspan font-weight="800" fill="#17785f">${q.p}%</tspan></text></g>`}
+  if(app&&bd)bd.forEach((n,i)=>{const cx=ty==='q'?P.cx+42+i*25:P.cx+P.w/2-14-i*25,cy=ty==='q'?y+12:y;
+   g+=`<g class="bdg"><circle cx="${cx}" cy="${cy}" r="11" fill="#c2410c" stroke="#fff" stroke-width="2"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${n}</text></g>`;
+   if(!i){const s=SPECT[n],sx=P.cx+(ty==='q'?54:22),sy=y+P.h+(ty==='q'?0:14);g+=`<text x="${sx}" y="${sy}" font-size="11" font-weight="700" fill="#9a3412" paint-order="stroke" stroke="#fff" stroke-width="3">${[`${s[2]}`,`応答 ${s[0]}`,`精度 ${s[1]}`].map((t,j)=>`<tspan x="${sx}" dy="${j?13:0}">${esc(t)}</tspan>`).join('')}</text>`}})}
  sv.innerHTML=g+lab;
- if(sv.dataset.k!==fk){sv.dataset.k=fk;const w=sv.parentElement;w.scrollLeft=pos.a.cx/W*w.scrollWidth-w.clientWidth/2}
- const pick=e=>{const k=e.currentTarget.dataset.k;fSel=fSel===k?null:k;drawFlow()};
- sv.querySelectorAll('.nd').forEach(e=>{e.onclick=pick;e.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();pick(v)}}});
- $('prepCards').innerHTML=usedP.map(k=>{const q=PREP[k];return `<div class="pc"><div class="pt">${esc(q.n)}</div><div class="pbar"${q.as?' style="background:#e5e7eb"':''}><i style="width:${q.p}%${q.as?';background:#9ca3af':''}"></i></div>${q.as?'':`<div class="pn"><b>${q.p}%</b> 備えている ／ <b class="r">${num(100-q.p,1)}%</b> 備えていない</div>`}${q.x?`<div class="cap">${esc(q.x)}</div>`:''}<div class="po ok"><b>${q.as?'すぐ避難が70%の場合':'備えていた'}</b>${esc(q.ok)}</div><div class="po ng"><b>${q.as?'すぐ避難が20%の場合':'いなかった'}</b>${esc(q.ng)}</div><div class="evs">${q.s.map(([l,u])=>`<a class="ev" href="${esc(u)}" target="_blank" rel="noopener"><b>根拠</b>${esc(l)}</a>`).join('')}</div></div>`}).join('');
+ const id=own+(own==='fl'?fk:'');if(sv.dataset.k!==id&&sv.clientWidth){sv.dataset.k=id;const w=sv.parentElement;w.scrollLeft=pos.a.cx/W*w.scrollWidth-w.clientWidth/2}
+ sv.querySelectorAll('.nd').forEach(e=>{const go=()=>pick(own,e.dataset.k);e.onclick=go;e.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();go()}}});
+}
+function paint(){
+ graph($('flowSvg'),FL[fk],'fl',fApp);graph($('stSvg'),MAPS.st,'st');graph($('bzSvg'),MAPS.bz,'bz');
  $('flowSel').innerHTML=Object.keys(FL).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===fk}">${FL[k].l}</button>`).join('');
- $('flowSel').querySelectorAll('button').forEach(b=>b.onclick=()=>{fk=b.dataset.k;fHi=0;fSel=null;drawFlow()});
+ $('flowSel').querySelectorAll('button').forEach(b=>b.onclick=()=>{fk=b.dataset.k;if(PS)closeP();else paint()});
  $('appT').setAttribute('aria-pressed',fApp);$('appT').textContent=fApp?'アプリの設計を隠す':'アプリの設計を表示';$('appT').onclick=()=>setApp(!fApp);
- $('critL').innerHTML=Object.keys(F.n).filter(k=>F.n[k][2]==='q').map(k=>{const n=F.n[k];return `<li><b>${esc(n[3].replace(/\n/g,''))}</b><span>${esc(n[6])}</span><div class="evs">${n[7].map(srcL).join('')}</div></li>`}).join('');
- $('flowVals').innerHTML=VAL.filter(v=>used.has(v.n)).map(v=>`<button type="button" class="vc${fHi===v.n?' hi':''}" data-n="${v.n}" aria-pressed="${fHi===v.n}"><span class="vt"><b class="bd">${v.n}</b>${esc(v.t)}</span><span class="vd"><b>データ</b>${esc(v.d)}</span><span class="vd"><b>応答</b>${esc(v.rt)}</span><span class="vd"><b>精度</b>${esc(v.ac)}</span><span class="vs ${v.s}">${esc(v.sl)}</span></button>`).join('');
- $('flowVals').querySelectorAll('.vc').forEach(e=>e.onclick=()=>{fHi=fHi===+e.dataset.n?0:+e.dataset.n;drawFlow()});
- showNode(fSel);
 }
-addEventListener('keydown',e=>{if(e.key==='Escape'&&fSel){fSel=null;drawFlow()}});
-drawFlow();
-
-const SIT=[['el','停電'],['wa','断水・下水が使えない'],['fl','浸水で孤立(上の階)'],['hi','高い階でエレベーター停止'],['as','火山灰'],['ho','暑い時期'],['co','寒い時期'],['me','医療機器・薬が必要']];
-const NEED=[
- {t:(p,d)=>`飲料水 ${p*d*3}リットル`,d:'1人1日3リットル',on:'*',s:'K'},{t:(p,d)=>`食料 ${p}人×${d}日分`,d:'ふだん食べる物を多めに買い、使った分を足す',on:'*',s:'K'},
- {t:()=>'携帯トイレ',d:'水が流れなくても使える',on:['wa','fl','hi'],s:'K'},{t:()=>'明かり・スマホの予備電池',d:'情報と連絡を保つ',on:['el','fl','hi']},
- {t:()=>'水が引くまでの日数分',d:'浸水が続く時間をハザードマップで確かめ、日数を延ばす',on:['fl'],s:'GF'},{t:()=>'上の階に置いた備蓄',d:'1階に置くと水につかる',on:['fl']},
- {t:()=>'水を階段で運ぶ手段',d:'小分けの容器、背負える袋',on:['hi']},{t:()=>'マスク・すき間をふさぐテープ',d:'窓やドアを閉め、すき間や通気口をふさぐ',on:['as'],s:'AL'},
- {t:()=>'涼しくする物・移る先',d:'暑さ指数31以上では、涼しい室内へ移る',on:['ho'],s:'WB'},{t:()=>'電気を使わない防寒具',d:'毛布、上着、カイロ',on:['co']},
- {t:()=>'医療機器の予備電源・薬',d:'外部バッテリー、車からの電源、連絡先',on:['me'],s:'ME'},{t:()=>'発電機は屋外だけ',d:'屋内・車内・テント内では使わない',on:['el'],s:'CA'}];
-const hm={s:['el','wa'],p:3,d:3};
-function drawHome(){
- $('hmS').innerHTML=SIT.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${hm.s.includes(k)}">${l}</button>`).join('');
- $('hmS').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;hm.s=hm.s.includes(k)?hm.s.filter(x=>x!==k):[...hm.s,k];drawHome()});
- $('hmPv').textContent=hm.p+'人';$('hmDv').textContent=hm.d+'日';
- $('hmN').innerHTML=NEED.filter(n=>n.on==='*'||n.on.some(k=>hm.s.includes(k))).map(n=>`<div class="pc"><div class="pt">${esc(n.t(hm.p,hm.d))}</div><div class="cap">${esc(n.d)}</div><div class="evs">${n.s?srcL(n.s):'<span class="ev own"><b>自分の整理</b></span>'}</div></div>`).join('');
-}
-$('hmP').oninput=e=>{hm.p=+e.target.value;drawHome()};$('hmD').oninput=e=>{hm.d=+e.target.value;drawHome()};drawHome();
+addEventListener('keydown',e=>{if(e.key==='Escape'&&PS)closeP()});
+const hmW=()=>{const p=+$('hmP').value,d=+$('hmD').value;$('hmPv').textContent=p+'人';$('hmDv').textContent=d+'日';$('hmO').textContent=`飲料水 ${p*d*3}リットル ・ 食料 ${p}人×${d}日分`};
+$('hmP').oninput=$('hmD').oninput=hmW;hmW();
+let SK=null;
+function showCol(k){const {steps,V,X}=SK,i=steps.findIndex(s=>s.k===k),tot=V[0][0],pc=v=>num(v/tot*100,1)+'%',c=CB[k],t=TIME.find(x=>x.k===k);
+ const nat=()=>{let a=0,b=0;areaIdx().forEach(q=>HH.prefs[q].hh.forEach((h,j)=>{if(h){a+=h*condP(k,q,j);b+=h}}));return num(a/b*100,1)+'%'};
+ const row=(a,b)=>`<div class="kv"><span>${a}</span><b>${b}</b></div>`,here=row('ここまで残る',`${man(V[i][0])}世帯・${man(V[i][1])}人(${pc(V[i][0])})`);
+ const lastC=st.cond[st.cond.length-1]===k&&st.cond.length>1;
+ const h=c?row(`${esc(areaName())}で、この条件だけに当てはまる世帯`,nat())+here+(lastC?row('関係なしと考えて掛けた場合',pc(X.ind))+row('理屈の上でありうる幅',`${pc(X.lo)}〜${pc(X.hi)}`)+'<p class="cap">「ここまで残る」は、対策どうしの関係を世論調査の回答から求めて重ねた値</p>':'')+`<div class="evs">${['old','hi','solo'].includes(k)?`<a class="ev stat" href="${esc(HH.url)}" target="_blank" rel="noopener"><b>公的統計</b>住宅・土地統計調査 R5</a>`:`<a class="ev stat" href="${esc(EV.url)}" target="_blank" rel="noopener"><b>公的統計</b>内閣府 世論調査 R7</a>`}<span class="ev calc"><b>推計</b>都道府県への割り振り</span></div>`
+  :t?row('この時に災害が起きる確率',t.p+'%')+here+`<p class="cap">いつ災害が起きても同じとした時の見込み。${esc(t.n)}</p>`:here;
+ fillP('人数の図','a',(c?c.l:t?t.l:{all:'全世帯',type:'住宅の種類',dev:'使える端末がある世帯'}[k]),h,{all:'d-method',dev:'d-dev'}[k])}
+paint();
 
 const SP={years:['1年目','2年目','3年目','4年目','5年目'],rows:[
  {k:'city',l:'市町村',u:'団体',v:[2,10,50,110,174],per:500,perL:'人/団体(要支援者・家族・訓練の参加者)'},
@@ -1091,11 +1046,12 @@ function renderSpread(){
 }
 let lastPpl=0;
 const TABS=[...document.querySelectorAll('.toc [data-t]')];
-function showTab(id){const el=document.getElementById(id),t=el&&el.closest('.tab')||document.getElementById('why');TABS.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t.id));document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('on',s===t));return el&&el!==t&&el.closest('.tab')?el:null}
-const goHash=()=>{const el=showTab(location.hash.slice(1));if(el)el.scrollIntoView({behavior:'instant',block:'start'});else window.scrollTo({top:0,behavior:'instant'})};
+function showTab(id){TABS.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('on',e.id===id))}
+const goHash=()=>{const h=location.hash.slice(1),q=HASH[h];if(PS)closeP();if(q&&q[3])fk=q[3];showTab(q?q[0]:['why','study','biz'].includes(h)?h:'why');paint();
+ if(q&&q[1]){pick(q[1],q[2]);const e=$({fl:'flowSvg',st:'stSvg',bz:'bzSvg'}[q[1]]).querySelector(`.nd[data-k=${q[2]}]`);if(e)window.scrollTo({top:e.getBoundingClientRect().top+scrollY-(innerWidth>640?90:40),behavior:'instant'})}
+ else if(q)$(h).scrollIntoView({behavior:'instant',block:'start'});else window.scrollTo({top:0,behavior:'instant'})};
 TABS.forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.t);goHash()});
-showTab(location.hash.slice(1));if(location.hash)addEventListener('load',()=>setTimeout(goHash,0));addEventListener('hashchange',goHash);
-renderSliders();update();
+renderSliders();update();goHash();addEventListener('hashchange',goHash);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
