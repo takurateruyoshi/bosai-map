@@ -219,6 +219,8 @@ a.ev{text-decoration:underline;text-decoration-color:var(--gray);text-underline-
 <nav class="toc" role="tablist" aria-label="ページ"><button type="button" role="tab" data-t="why">なぜ必要か</button><button type="button" role="tab" data-t="study">研究</button><button type="button" role="tab" data-t="biz">ハッカソン・ビジコン</button></nav>
 
 <section class="tab" id="why">
+  <section class="sec" id="basic"><h2>災害対応の基本の流れ</h2><p class="cap">この企画が中心にするのは「一時避難」。押すと説明と根拠が出る。災害ごとの細かい流れは、下の「災害の時、どう判断するか」にある。</p>
+  <div class="wrap"><svg id="bsSvg" viewBox="0 0 1000 560" class="dia" role="group" aria-label="災害対応の基本の流れ"></svg></div></section>
   <section class="sec" id="target"><h2>対象になる人は、どこにどれだけいるか</h2>
   <section class="filters" aria-label="条件">
     <div class="f"><div class="lab">ユーザーの幅(端末)</div><div class="opt" id="fDev" role="group" aria-label="端末"></div></div>
@@ -238,6 +240,7 @@ a.ev{text-decoration:underline;text-decoration-color:var(--gray);text-underline-
   <div id="mkSvg"><h3 class="gh">普段</h3><div class="phs"><button type="button" class="nd phn" data-k="c"><span class="scr"><em>質問 3 / 17</em><strong>家の近くに、がけはありますか？</strong><u>はい</u><u>いいえ</u><u>分からない</u></span><b>1 家の条件に答える</b><small class="ok">質問はできた</small></button><button type="button" class="nd phn" data-k="d"><span class="scr"><em>あなたの家</em><strong>気をつける危険</strong><i class="w">洪水　上の階へ</i><i class="w">地震　机の下へ</i><i class="w">火災　すぐ外へ</i></span><b>2 自分の家の危険を見る</b><small class="ok">データはできた</small></button><button type="button" class="nd phn" data-k="e"><span class="scr"><em>記録の例</em><strong>部屋から外まで</strong><i>部屋→階段<q>8秒</q></i><i>階段<q>12秒</q></i><i>階段→外<q>15秒</q></i></span><b>3 避難の時間を測る</b><small class="">精度は未確認</small></button><button type="button" class="nd phn" data-k="f"><span class="scr"><em>備蓄の例</em><span class="pic"></span><strong>水 2L × 6本</strong><i>台所・床下収納</i><i>期限 2028年3月</i></span><b>4 備蓄を登録する</b><small class="">まだ</small></button><button type="button" class="nd phn" data-k="g"><span class="scr"><em>今月はこれだけ</em><strong>持ち出し袋を玄関の近くへ移す</strong><u class="p">移した</u><u>あとで</u></span><b>5 直す所を1つ決める</b><small class="">まだ</small></button></div><h3 class="gh">災害の時</h3><div class="phs"><button type="button" class="nd phn" data-k="r"><span class="scr"><em>何が起きた？</em><u>地震</u><u>津波</u><u>大雨</u><u>火事</u><u>停電</u></span><b>6 災害の種類を選ぶ</b><small class="">まだ</small></button><button type="button" class="nd phn" data-k="x"><span class="scr"><span class="run"><strong>取りに戻らず<br>逃げる</strong><i>玄関を出て高台へ</i></span></span><b>→ すぐ逃げる災害</b><small class="">まだ</small></button><button type="button" class="nd phn" data-k="y"><span class="scr"><em>何を探す？</em><u class="p">水</u><span class="pic"></span><strong>台所・床下収納</strong></span><b>→ 家で過ごす災害</b><small class="">まだ</small></button></div>
   <div class="more"><button type="button" class="nd btn" data-k="v">作る順番</button><button type="button" class="nd btn" data-k="n">作らないもの</button><button type="button" class="nd btn" data-k="q">どの災害ならすぐ逃げるか</button></div></div></section>
   <section class="sec"><details><summary>更新履歴</summary><ul class="log">
+      <li><b>2026-12-25</b> 「災害対応の基本の流れ」を一番上に追加した</li>
       <li><b>2026-12-25</b> 防災のハッカソン・コンテスト・表彰・自治体の実証を16件追加し、大会と公募を23件にした</li>
       <li><b>2026-12-25</b> 題名を「一時避難の備え」に変えた</li>
       <li><b>2026-12-25</b> 流れ図を「災害の時、どう判断するか」だけに絞った。研究は足りない所と進み具合、大会は締切順の日程表、お金は年ごとの表、作るものは画面の絵に変えた</li>
@@ -947,7 +950,25 @@ const MKD={
  y:['災害の時',[['見せるもの','水・トイレ・明かり・薬のボタン → 写真と場所'],['応答時間','1秒以内、通信なし'],['完成の条件','登録していない家族も、アプリを見て10秒以内に場所を答えられる'],['今の状況','未着手']],'浸水する階に置いた物には「水につかっているおそれ」と付ける。',[OWN,ASM]],
  z:['行き先',[['優先するもの','市町村の避難情報、気象庁の警報'],['アプリの役目','自分の家で何をするかを出すだけ']],'公的な発表とアプリの内容が違う時は、発表に従う。',[OWN]]};
 const mkHTML=c=>`${c[1].map(([a,b])=>`<div class="kv"><span>${a}</span><b>${b}</b></div>`).join('')}<h4>考え方</h4><p>${c[2]}</p><div class="evs">${c[3].map(([t,l,x,u])=>u?`<a class="ev ${t}" href="${u}" target="_blank" rel="noopener"><b>${l}</b>${x}</a>`:`<span class="ev ${t}"><b>${l}</b>${x}</span>`).join('')}</div>`;
-const HASH={make:['why'],focus1:['why','fl','e','ts'],target:['why'],flow:['why'],research:['study','st','b'],experiment:['study','st','d'],analysis:['study','st','d2'],status:['study'],data:['biz','bz','b0'],'plan-tab':['biz','bz','b2'],money:['biz','mn','k'],spread:['biz']};
+const HB='https://www.bousai.go.jp/taisaku/hinanbasyo.html',HF='https://www.bousai.go.jp/oukyu/hinanjouhou/r3_hinanjouhou_guideline/pdf/flow.pdf';
+const BE=[['a','b'],['b','c'],['c','d','はい'],['c','e','いいえ'],['d','f'],['e','g'],['f','g','','t'],['g','h','いいえ'],['g','i','はい']];
+const BT={a:['s','普段の備え'],b:['a','災害が起きる\nまず身を守る'],c:['q','ここに残ると\n危ない？'],d:['h','一時避難\n避難場所へ逃げる'],e:['a','家に残る'],f:['a','危険が去るまで\n待つ'],g:['q','家で\n暮らせる？'],h:['a','避難所で暮らす'],i:['a','在宅避難\n家で暮らす'],k:['o','元の生活に戻す']};
+const bsMap=(p,e)=>({n:Object.fromEntries(Object.entries(p).map(([k,[c,r]])=>[k,[c,r,...BT[k]]])),e:[...BE,...e]});
+const bsW=bsMap({a:[0,0],b:[1,0],c:[2,0],d:[3,0],e:[2,1],f:[3,1],g:[2,2],h:[3,2],i:[1,2],k:[2,3]},[['i','k','','t'],['h','k','','t']]);
+const bsN=bsMap({a:[0,0],b:[0,1],c:[0,2],d:[1,2],e:[0,3],f:[1,3],g:[0,4],h:[1,4],i:[0,5],k:[0,6]},[['i','k'],['h','k','','t']]);
+const bsQ=matchMedia('(max-width:640px)');MAPS.bs=bsQ.matches?bsN:bsW;bsQ.addEventListener('change',()=>{MAPS.bs=bsQ.matches?bsN:bsW;paint()});
+const BSD={
+ a:['普段',[['決めておくこと','避難先、逃げる経路、持って出る物'],['アプリ','家の条件、避難の時間、備蓄の場所を記録する']],'災害が起きてから決めると遅れる。',[OWN]],
+ b:['最初の行動',[['地震','机の下などで頭を守る'],['火災','すぐ外へ出る'],['海の近くで強い揺れ','揺れが収まったら、すぐ高い所へ']],'津波、土砂災害、火災などでは、ここで止まらず、すぐ次へ進む。',[OWN]],
+ c:['判断',[['危ない例','津波や土砂災害の区域、家が流される洪水、火災'],['残れることがある例','停電、大雪、浅い浸水']],'市町村の避難情報に従う。外へ出るほうが危ない時は、上の階など家の中の安全な所へ移る。',[['pol','公式','避難行動判定フロー',HF],OWN]],
+ d:['一時避難',[['目的','命を守る'],['行き先','避難場所(指定緊急避難場所)。災害の種類ごとに決まっている'],['備蓄がある避難場所','25%(28府県・424市町村の回答)']],'この企画の中心。部屋から避難場所までの時間を測り、何を持って出るかを決めておく。備蓄がない所が多いので、行けば物があるとは考えない。',[['pol','公式','避難場所に関すること',HB],['stat','国の調査','避難場所の備蓄','https://www.bousai.go.jp/jishin/pdf/r7_3shiryo1.pdf'],OWN]],
+ e:['家に残る',[['すること','避難情報を確かめ続ける'],['状況が変わったら','一時避難に切り替える']],'安全と決まったわけではない。',[OWN]],
+ f:['待つ',[['戻る時','警報や避難指示が解除されてから']],'津波は何度も来る。自分の判断で家に戻らない。',[OWN]],
+ g:['判断',[['確かめること','家が壊れていないか、火災や浸水の危険がないか'],['次に見ること','水・食料・トイレが足りるか']],'建物が安全かどうかは、アプリでは判定しない。',[OWN]],
+ h:['避難所',[['目的','しばらく暮らす'],['避難場所との違い','避難場所は命を守るために逃げ込む所。両方を兼ねる所もある']],'物資は市町村が備える。自治体は備蓄の状況を年1回公表する。',[['pol','公式','避難場所と避難所の違い',HB],['pol','公式','備蓄の公表(法改正の通知)','https://www.bousai.go.jp/taisaku/kihonhou/pdf/r7_07_sikoutuuti.pdf']]],
+ i:['在宅避難',[['水','1人1日3リットル'],['日数','最低3日分']],'家が安全で、備蓄がある時に選べる。',[['pol','公式','首相官邸 災害への備え','https://www.kantei.go.jp/jp/headline/bousai/sonae.html'],OWN]],
+ k:['元の生活へ',[['すること','片付け、家の修理、使った備蓄の買い足し']],'終わったら、普段の備えを見直す。',[OWN]]};
+const HASH={basic:['why'],make:['why'],focus1:['why','fl','e','ts'],target:['why'],flow:['why'],research:['study','st','b'],experiment:['study','st','d'],analysis:['study','st','d2'],status:['study'],data:['biz','bz','b0'],'plan-tab':['biz','bz','b2'],money:['biz','mn','k'],spread:['biz']};
 let fk='eq',fApp=true,PS=null,held=null;
 try{fApp=localStorage.getItem('tuApp2')!=='0'}catch(e){}
 const srcL=k=>`<a class="ev pol" href="${esc(URLS[k][1])}" target="_blank" rel="noopener"><b>出典</b>${esc(URLS[k][0])}</a>`;
@@ -965,7 +986,7 @@ function pick(own,k,el){if(PS&&PS.own===own&&PS.k===k&&PS.el===el)return closeP(
 function showP(){if(!PS)return;const {own,k}=PS;
  if(own==='sk')return showCol(k);
  const F=own==='fl'?FL[fk]:MAPS[own],[c,,ty,tx,ap,pr,cr,sr,as,d]=F.n[k],app=ap||[],go=own==='fl'?goOf(tx)||(ty==='h'&&fk!=='hm'?'hm':''):'';
- fillP(own==='st'?'研究':own==='bz'&&!CTD[k]?'資料':own==='mn'&&MTD[k]?MTD[k][0]:own==='mk'&&MKD[k]?MKD[k][0]:own==='bz'&&CTD[k]?CTD[k][0]:KIND[ty],ty,tx.replace(/\n/g,ty==='q'?'':' '),own!=='fl'?(own==='mn'&&MTD[k]?mtHTML(MTD[k]):own==='mk'&&MKD[k]?mkHTML(MKD[k]):own==='bz'&&CTD[k]?ctHTML(CTD[k]):''):
+ fillP(own==='st'?'研究':own==='bz'&&!CTD[k]?'資料':own==='mn'&&MTD[k]?MTD[k][0]:own==='mk'&&MKD[k]?MKD[k][0]:own==='bs'?BSD[k][0]:own==='bz'&&CTD[k]?CTD[k][0]:KIND[ty],ty,tx.replace(/\n/g,ty==='q'?'':' '),own!=='fl'?(own==='mn'&&MTD[k]?mtHTML(MTD[k]):own==='mk'&&MKD[k]?mkHTML(MKD[k]):own==='bs'?mkHTML(BSD[k]):own==='bz'&&CTD[k]?ctHTML(CTD[k]):''):
  `${cr?`<h4>${ty==='q'?'判断の基準':'公式の内容'}</h4><p>${esc(cr)}</p><div class="evs">${sr.map(srcL).join('')}</div>`:ty==='q'||ty==='a'?'<p class="cap">公式の基準ではなく、自分の整理</p>':''}${as?`<h4>必要な想定</h4><p>${esc(as)}</p>`:''}${pr?prepHTML(pr):''}${app.length?`<h4>アプリの設計</h4>${fApp?'<p class="cap">応答時間と精度は目標(多くは仮定)。記録の回数とGPSの誤差は実測</p>'+app.map(specHTML).join(''):'<button type="button" class="btn" id="npA">アプリの設計を表示</button>'}`:'<p class="cap">ここではアプリを使わない</p>'}${go?`<button type="button" class="btn" id="npG" style="margin-top:12px">${esc(FL[go].l)}の図を開く</button>`:''}`,d,c>=2&&own==='fl');
  if($('npA'))$('npA').onclick=()=>setApp(true);
  if($('npG'))$('npG').onclick=()=>{fk=go;closeP();$('flowSel').scrollIntoView({block:'start'})};
@@ -989,7 +1010,7 @@ function graph(sv,F,own,app){
  const ST={s:['#7db7f0','#111827'],o:['#7db7f0','#111827'],h:['#1f4e8c','#fff'],a:['#93cf96','#111827'],q:['#ffd95a','#111827']};
  for(const k in F.n){const[,,ty,tx,bd,pr]=F.n[k],P=pos[k],[f,tc]=ST[ty],x=P.cx-P.w/2,y=P.cy-P.h/2,sel=PS&&PS.own===own&&PS.k===k,go=own==='fl'&&goOf(tx);
   const at=`fill="${f}" stroke="${sel?'#c2410c':go?'#1f4e8c':'none'}" stroke-width="${sel?4:2.5}"`;
-  const can=own==='fl'||F.n[k][9];g+=(can?`<g class="nd" data-k="${k}" tabindex="0" role="button" aria-label="${esc(tx.replace(/\n/g,''))}の詳しい内容">`:'<g>')+(ty==='q'?`<path d="M${P.cx} ${y}L${P.cx+P.w/2} ${P.cy}L${P.cx} ${y+P.h}L${x} ${P.cy}Z" ${at} stroke-linejoin="round"/>`:`<rect x="${x}" y="${y}" width="${P.w}" height="${P.h}" rx="${ty==='a'?3:36}" ${at}/>`);
+  const can=own==='fl'||own==='bs'||F.n[k][9];g+=(can?`<g class="nd" data-k="${k}" tabindex="0" role="button" aria-label="${esc(tx.replace(/\n/g,''))}の詳しい内容">`:'<g>')+(ty==='q'?`<path d="M${P.cx} ${y}L${P.cx+P.w/2} ${P.cy}L${P.cx} ${y+P.h}L${x} ${P.cy}Z" ${at} stroke-linejoin="round"/>`:`<rect x="${x}" y="${y}" width="${P.w}" height="${P.h}" rx="${ty==='a'?3:36}" ${at}/>`);
   const L=tx.split('\n');L.forEach((ln,i)=>g+=`<text x="${P.cx}" y="${P.cy+(i-(L.length-1)/2)*17+5}" text-anchor="middle" font-size="13" font-weight="700" fill="${tc}">${esc(ln)}</text>`);
   g+='</g>';
   if(app&&bd)bd.forEach((n,i)=>{const cx=ty==='q'?P.cx+42+i*25:P.cx+P.w/2-14-i*25,cy=ty==='q'?y+12:y;
@@ -1000,7 +1021,7 @@ function graph(sv,F,own,app){
  sv.querySelectorAll('.nd').forEach(e=>{const go=()=>pick(own,e.dataset.k);e.onclick=go;e.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();go()}}});
 }
 function paint(){
- graph($('flowSvg'),FL[fk],'fl',fApp);for(const o of ['st','bz','mn','mk'])$(o+'Svg').querySelectorAll('.nd').forEach(e=>e.classList.toggle('sel',!!PS&&(PS.el?PS.el===e:PS.own===o&&PS.k===e.dataset.k)));
+ graph($('bsSvg'),MAPS.bs,'bs');if(MAPS.bs===bsN){const v=$('bsSvg');v.setAttribute('viewBox','40 30 444 1090');v.style.minWidth='0'}graph($('flowSvg'),FL[fk],'fl',fApp);for(const o of ['st','bz','mn','mk'])$(o+'Svg').querySelectorAll('.nd').forEach(e=>e.classList.toggle('sel',!!PS&&(PS.el?PS.el===e:PS.own===o&&PS.k===e.dataset.k)));
  $('flowSel').innerHTML=Object.keys(FL).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===fk}">${FL[k].l}</button>`).join('');
  $('flowSel').querySelectorAll('button').forEach(b=>b.onclick=()=>{fk=b.dataset.k;if(PS)closeP();else paint()});
  $('appT').setAttribute('aria-pressed',fApp);$('appT').textContent=fApp?'アプリの設計を隠す':'アプリの設計を表示';$('appT').onclick=()=>setApp(!fApp);
