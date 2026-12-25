@@ -185,7 +185,7 @@ a.ev{text-decoration:underline;text-decoration-color:var(--gray);text-underline-
 .dt{width:100%;min-width:640px;border-collapse:collapse;font-size:14px}.dt th,.dt td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}.dt th{font-size:12.5px;color:#4b5563}.dt a{color:var(--tealD);font-weight:700}
 .anf{width:100%;height:860px;border:1px solid var(--line);border-radius:16px;margin-top:14px;background:#fff}
 .nodep.wide{left:50%;right:auto;transform:translateX(-50%);width:min(940px,calc(100vw - 32px));max-height:70vh}.nodep.wide .h3{color:var(--ink)}.cl{cursor:pointer}.cl:hover{fill:rgba(47,165,140,.07)}.cl:focus{outline:none}.cl:focus-visible{stroke:#111827;stroke-width:3}
-.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.kv b{text-align:right;font-variant-numeric:tabular-nums}.nodep .po{margin-top:6px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.kv b{text-align:right;font-variant-numeric:tabular-nums}.nodep .po{margin-top:6px}.nodep .kv span{flex:0 0 auto;max-width:48%}
 @media(max-width:640px){.nodep.wide{left:0;right:0;transform:none;width:auto;max-height:70vh}}
 </style>
 </head>
@@ -220,7 +220,10 @@ a.ev{text-decoration:underline;text-decoration-color:var(--gray);text-underline-
   <p class="cap">図の中をタップすると、根拠と詳しい内容が出る。</p>
   <div class="wrap"><svg id="flowSvg" viewBox="0 0 1000 560" class="dia" role="group" aria-label="災害の状況ごとの避難の選択肢"></svg></div>
   <div class="legend"><span><i style="background:#7db7f0;border-radius:9px"></i>始まり・避難先</span><span><i style="background:#1f4e8c;border-radius:9px"></i>在宅避難</span><span><i style="background:#ffd95a;transform:rotate(45deg) scale(.8)"></i>判断</span><span><i style="background:#93cf96"></i>行動</span><span><i style="background:linear-gradient(90deg,#2fa58c 40%,#f5c9c4 40%)"></i>備えている割合</span><span><b class="bd">1</b>アプリの機能</span></div></section>
+  <section class="sec" id="make"><h2>何を作るか</h2><p class="cap">左の列は普段、右の列は災害の時に使う画面。タップすると、画面の中身・必要なデータ・精度・完成の条件が出る。</p>
+  <div class="wrap"><svg id="mkSvg" viewBox="0 0 1000 560" class="dia" role="group" aria-label="作るアプリの画面の流れ"></svg></div></section>
   <section class="sec"><details><summary>更新履歴</summary><ul class="log">
+      <li><b>2026-12-25</b> 「何を作るか」の図を追加した。6つの画面ごとに、必要なデータ・応答時間・精度・完成の条件が分かる</li>
       <li><b>2026-12-25</b> お金の流れの図を追加した。どの組織がいくら出すか、公募か相談か、段階ごとに出るお金と足りないお金が分かる</li>
       <li><b>2026-12-25</b> 情報を減らした。冒頭の絵、備えの割合の棒、研究のまとめ、相談したいこと、売上、お金の比較、社会全体の効果、広げる段階を外し、「事業」のタブを、これから出すハッカソン・ビジコン・公募の流れに替えた</li>
       <li><b>2026-12-25</b> 数字のカードと文章の一覧をなくし、サイトの情報を「フロー図」と「人数が減っていく図」にまとめた。アプリの設計条件もフロー図の中に入れ、研究と事業もフロー図にした。詳しい内容と根拠は、図をタップすると出る</li>
@@ -865,7 +868,45 @@ const CTD={
  h2:['ハッカソン',[['2027年','未発表'],['前回の締切','2026年7月3日'],['前回の最終選考','2026年10月17日(ぼうさいこくたい)'],['前回の条件','自治体、学術機関、民間事業者など'],['前回の賞','防災担当大臣賞']],'防災アプリの提案が対象。国の災害情報の使い方が課題だった',['防災庁 SOBO-WEBハッカソン2026','https://www.bousai.go.jp/kyoiku/hackathon/hackathon_r8.html']],
  i2:['ビジコン',[['2027年','未発表'],['前回の締切','2026年7月14日'],['前回の決勝','2026年11月29日'],['前回の条件','15歳以上40歳未満。都内で起業する意思'],['前回の賞','最優秀賞 300万円']],'最初の応募は400字のアイデアだけだった',['東京都の発表','https://www.metro.tokyo.lg.jp/information/press/2026/05/2026051902']]};
 const ctHTML=c=>`${c[1].map(([a,b])=>`<div class="kv"><span>${a}</span><b>${b}</b></div>`).join('')}<h4>この企画との相性</h4><p>${c[2]}</p><div class="evs"><a class="ev pol" href="${c[3][1]}" target="_blank" rel="noopener"><b>公式</b>${c[3][0]}</a><span class="ev own"><b>自分の整理</b>相性</span></div><p class="cap">2026年12月25日に確認。応募の前に公式ページで確かめる。</p>`;
-const HASH={focus1:['why','fl','e','ts'],target:['why'],flow:['why'],research:['study','st','b'],experiment:['study','st','d'],analysis:['study','st','d2'],status:['study'],data:['biz','bz','b0'],'plan-tab':['biz','bz','b2'],money:['biz','mn','k'],spread:['biz']};
+MAPS.mk={n:{
+ a:[1,0,'s','アプリを開く'],
+ n:[0,0,'a','作らないもの'],
+ v:[2,0,'a','作る順番'],
+ b:[1,1,'q','今、災害が\n起きている？'],
+ c:[1,2,'a','画面1\n家の条件に答える\n(17問)'],
+ d:[1,3,'a','画面2\n自分の家の危険を\n見る'],
+ e:[1,4,'a','画面3\n避難の時間を\n区間ごとに測る'],
+ f:[1,5,'a','画面4\n備蓄の写真と\n場所を登録する'],
+ g:[1,6,'a','画面5\n直す所を\n1つ決める'],
+ h:[1,7,'q','測り直して\n速くなった？'],
+ k:[1,8,'o','半年ごとに\n見直す'],
+ r:[2,1,'a','画面6\n災害の種類を選ぶ'],
+ q:[2,2,'q','すぐ逃げる\n災害？'],
+ x:[3,2,'a','「取りに戻らず\n逃げる」と出す'],
+ y:[2,3,'a','備蓄の写真と\n場所を出す'],
+ z:[2,4,'o','市町村の\n避難情報を確かめる']},
+ e:[['a','n'],['a','v'],['a','b'],['b','r','はい'],['b','c','いいえ'],['c','d'],['d','e'],['e','f'],['f','g'],['g','h'],['h','g','いいえ','l'],['h','k','はい'],['r','q'],['q','x','はい'],['q','y','いいえ'],['x','z','','t'],['y','z']]};
+// [見出し, [[項目,内容]…], 説明, [[札の種類,札,文字,URL]…]]
+const OWN=['own','自分の計画','画面の設計'],ASM=['asm','仮定','応答時間・精度・完成の条件'];
+const MKD={
+ a:['始まり',[['使う人','自宅で暮らす本人と家族'],['使う場面','普段の準備と、災害の時'],['通信','なくても動く']],'備えの一覧だけでなく、「その家で、その災害の時に使えるか」まで分かるようにする。',[OWN]],
+ n:['範囲の外',[['家の形・間取りの推定','中心にしない'],['災害の時の屋内の現在地','作らない'],['独自の警報','作らない'],['建物の安全の判定','作らない']],'住んでいる人は家の形を知っている。知らないのは、区間ごとの時間と、災害ごとの使える備え。警報と建物の判定は、間違えると命に関わるので公的な発表に任せる。',[OWN]],
+ v:['計画',[['1番目','画面1・2(危険の一覧はある)'],['2番目','画面4・6(備蓄と災害の時)'],['3番目','画面3(実験1で精度を確かめてから)'],['4番目','画面5(効果を調べる実験で使う)']],'先に自宅で、家族が備蓄を見つけるまでの秒数を測る。問題がなければ、2番目を後回しにする。',[OWN]],
+ b:['判断',[['決める人','本人が押して選ぶ'],['自動で切り替えない理由','誤った判断を避けるため']],'最初の画面に「災害の時」のボタンを大きく置き、1回押すだけで開く。',[OWN]],
+ c:['普段の画面',[['見せるもの','質問を1つずつ。はい・いいえ・分からない'],['質問の例','津波の区域、がけの近く、木造、地下、医療機器'],['データの取り方','本人の入力。区域は地図を見て答える'],['応答時間','1秒以内'],['完成の条件','3分以内に17問を答えられる'],['今の状況','質問はできた。画面はまだ']],'「分からない」は「はい」と同じに扱い、危険を見落とさない。住所は聞かず、答えは端末の中だけに置く。',[['pol','調べ先','ハザードマップポータル','https://disaportal.gsi.go.jp/'],OWN,ASM]],
+ d:['普段の画面',[['見せるもの','あてはまる危険、対処、してはいけないこと、基準、出典'],['データ','14種類の災害・41件の危険'],['絞り込みの例','川沿いの木造なら23件、高層マンションなら21件'],['応答時間','1秒以内'],['完成の条件','あてはまる危険の見落としが0件'],['今の状況','データと絞り込みの条件はできた。専門家の確認はまだ']],'対処は大きく4つ。すぐ外へ逃げる、上の階へ移る、その場で身を守る、家で過ごす。「あてはまらなくても安全とは限らない」と必ず出す。',[['pol','出典','避難情報に関するガイドライン','https://www.bousai.go.jp/oukyu/hinanjouhou/r3_hinanjouhou_guideline/pdf/hinan_guideline_r8_1.pdf'],['own','自分の整理','条件の割り当て'],ASM]],
+ e:['普段の画面',[['見せるもの','部屋→階段→出口→避難場所の、区間ごとの時間'],['データ','気圧の高さ、歩数、加速度、地点のボタン。屋外はGPS'],['始め方','必ず屋内で記録を始める'],['応答時間','歩き終えて5秒以内に結果'],['精度','誤差が1秒か10%の大きいほう以内'],['完成の条件','20回中16回以上が精度の範囲に入る'],['今の状況','記録アプリはある。正解との比較はまだ(実験1)']],'地点ではボタンを押す。階段は、ボタンなしで測れるかを確かめる。測るのは普段の時間で、災害の時の時間とは違う。',[OWN,ASM]],
+ f:['普段の画面',[['見せるもの','写真、部屋と棚の名前、量、期限'],['入力','写真を撮り、部屋を選ぶ'],['計算','人数と日数に対して足りない分。水は1人1日3リットル、最低3日分'],['応答時間','1秒以内'],['完成の条件','1品を30秒以内に登録できる'],['今の状況','未着手']],'場所は「どの部屋のどの棚か」で足りるので、間取り図は要らない。写真と場所は端末の中だけに置き、外へ送らない。',[['pol','出典','首相官邸 災害への備え','https://www.kantei.go.jp/jp/headline/bousai/sonae.html'],OWN,ASM]],
+ g:['普段の画面',[['見せるもの','直すとよい所を1つだけ'],['例1','持ち出し袋が経路から外れている → 玄関の近くへ'],['例2','水が1階だけにある → 上の階にも置く'],['例3','出口が1つしかない → 別の出口を決める'],['データ','画面2の危険、画面3の時間、画面4の場所'],['今の状況','未着手。決まりは専門家の確認が要る']],'たくさん並べず、1つに絞る。実際に直したかどうかが、研究の「備えが変わるか」を調べる材料になる。',[OWN]],
+ h:['判断',[['比べるもの','直す前と後の、同じ区間の時間'],['速くなったと言う条件','差が測る誤差(1秒か10%)より大きい']],'差が誤差より小さい時は「変わったとは言えない」と出す。',[OWN,ASM]],
+ k:['見直し',[['知らせる時','半年ごと、備蓄の期限の前、引っ越しや家族が増えた時']],'季節で必要な物も変わる。',[OWN,ASM]],
+ r:['災害の画面',[['見せるもの','地震・津波・大雨・火事・停電などの大きなボタン'],['応答時間','押して1秒以内、通信なし'],['完成の条件','開いてから2回押すだけで行動が出る'],['今の状況','未着手']],'揺れている間は画面を見られない。普段に行動を決めておき、災害の時は確かめるだけにする。',[OWN,ASM]],
+ q:['判断',[['すぐ逃げる','津波、土砂災害、住宅火災、家が流される洪水'],['家に残れることがある','地震の後、停電、火山灰、大雪、浅い浸水']],'家の条件で変わる。たとえば浸水より高い部屋がなければ、浅い洪水でも立ち退く。迷う時は「すぐ逃げる」の側にする。',[['pol','出典','避難行動判定フロー','https://www.bousai.go.jp/oukyu/hinanjouhou/r3_hinanjouhou_guideline/pdf/flow.pdf'],['own','自分の整理','4つの分け方']]],
+ x:['災害の時',[['見せるもの','「取りに戻らず逃げる」と、行き先・出口までの時間'],['備蓄の場所','出さない'],['完成の条件','すぐ逃げる災害で、備蓄の場所が一度も出ない']],'備蓄を取りに行かせると、逃げ遅れにつながる。玄関で手に取れる物だけにする。',[OWN,ASM]],
+ y:['災害の時',[['見せるもの','水・トイレ・明かり・薬のボタン → 写真と場所'],['応答時間','1秒以内、通信なし'],['完成の条件','登録していない家族も、アプリを見て10秒以内に場所を答えられる'],['今の状況','未着手']],'浸水する階に置いた物には「水につかっているおそれ」と付ける。',[OWN,ASM]],
+ z:['行き先',[['優先するもの','市町村の避難情報、気象庁の警報'],['アプリの役目','自分の家で何をするかを出すだけ']],'公的な発表とアプリの内容が違う時は、発表に従う。',[OWN]]};
+const mkHTML=c=>`${c[1].map(([a,b])=>`<div class="kv"><span>${a}</span><b>${b}</b></div>`).join('')}<h4>考え方</h4><p>${c[2]}</p><div class="evs">${c[3].map(([t,l,x,u])=>u?`<a class="ev ${t}" href="${u}" target="_blank" rel="noopener"><b>${l}</b>${x}</a>`:`<span class="ev ${t}"><b>${l}</b>${x}</span>`).join('')}</div>`;
+const HASH={make:['why','mk','v'],focus1:['why','fl','e','ts'],target:['why'],flow:['why'],research:['study','st','b'],experiment:['study','st','d'],analysis:['study','st','d2'],status:['study'],data:['biz','bz','b0'],'plan-tab':['biz','bz','b2'],money:['biz','mn','k'],spread:['biz']};
 let fk='eq',fApp=true,PS=null,held=null;
 try{fApp=localStorage.getItem('tuApp2')!=='0'}catch(e){}
 const srcL=k=>`<a class="ev pol" href="${esc(URLS[k][1])}" target="_blank" rel="noopener"><b>出典</b>${esc(URLS[k][0])}</a>`;
@@ -883,7 +924,7 @@ function pick(own,k){if(PS&&PS.own===own&&PS.k===k)return closeP();PS={own,k};pa
 function showP(){if(!PS)return;const {own,k}=PS;
  if(own==='sk')return showCol(k);
  const F=own==='fl'?FL[fk]:MAPS[own],[c,,ty,tx,ap,pr,cr,sr,as,d]=F.n[k],app=ap||[],go=own==='fl'?goOf(tx)||(ty==='h'&&fk!=='hm'?'hm':''):'';
- fillP(own==='st'&&ty==='o'?'次へ':own==='mn'&&MTD[k]?MTD[k][0]:own==='bz'&&CTD[k]?CTD[k][0]:KIND[ty],ty,tx.replace(/\n/g,ty==='q'?'':' '),own!=='fl'?(own==='st'&&k==='h'?'<button type="button" class="btn" id="npB">大会の図を開く</button>':own==='mn'&&MTD[k]?mtHTML(MTD[k]):own==='bz'&&CTD[k]?ctHTML(CTD[k]):''):
+ fillP(own==='st'&&ty==='o'?'次へ':own==='mn'&&MTD[k]?MTD[k][0]:own==='mk'&&MKD[k]?MKD[k][0]:own==='bz'&&CTD[k]?CTD[k][0]:KIND[ty],ty,tx.replace(/\n/g,ty==='q'?'':' '),own!=='fl'?(own==='st'&&k==='h'?'<button type="button" class="btn" id="npB">大会の図を開く</button>':own==='mn'&&MTD[k]?mtHTML(MTD[k]):own==='mk'&&MKD[k]?mkHTML(MKD[k]):own==='bz'&&CTD[k]?ctHTML(CTD[k]):''):
  `${cr?`<h4>${ty==='q'?'判断の基準':'公式の内容'}</h4><p>${esc(cr)}</p><div class="evs">${sr.map(srcL).join('')}</div>`:ty==='q'||ty==='a'?'<p class="cap">公式の基準ではなく、自分の整理</p>':''}${as?`<h4>必要な想定</h4><p>${esc(as)}</p>`:''}${pr?prepHTML(pr):''}${app.length?`<h4>アプリの設計</h4>${fApp?'<p class="cap">応答時間と精度は目標(多くは仮定)。記録の回数とGPSの誤差は実測</p>'+app.map(specHTML).join(''):'<button type="button" class="btn" id="npA">アプリの設計を表示</button>'}`:'<p class="cap">ここではアプリを使わない</p>'}${go?`<button type="button" class="btn" id="npG" style="margin-top:12px">${esc(FL[go].l)}の図を開く</button>`:''}`,d,c>=2&&own==='fl');
  if($('npA'))$('npA').onclick=()=>setApp(true);
  if($('npB'))$('npB').onclick=()=>{closeP();location.hash='biz'};
@@ -908,7 +949,7 @@ function graph(sv,F,own,app){
  const ST={s:['#7db7f0','#111827'],o:['#7db7f0','#111827'],h:['#1f4e8c','#fff'],a:['#93cf96','#111827'],q:['#ffd95a','#111827']};
  for(const k in F.n){const[,,ty,tx,bd,pr]=F.n[k],P=pos[k],[f,tc]=ST[ty],x=P.cx-P.w/2,y=P.cy-P.h/2,sel=PS&&PS.own===own&&PS.k===k,go=own==='fl'&&goOf(tx);
   const at=`fill="${f}" stroke="${sel?'#c2410c':go?'#1f4e8c':'none'}" stroke-width="${sel?4:2.5}"`;
-  const can=own==='fl'||F.n[k][9]||own==='st'&&k==='h'||own==='bz'&&CTD[k]||own==='mn'&&MTD[k];g+=(can?`<g class="nd" data-k="${k}" tabindex="0" role="button" aria-label="${esc(tx.replace(/\n/g,''))}の詳しい内容">`:'<g>')+(ty==='q'?`<path d="M${P.cx} ${y}L${P.cx+P.w/2} ${P.cy}L${P.cx} ${y+P.h}L${x} ${P.cy}Z" ${at} stroke-linejoin="round"/>`:`<rect x="${x}" y="${y}" width="${P.w}" height="${P.h}" rx="${ty==='a'?3:36}" ${at}/>`);
+  const can=own==='fl'||F.n[k][9]||own==='st'&&k==='h'||own==='bz'&&CTD[k]||own==='mn'&&MTD[k]||own==='mk'&&MKD[k];g+=(can?`<g class="nd" data-k="${k}" tabindex="0" role="button" aria-label="${esc(tx.replace(/\n/g,''))}の詳しい内容">`:'<g>')+(ty==='q'?`<path d="M${P.cx} ${y}L${P.cx+P.w/2} ${P.cy}L${P.cx} ${y+P.h}L${x} ${P.cy}Z" ${at} stroke-linejoin="round"/>`:`<rect x="${x}" y="${y}" width="${P.w}" height="${P.h}" rx="${ty==='a'?3:36}" ${at}/>`);
   const L=tx.split('\n');L.forEach((ln,i)=>g+=`<text x="${P.cx}" y="${P.cy+(i-(L.length-1)/2)*17+5}" text-anchor="middle" font-size="13" font-weight="700" fill="${tc}">${esc(ln)}</text>`);
   g+='</g>';
   if(app&&bd)bd.forEach((n,i)=>{const cx=ty==='q'?P.cx+42+i*25:P.cx+P.w/2-14-i*25,cy=ty==='q'?y+12:y;
@@ -919,7 +960,7 @@ function graph(sv,F,own,app){
  sv.querySelectorAll('.nd').forEach(e=>{const go=()=>pick(own,e.dataset.k);e.onclick=go;e.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();go()}}});
 }
 function paint(){
- graph($('flowSvg'),FL[fk],'fl',fApp);graph($('stSvg'),MAPS.st,'st');graph($('bzSvg'),MAPS.bz,'bz');graph($('mnSvg'),MAPS.mn,'mn');
+ graph($('flowSvg'),FL[fk],'fl',fApp);graph($('stSvg'),MAPS.st,'st');graph($('bzSvg'),MAPS.bz,'bz');graph($('mnSvg'),MAPS.mn,'mn');graph($('mkSvg'),MAPS.mk,'mk');
  $('flowSel').innerHTML=Object.keys(FL).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===fk}">${FL[k].l}</button>`).join('');
  $('flowSel').querySelectorAll('button').forEach(b=>b.onclick=()=>{fk=b.dataset.k;if(PS)closeP();else paint()});
  $('appT').setAttribute('aria-pressed',fApp);$('appT').textContent=fApp?'アプリの設計を隠す':'アプリの設計を表示';$('appT').onclick=()=>setApp(!fApp);
@@ -941,7 +982,7 @@ let lastPpl=0;
 const TABS=[...document.querySelectorAll('.toc [data-t]')];
 function showTab(id){TABS.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('on',e.id===id))}
 const goHash=()=>{const h=location.hash.slice(1),q=HASH[h];if(PS)closeP();if(q&&q[3])fk=q[3];showTab(q?q[0]:['why','study','biz'].includes(h)?h:'why');paint();
- if(q&&q[1]){pick(q[1],q[2]);const e=$({fl:'flowSvg',st:'stSvg',bz:'bzSvg',mn:'mnSvg'}[q[1]]).querySelector(`.nd[data-k=${q[2]}]`);if(e)window.scrollTo({top:e.getBoundingClientRect().top+scrollY-(innerWidth>640?90:40),behavior:'instant'})}
+ if(q&&q[1]){pick(q[1],q[2]);const e=$({fl:'flowSvg',st:'stSvg',bz:'bzSvg',mn:'mnSvg',mk:'mkSvg'}[q[1]]).querySelector(`.nd[data-k=${q[2]}]`);if(e)window.scrollTo({top:e.getBoundingClientRect().top+scrollY-(innerWidth>640?90:40),behavior:'instant'})}
  else if(q&&$(h))$(h).scrollIntoView({behavior:'instant',block:'start'});else window.scrollTo({top:0,behavior:'instant'})};
 TABS.forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.t);goHash()});
 renderSliders();update();goHash();addEventListener('hashchange',goHash);
